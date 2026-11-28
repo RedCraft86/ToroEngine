@@ -16,4 +16,12 @@ public class ToroCore : ModuleRules
 	        "SlateCore",
 	        "UMG",
         ]);
+
+        if (Target.Type == TargetType.Editor)
+        {
+	        PrivateDependencyModuleNames.AddRange([
+		        "UnrealEd"
+	        ]);
+        }
+    }
 }
