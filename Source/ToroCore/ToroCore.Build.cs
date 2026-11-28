@@ -14,5 +14,6 @@ public class ToroCore : ModuleRules
 	        "Engine",
 	        "Slate",
 	        "SlateCore",
+	        "UMG",
         ]);
 }
