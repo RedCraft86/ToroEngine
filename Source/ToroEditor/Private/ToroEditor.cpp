@@ -9,6 +9,7 @@
 
 #include "ToolbarButtons/ToroToolbarButton.h"
 #include "ToolbarButtons/Main/TBRestartEditor.h"
+#include "ToolbarButtons/Main/TBValidateLevel.h"
 
 #include "Visualizers/ToroComponentVisualizer.h"
 
@@ -17,6 +18,7 @@ void FToroEditorModule::StartupModule()
 	FToroSlateStyle::Register<FToroEditorStyle>();
 
 	FToroToolbarButton::Register<FTBRestartEditor>();
+	FToroToolbarButton::Register<FTBValidateLevel>();
 
 	FToroRuntimeSettingsPage::Register();
 }
