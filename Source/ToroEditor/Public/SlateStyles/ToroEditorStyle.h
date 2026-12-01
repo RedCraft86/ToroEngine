@@ -21,6 +21,9 @@ private:
 	{
 		SetContentRoot(FToroEditorModule::GetPluginDir() / TEXT("Resources"));
 
+		AddSVG(TEXT("ClassIcon.ToroDataAsset"), TEXT("Icons/Class_ToroDataAsset"), Icon24x24);
+		AddSVG(TEXT("ClassThumbnail.ToroDataAsset"), TEXT("Icons/Class_ToroDataAsset"), Icon64x64);
+
 		AddSVG(TEXT("ClassIcon.ToroDatabase"), TEXT("Icons/Class_ToroDatabase"), Icon24x24);
 		AddSVG(TEXT("ClassThumbnail.ToroDatabase"), TEXT("Icons/Class_ToroDatabase"), Icon64x64);
 	}
