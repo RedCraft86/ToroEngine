@@ -15,7 +15,8 @@ public class ToroCore : ModuleRules
 	        "Slate",
 	        "SlateCore",
 	        "UMG",
-	        "GameplayTags"
+	        "GameplayTags",
+	        "DeveloperSettings"
         ]);
 
         if (Target.Type == TargetType.Editor)
