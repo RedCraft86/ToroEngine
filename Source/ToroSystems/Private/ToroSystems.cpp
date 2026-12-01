@@ -2,8 +2,6 @@
 
 #include "ToroSystems.h"
 
-#define LOCTEXT_NAMESPACE "ToroSystems"
-
 void FToroSystemsModule::StartupModule()
 {
     
@@ -13,7 +11,5 @@ void FToroSystemsModule::ShutdownModule()
 {
     
 }
-
-#undef LOCTEXT_NAMESPACE
     
 IMPLEMENT_MODULE(FToroSystemsModule, ToroSystems)

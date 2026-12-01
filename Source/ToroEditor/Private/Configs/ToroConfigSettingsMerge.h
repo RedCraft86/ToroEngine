@@ -12,7 +12,7 @@
 #include "ToroEditor.h"
 #include "Editor.h"
 
-#define LOCTEXT_NAMESPACE "ToroConfigMerge"
+#define LOCTEXT_NAMESPACE "ToroEditor"
 
 /**
  * Applies bundled ToroEngine presets to the project's default config files.
@@ -74,7 +74,8 @@ public:
 
 		if (GEditor && GEditor->PlayWorld)
 		{
-			return ReportResult(false, LOCTEXT("PIEActive", "End Play or Simulate before applying default configs."));
+			return ReportResult(false, LOCTEXT("CfgMergePIEActive",
+				"End Play or Simulate before applying default configs."));
 		}
 
 		IFileManager& Files = IFileManager::Get();
@@ -89,12 +90,12 @@ public:
 		{
 			if (Files.Copy(*DestPath, *SrcPath, false, true) != COPY_OK)
 			{
-				return ReportResult(false, LOCTEXT("FileCopyFailed",
+				return ReportResult(false, LOCTEXT("CfgMergeFileCopyFailed",
 					"Could not copy preset config to project default configs.")
 				);
 			}
 
-			return ReportResult(true, FText::Format(LOCTEXT("PresetCopied",
+			return ReportResult(true, FText::Format(LOCTEXT("CfgMergePresetCopied",
 				"Created {0} with ToroEngine defaults. Restart Unreal Editor to load the new settings."),
 				FText::FromString(FPaths::GetCleanFilename(DestPath))
 			));
@@ -107,8 +108,8 @@ public:
 			FString SourceData;
 			if (!FFileHelper::LoadFileToString(SourceData, *SrcPath))
 			{
-				return ReportResult(false, FText::Format(
-					LOCTEXT("SourceReadFailed", "Cannot read the preset source: {0}"),
+				return ReportResult(false, FText::Format(LOCTEXT("CfgMergeSourceReadFailed",
+					"Cannot read the preset source: {0}"),
 					FText::FromString(SrcPath)
 				));
 			}
@@ -132,8 +133,8 @@ public:
 			FString DestinationData;
 			if (!FFileHelper::LoadFileToString(DestinationData, *DestPath))
 			{
-				return ReportResult(false, FText::Format(
-					LOCTEXT("DestReadFailed", "Cannot read the preset destination: {0}"),
+				return ReportResult(false, FText::Format(LOCTEXT("CfgMergeDestReadFailed",
+					"Cannot read the preset destination: {0}"),
 					FText::FromString(DestPath)
 				));
 			}
@@ -153,13 +154,13 @@ public:
 		Destination.WriteToString(MergedText, DestPath);
 		if (!FFileHelper::SaveStringToFile(MergedText, *DestPath))
 		{
-			return ReportResult(false, FText::Format(LOCTEXT("DestWriteFailed",
+			return ReportResult(false, FText::Format(LOCTEXT("CfgMergeDestWriteFailed",
 				"Cannot save {0}. Check file permissions or source-control checkout."),
 				FText::FromString(DestPath)
 			));
 		}
 
-		return ReportResult(true, FText::Format(LOCTEXT("AppliedPreset",
+		return ReportResult(true, FText::Format(LOCTEXT("CfgMergeAppliedPreset",
 			"Saved {0} ToroEngine defaults to {1}. Restart Unreal Editor to load the new settings."),
 			FText::AsNumber(EntryCount), FText::FromString(FPaths::GetCleanFilename(*DestPath))
 		));

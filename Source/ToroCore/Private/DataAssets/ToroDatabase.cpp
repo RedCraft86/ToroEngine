@@ -54,7 +54,7 @@ void UToroDatabase::InitDatabase(const FGameplayTag& TagType, const UScriptStruc
 }
 
 #if WITH_EDITOR
-#define LOCTEXT_NAMESPACE "ToroDatabase"
+#define LOCTEXT_NAMESPACE "ToroCore"
 EDataValidationResult UToroDatabase::IsDataValid(FDataValidationContext& Context) const
 {
 	const EDataValidationResult SuperResult = Super::IsDataValid(Context);
@@ -65,11 +65,11 @@ EDataValidationResult UToroDatabase::IsDataValid(FDataValidationContext& Context
 	{
 		if (!bValidKey)
 		{
-			Context.AddError(LOCTEXT("RootTagInvalid", "RootTag is missing or invalid."));
+			Context.AddError(LOCTEXT("DatabaseRootTagInvalid", "RootTag is missing or invalid."));
 		}
 		if (!bValidStruct)
 		{
-			Context.AddError(LOCTEXT("RootStructInvalid",
+			Context.AddError(LOCTEXT("DatabaseRootStructInvalid",
 				"RootStruct is missing or invalid. It must derive from FToroDatabaseEntry."
 			));
 		}
@@ -82,8 +82,8 @@ EDataValidationResult UToroDatabase::IsDataValid(FDataValidationContext& Context
 		if (!IsValidKey(Entry.Key))
 		{
 			bHasErrors = true;
-			Context.AddError(FText::Format(
-				LOCTEXT("KeyInvalid", "Key {0} is not valid in this database. It should be a sub-tag of {1}."),
+			Context.AddError(FText::Format(LOCTEXT("DatabaseKeyInvalid",
+				"Key {0} is not valid in this database. It should be a sub-tag of {1}."),
 				FText::FromName(Entry.Key.GetTagName()), FText::FromName(RootTag.GetTagName())
 			));
 		}
@@ -93,10 +93,8 @@ EDataValidationResult UToroDatabase::IsDataValid(FDataValidationContext& Context
 			|| !Entry.Value.GetPtr<FToroDatabaseEntry>())
 		{
 			bHasErrors = true;
-			Context.AddError(FText::Format(
-				LOCTEXT("ValueInvalid",
-					"Key {0} has an invalid value in this database. Its struct type must be {1} or a descendant."
-				),
+			Context.AddError(FText::Format(LOCTEXT("DatabaseValueInvalid",
+				"Key {0} has an invalid value in this database. Its struct type must be {1} or a descendant."),
 				FText::FromName(Entry.Key.GetTagName()), FText::FromName(RootStruct->GetFName())
 			));
 		}
@@ -104,7 +102,7 @@ EDataValidationResult UToroDatabase::IsDataValid(FDataValidationContext& Context
 		{
 			bHasErrors = true;
 			Context.AddError(FText::Format(
-				LOCTEXT("DataInvalid", "Key {0} has invalid payload data in this database."),
+				LOCTEXT("DatabaseDataInvalid", "Key {0} has invalid payload data in this database."),
 				FText::FromName(Entry.Key.GetTagName())
 			));
 		}

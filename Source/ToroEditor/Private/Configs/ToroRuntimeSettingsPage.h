@@ -16,6 +16,8 @@
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/SBoxPanel.h"
 
+#define LOCTEXT_NAMESPACE "ToroEditor"
+
 /**
  * Hosts all loaded concrete ToroRuntimeSettings classes on a single Project Settings page.
  * Edits are saved to each class's default config file.
@@ -50,7 +52,7 @@ class FToroRuntimeSettingsPage final
 			.AutoHeight()
 			[
 				SNew(STextBlock)
-				.Text(NSLOCTEXT("ToroRuntimeSettings", "NoSettings", "No ToroEngine runtime settings are available."))
+				.Text(LOCTEXT("CfgPageNoSettings", "No ToroEngine runtime settings are available."))
 			];
 			return;
 		}
@@ -113,8 +115,8 @@ public:
 		ISettingsModule& Module = FModuleManager::LoadModuleChecked<ISettingsModule>("Settings");
 		const TSharedPtr<ISettingsSection> Section = Module.RegisterSettings(
 			ContainerName, CategoryName, SectionName,
-			NSLOCTEXT("ToroRuntimeSettingsPage", "Title", "ToroEngine (Runtime)"),
-			NSLOCTEXT("ToroRuntimeSettingsPage", "Description", "Configure ToroEngine runtime settings."),
+			LOCTEXT("CfgPageTitle", "ToroEngine (Runtime)"),
+			LOCTEXT("CfgPageDescription", "Configure ToroEngine runtime settings."),
 			Page.ToSharedRef()
 		);
 
@@ -139,3 +141,5 @@ public:
 		Page.Reset();
 	}
 };
+
+#undef LOCTEXT_NAMESPACE

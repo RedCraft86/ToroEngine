@@ -6,7 +6,7 @@
 #include "Styling/CoreStyle.h"
 #include "ToolbarButtons/ToroToolbarButton.h"
 
-#define LOCTEXT_NAMESPACE "ToroEngine"
+#define LOCTEXT_NAMESPACE "ToroEditor"
 class FTBRestartEditor final : public FToroToolbarButton
 {
 public:

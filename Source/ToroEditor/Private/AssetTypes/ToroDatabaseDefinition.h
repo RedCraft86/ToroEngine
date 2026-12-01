@@ -18,6 +18,6 @@ class UToroDatabaseDefinition final : public UToroAssetDefinition
 
 	virtual FText GetAssetDisplayName() const override
 	{
-		return NSLOCTEXT("ToroEngine", "Database", "Database");
+		return NSLOCTEXT("ToroEditor", "DatabaseLabel", "Database");
 	}
 };
