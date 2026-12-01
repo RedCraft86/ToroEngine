@@ -14,6 +14,7 @@ public class ToroEditor : ModuleRules
 	        "Engine",
 	        "Slate",
 	        "SlateCore",
+	        "Projects",
 	        "Settings",
 	        "PropertyEditor",
 	        "DeveloperSettings",

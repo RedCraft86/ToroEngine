@@ -10,5 +10,9 @@
 class FToroEditorModule final : public IModuleInterface
 {
     virtual void StartupModule() override;
-    virtual void ShutdownModule() override;
+	virtual void ShutdownModule() override;
+
+public:
+
+	TOROEDITOR_API static FString GetPluginDir();
 };

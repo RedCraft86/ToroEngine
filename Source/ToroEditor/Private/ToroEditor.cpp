@@ -1,6 +1,7 @@
 ﻿// Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "ToroEditor.h"
+#include "Interfaces/IPluginManager.h"
 #include "Misc/ToroRuntimeSettingsPage.h"
 
 void FToroEditorModule::StartupModule()
@@ -11,6 +12,12 @@ void FToroEditorModule::StartupModule()
 void FToroEditorModule::ShutdownModule()
 {
 	FToroRuntimeSettingsPage::Unregister();
+}
+
+FString FToroEditorModule::GetPluginDir()
+{
+	static FString PluginDir = IPluginManager::Get().FindPlugin(UE_PLUGIN_NAME)->GetBaseDir();
+	return PluginDir;
 }
 
 IMPLEMENT_MODULE(FToroEditorModule, ToroEditor)
