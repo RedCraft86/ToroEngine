@@ -8,6 +8,8 @@
 #include "SlateStyles/ToroEditorStyle.h"
 
 #include "ToolbarButtons/ToroToolbarButton.h"
+#include "ToolbarButtons/Asset/TBRefreshAsset.h"
+#include "ToolbarButtons/Asset/TBValidateAsset.h"
 #include "ToolbarButtons/Main/TBRestartEditor.h"
 #include "ToolbarButtons/Main/TBValidateLevel.h"
 
@@ -21,6 +23,8 @@ void FToroEditorModule::StartupModule()
 {
 	FToroSlateStyle::Register<FToroEditorStyle>();
 
+	FToroToolbarButton::Register<FTBRefreshAsset>();
+	FToroToolbarButton::Register<FTBValidateAsset>();
 	FToroToolbarButton::Register<FTBRestartEditor>();
 	FToroToolbarButton::Register<FTBValidateLevel>();
 

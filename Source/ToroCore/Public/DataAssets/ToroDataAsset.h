@@ -14,7 +14,11 @@ class UToroDataAsset : public UDataAsset
 	GENERATED_BODY()
 
 #if WITH_EDITOR
+	friend class FTBRefreshAsset;
+	friend class FTBValidateAsset;
+
 protected:
+
 	TOROCORE_API virtual void RefreshData();
 	TOROCORE_API virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
 #endif
