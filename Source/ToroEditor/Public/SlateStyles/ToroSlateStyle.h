@@ -62,8 +62,9 @@ public:
 			{
 				FSlateStyleRegistry::UnRegisterSlateStyle(Entry.Key);
 				Entry.Value.Reset();
+
+				TORO_LOG(Info, TEXT("Unregistered slate style: %s"), *Entry.Key.ToString());
 			}
-			TORO_LOG(Info, TEXT("Unregistered slate style: %s"), *Entry.Key.ToString());
 		}
 		RegisteredEntries.Empty();
 	}
