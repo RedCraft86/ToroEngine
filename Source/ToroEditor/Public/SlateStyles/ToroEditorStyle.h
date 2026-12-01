@@ -20,5 +20,8 @@ private:
 	virtual void AddResources() override
 	{
 		SetContentRoot(FToroEditorModule::GetPluginDir() / TEXT("Resources"));
+
+		AddSVG(TEXT("ClassIcon.ToroDatabase"), TEXT("Icons/Class_ToroDatabase"), Icon24x24);
+		AddSVG(TEXT("ClassThumbnail.ToroDatabase"), TEXT("Icons/Class_ToroDatabase"), Icon64x64);
 	}
 };
