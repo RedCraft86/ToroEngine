@@ -18,6 +18,7 @@ public class ToroEditor : ModuleRules
 	        "UnrealEd",
 	        "Settings",
 	        "PropertyEditor",
+	        "AssetDefinition",
 	        "DeveloperSettings",
 	        "ToroCore",
 	        "ToroSystems"
