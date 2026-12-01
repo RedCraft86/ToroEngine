@@ -4,6 +4,9 @@
 
 #include "Modules/ModuleManager.h"
 
+/**
+ * Runtime systems built on the ToroEngine framework.
+ */
 class TOROSYSTEMS_API FToroSystemsModule final : public IModuleInterface
 {
     virtual void StartupModule() override;

@@ -4,6 +4,9 @@
 
 #include "Modules/ModuleManager.h"
 
+/**
+ * Editor extensions for the ToroEngine runtime framework.
+ */
 class TOROEDITOR_API FToroEditorModule final : public IModuleInterface
 {
     virtual void StartupModule() override;
