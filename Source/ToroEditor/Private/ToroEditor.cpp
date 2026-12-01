@@ -2,7 +2,7 @@
 
 #include "ToroEditor.h"
 #include "Interfaces/IPluginManager.h"
-#include "Misc/ToroRuntimeSettingsPage.h"
+#include "Configs/ToroRuntimeSettingsPage.h"
 
 void FToroEditorModule::StartupModule()
 {
