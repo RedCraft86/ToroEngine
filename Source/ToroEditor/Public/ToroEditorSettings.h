@@ -28,6 +28,6 @@ public:
 	 * Applies ToroEngine's config presets under ToroEngine/Config/Presets/ to the project's default configs.
 	 * Restart Unreal Editor afterward. Nothing is applied automatically; later project edits are allowed.
 	 */
-	UPROPERTY(EditAnywhere, Category = Framework, meta = (WholeRowButton, Label = "Apply Default Configs"))
+	UPROPERTY(EditAnywhere, Category = Framework, DisplayName = "Apply Default Configs", meta = (WholeRowButton))
 	FToroButtonStruct ApplyDefaultConfigsButton;
 };
