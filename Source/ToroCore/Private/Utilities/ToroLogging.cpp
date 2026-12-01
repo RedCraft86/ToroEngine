@@ -14,10 +14,10 @@ namespace ToroLogging
 		{
 		case Verbosity::Info:
 			UE_LOG(LogToroEngine, Display, TEXT("%s"), *Message);
-			if (!Message.IsEmpty() && FFrame::GetThreadLocalTopStackFrame())
-			{
-				FFrame::KismetExecutionMessage(*Message, ELogVerbosity::Display);
-			}
+			// if (!Message.IsEmpty() && FFrame::GetThreadLocalTopStackFrame())
+			// {
+			// 	FFrame::KismetExecutionMessage(*Message, ELogVerbosity::Display);
+			// }
 			break;
 
 		case Verbosity::Warning:
