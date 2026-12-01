@@ -4,6 +4,8 @@
 #include "Interfaces/IPluginManager.h"
 #include "Configs/ToroRuntimeSettingsPage.h"
 
+#include "SlateStyles/ToroSlateStyle.h"
+
 void FToroEditorModule::StartupModule()
 {
 	FToroRuntimeSettingsPage::Register();
@@ -12,6 +14,8 @@ void FToroEditorModule::StartupModule()
 void FToroEditorModule::ShutdownModule()
 {
 	FToroRuntimeSettingsPage::Unregister();
+
+	FToroSlateStyle::UnregisterAll();
 }
 
 FString FToroEditorModule::GetPluginDir()
