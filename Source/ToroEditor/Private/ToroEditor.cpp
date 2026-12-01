@@ -11,6 +11,10 @@
 #include "ToolbarButtons/Main/TBRestartEditor.h"
 #include "ToolbarButtons/Main/TBValidateLevel.h"
 
+#include "DetailsPanels/ToroClassCustomization.h"
+
+#include "DetailsPanels/ToroStructCustomization.h"
+
 #include "Visualizers/ToroComponentVisualizer.h"
 
 void FToroEditorModule::StartupModule()
@@ -26,9 +30,10 @@ void FToroEditorModule::StartupModule()
 void FToroEditorModule::ShutdownModule()
 {
 	FToroRuntimeSettingsPage::Unregister();
-
-	FToroToolbarButton::UnregisterAll();
+	FToroClassCustomization::UnregisterAll();
+	FToroStructCustomization::UnregisterAll();
 	FToroComponentVisualizer::UnregisterAll();
+	FToroToolbarButton::UnregisterAll();
 	FToroSlateStyle::UnregisterAll();
 }
 
