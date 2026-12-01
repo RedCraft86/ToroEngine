@@ -7,6 +7,8 @@
 #include "SlateStyles/ToroEditorStyle.h"
 #include "SlateStyles/ToroSlateStyle.h"
 
+#include "Visualizers/ToroComponentVisualizer.h"
+
 void FToroEditorModule::StartupModule()
 {
 	FToroSlateStyle::Register<FToroEditorStyle>();
@@ -18,6 +20,7 @@ void FToroEditorModule::ShutdownModule()
 {
 	FToroRuntimeSettingsPage::Unregister();
 
+	FToroComponentVisualizer::UnregisterAll();
 	FToroSlateStyle::UnregisterAll();
 }
 
