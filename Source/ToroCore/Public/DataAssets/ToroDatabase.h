@@ -118,7 +118,6 @@ protected:
 	TOROCORE_API void InitDatabase(const FGameplayTag& TagType, const UScriptStruct* StructType);
 
 #if WITH_EDITOR
-	// Fix: Export inherited editor hooks for subclasses in other modules.
 	TOROCORE_API virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
 	TOROCORE_API virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
 #endif
