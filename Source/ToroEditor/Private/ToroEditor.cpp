@@ -4,10 +4,13 @@
 #include "Interfaces/IPluginManager.h"
 #include "Configs/ToroRuntimeSettingsPage.h"
 
+#include "SlateStyles/ToroEditorStyle.h"
 #include "SlateStyles/ToroSlateStyle.h"
 
 void FToroEditorModule::StartupModule()
 {
+	FToroSlateStyle::Register<FToroEditorStyle>();
+
 	FToroRuntimeSettingsPage::Register();
 }
 

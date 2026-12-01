@@ -1,0 +1,24 @@
+// Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
+
+#pragma once
+
+#include "ToroEditor.h"
+#include "ToroSlateStyle.h"
+
+class FToroEditorStyle final : public FToroSlateStyle
+{
+public:
+
+	static inline const FName StyleName = TEXT("ToroEditorStyle");
+
+	FToroEditorStyle()
+		: FToroSlateStyle(StyleName)
+	{}
+
+private:
+
+	virtual void AddResources() override
+	{
+		SetContentRoot(FToroEditorModule::GetPluginDir() / TEXT("Resources"));
+	}
+};
