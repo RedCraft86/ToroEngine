@@ -4,16 +4,19 @@
 #include "Interfaces/IPluginManager.h"
 #include "Configs/ToroRuntimeSettingsPage.h"
 
-#include "SlateStyles/ToroEditorStyle.h"
 #include "SlateStyles/ToroSlateStyle.h"
+#include "SlateStyles/ToroEditorStyle.h"
 
 #include "ToolbarButtons/ToroToolbarButton.h"
+#include "ToolbarButtons/Main/TBRestartEditor.h"
 
 #include "Visualizers/ToroComponentVisualizer.h"
 
 void FToroEditorModule::StartupModule()
 {
 	FToroSlateStyle::Register<FToroEditorStyle>();
+
+	FToroToolbarButton::Register<FTBRestartEditor>();
 
 	FToroRuntimeSettingsPage::Register();
 }
