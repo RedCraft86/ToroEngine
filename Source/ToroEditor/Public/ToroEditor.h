@@ -7,7 +7,7 @@
 /**
  * Editor extensions for the ToroEngine runtime framework.
  */
-class TOROEDITOR_API FToroEditorModule final : public IModuleInterface
+class FToroEditorModule final : public IModuleInterface
 {
     virtual void StartupModule() override;
     virtual void ShutdownModule() override;

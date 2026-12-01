@@ -7,7 +7,7 @@
 /**
  * Runtime systems built on the ToroEngine framework.
  */
-class TOROSYSTEMS_API FToroSystemsModule final : public IModuleInterface
+class FToroSystemsModule final : public IModuleInterface
 {
     virtual void StartupModule() override;
     virtual void ShutdownModule() override;
