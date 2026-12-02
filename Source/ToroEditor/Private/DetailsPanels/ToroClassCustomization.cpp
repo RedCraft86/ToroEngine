@@ -14,11 +14,13 @@ bool FToroClassCustomization::IsPrimaryCustomization() const
 	for (const UClass* Class = CustomizingClass; Class; Class = Class->GetSuperClass())
 	{
 		const FName ClassName = Class->GetFName();
-		const FDelegateHandle* RegisteredHandle = RegisteredEntries.Find(ClassName);
-		const FDetailLayoutCallback* Current = Layouts.Find(ClassName);
-		if (RegisteredHandle && Current && Current->DetailLayoutDelegate.GetHandle() == *RegisteredHandle)
+		if (const FDelegateHandle* RegisteredHandle = RegisteredEntries.Find(ClassName))
 		{
-			return RegisteredClassName == ClassName;
+			const FDetailLayoutCallback* Current = Layouts.Find(ClassName);
+			if (Current && Current->DetailLayoutDelegate.GetHandle() == *RegisteredHandle)
+			{
+				return RegisteredClassName == ClassName;
+			}
 		}
 	}
 	return false;
