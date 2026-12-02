@@ -3,6 +3,7 @@
 #include "ToroEditor.h"
 #include "Interfaces/IPluginManager.h"
 #include "Configs/ToroRuntimeSettingsPage.h"
+#include "Visualizers/ToroEditorVisualizer.h"
 
 #include "SlateStyles/ToroSlateStyle.h"
 #include "SlateStyles/ToroEditorStyle.h"
@@ -53,10 +54,12 @@ void FToroEditorModule::StartupModule()
 	FToroClassCustomization::Register<FToroDatabaseCustomization, UToroDatabase>();
 
 	FToroRuntimeSettingsPage::Register();
+	FToroEditorVisualizer::Register();
 }
 
 void FToroEditorModule::ShutdownModule()
 {
+	FToroEditorVisualizer::Unregister();
 	FToroRuntimeSettingsPage::Unregister();
 	FToroClassCustomization::UnregisterAll();
 	FToroStructCustomization::UnregisterAll();
