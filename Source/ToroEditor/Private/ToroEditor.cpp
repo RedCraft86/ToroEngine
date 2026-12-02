@@ -17,6 +17,7 @@
 
 #include "DetailsPanels/ToroStructCustomization.h"
 #include "DetailsPanels/Struct/ToroInlineStructCustomization.h"
+#include "DetailsPanels/Struct/ToroButtonStructCustomization.h"
 
 #include "DetailsPanels/ToroClassCustomization.h"
 #include "DetailsPanels/Class/ToroActorCustomization.h"
@@ -43,6 +44,7 @@ void FToroEditorModule::StartupModule()
 	FToroStructCustomization::Register<FToroInlineStructCustomization, FInlineColorCurve>();
 	FToroStructCustomization::Register<FToroInlineStructCustomization, FToroIdentity>();
 	FToroStructCustomization::Register<FToroInlineStructCustomization, FAsyncMessageId>();
+	FToroStructCustomization::Register<FToroButtonStructCustomization, FToroButtonStruct>();
 
 	FToroClassCustomization::Register<FToroActorCustomization, AToroActor>();
 	FToroClassCustomization::Register<FToroActorCustomization, AToroVolume>();
