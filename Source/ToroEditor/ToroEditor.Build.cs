@@ -6,7 +6,7 @@ public class ToroEditor : ModuleRules
 {
     public ToroEditor(ReadOnlyTargetRules Target) : base(Target)
     {
-        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	    PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
         PublicDependencyModuleNames.AddRange([
 	        "Core",
@@ -22,7 +22,8 @@ public class ToroEditor : ModuleRules
 	        "AssetDefinition",
 	        "DeveloperSettings",
 	        "ToroCore",
-	        "ToroSystems"
+	        "ToroSystems",
+	        "AsyncMessageSystem"
         ]);
     }
 }

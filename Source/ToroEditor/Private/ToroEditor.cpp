@@ -13,11 +13,21 @@
 #include "ToolbarButtons/Main/TBRestartEditor.h"
 #include "ToolbarButtons/Main/TBValidateLevel.h"
 
-#include "DetailsPanels/ToroClassCustomization.h"
+#include "Visualizers/ToroComponentVisualizer.h"
 
 #include "DetailsPanels/ToroStructCustomization.h"
+#include "DetailsPanels/Struct/ToroInlineStructCustomization.h"
 
-#include "Visualizers/ToroComponentVisualizer.h"
+#include "DetailsPanels/ToroClassCustomization.h"
+#include "DetailsPanels/Class/ToroActorCustomization.h"
+#include "DetailsPanels/Class/ToroCharacterCustomization.h"
+
+#include "Actors/ToroActor.h"
+#include "Actors/ToroVolume.h"
+#include "Actors/ToroCharacter.h"
+#include "DataTypes/InlineCurves.h"
+#include "DataTypes/ToroIdentity.h"
+#include "AsyncMessageId.h"
 
 void FToroEditorModule::StartupModule()
 {
@@ -27,6 +37,16 @@ void FToroEditorModule::StartupModule()
 	FToroToolbarButton::Register<FTBValidateAsset>();
 	FToroToolbarButton::Register<FTBRestartEditor>();
 	FToroToolbarButton::Register<FTBValidateLevel>();
+
+	FToroStructCustomization::Register<FToroInlineStructCustomization, FInlineFloatCurve>();
+	FToroStructCustomization::Register<FToroInlineStructCustomization, FInlineVectorCurve>();
+	FToroStructCustomization::Register<FToroInlineStructCustomization, FInlineColorCurve>();
+	FToroStructCustomization::Register<FToroInlineStructCustomization, FToroIdentity>();
+	FToroStructCustomization::Register<FToroInlineStructCustomization, FAsyncMessageId>();
+
+	FToroClassCustomization::Register<FToroActorCustomization, AToroActor>();
+	FToroClassCustomization::Register<FToroActorCustomization, AToroVolume>();
+	FToroClassCustomization::Register<FToroCharacterCustomization, AToroCharacter>();
 
 	FToroRuntimeSettingsPage::Register();
 }
