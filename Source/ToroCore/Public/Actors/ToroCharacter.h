@@ -20,25 +20,26 @@ public:
 	/** Returns whether the character has a look target. Use Location only when true. */
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Character)
 	bool GetLookTargetLocation(FVector& Location) const;
-
-	/** Default native implementation supplies no look target. */
 	virtual bool GetLookTargetLocation_Implementation(FVector& Location) const;
 
-	/** Returns the world-space anchor for the character's gaze. Defaults to the character's base eye height. */
+	/**
+	 * Returns the world-space anchor for other characters to look at.
+	 * Defaults to the character's base eye height.
+	 */
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Character)
 	FVector GetLookAnchorLocation() const;
-
-	/** Default native implementation transforms the local base eye height into world space. */
 	virtual FVector GetLookAnchorLocation_Implementation() const;
 
 	/**
 	 * Used for adding actors to levels or teleporting them to a new location.
 	 * The result of this function is independent of the actor's current location and rotation.
-	 * If the actor doesn't fit exactly at the location specified, tries to slightly move it out of walls and such if bNoCheck is false.
+	 * If the actor doesn't fit exactly at the location specified, tries to slightly move it
+	 * out of walls and such if bNoCheck is false.
 	 *
 	 * @param DestLocation The target destination point
 	 * @param DestRotation The target rotation at the destination
-	 * @param bIsATest is true if this is a test movement, which shouldn't cause any notifications (used by AI pathfinding, for example)
+	 * @param bIsATest is true if this is a test movement, which shouldn't cause any notifications
+	 *        (used by AI pathfinding, for example)
 	 * @param bNoCheck is true if we should skip checking for encroachment in the world or other actors
 	 * @return true if the actor has been successfully moved, or false if it couldn't fit.
 	 * 
