@@ -9,7 +9,7 @@
  * Scene component with a Blueprint construction hook and an editor fallback sprite.
  * The sprite gives the component a viewport marker when its descendants provide no visualization.
  */
-UCLASS(Blueprintable, BlueprintType, meta = (ChildCanTick = true))
+UCLASS(Blueprintable, BlueprintType, meta = (BlueprintSpawnableComponent, ChildCanTick = true))
 class TOROCORE_API UToroSceneComponent : public USceneComponent
 {
 	GENERATED_BODY()
