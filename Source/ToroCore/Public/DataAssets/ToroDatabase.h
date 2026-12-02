@@ -33,6 +33,9 @@ class UToroDatabase : public UToroDataAsset
 {
 	GENERATED_BODY()
 
+#if WITH_EDITOR
+	friend class FToroDatabaseCustomization;
+#endif
 public:
 
 	/** Empty lookup result with no struct type or payload. */

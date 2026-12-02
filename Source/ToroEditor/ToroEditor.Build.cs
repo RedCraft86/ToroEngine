@@ -21,6 +21,8 @@ public class ToroEditor : ModuleRules
 	        "ToolMenus",
 	        "AssetDefinition",
 	        "DeveloperSettings",
+	        "StructUtilsEditor",
+	        "GameplayTagsEditor",
 	        "ToroCore",
 	        "ToroSystems",
 	        "AsyncMessageSystem"
