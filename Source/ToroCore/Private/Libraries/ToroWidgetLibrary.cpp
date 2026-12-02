@@ -1,11 +1,11 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "Libraries/ToroWidgetLibrary.h"
+#include "Animation/WidgetAnimation.h"
 #include "Blueprint/WidgetBlueprintGeneratedClass.h"
 #include "Blueprint/UserWidget.h"
-#include "Animation/WidgetAnimation.h"
-#include "Utilities/RobAccess.h"
 #include "MovieScene.h"
+#include "RobAccess.h"
 
 ROB_DEFINE_FUNC(
 	UUserWidget,
