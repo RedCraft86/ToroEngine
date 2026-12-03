@@ -17,7 +17,7 @@
 #include "PropertyCustomizationHelpers.h"
 
 #define CLASS_NAME UToroDatabase
-#define LOCTEXT_NAMESPACE "ToroEngine"
+#define LOCTEXT_NAMESPACE "ToroEditor"
 class FToroDatabaseCustomization : public FToroClassCustomization
 {
 	class FEntryBuilder final : public FInstancedStructDataDetails

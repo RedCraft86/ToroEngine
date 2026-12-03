@@ -7,7 +7,7 @@
 #include "Toolkits/AssetEditorToolkitMenuContext.h"
 #include "DataAssets/ToroDataAsset.h"
 
-#define LOCTEXT_NAMESPACE "ToroEngine"
+#define LOCTEXT_NAMESPACE "ToroEditor"
 class FTBRefreshAsset final : public FToroToolbarButton
 {
 public:

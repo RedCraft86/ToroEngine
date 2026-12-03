@@ -8,7 +8,7 @@
 #include "Utilities/ToroValidation.h"
 #include "DataAssets/ToroDataAsset.h"
 
-#define LOCTEXT_NAMESPACE "ToroEngine"
+#define LOCTEXT_NAMESPACE "ToroEditor"
 class FTBValidateAsset final : public FToroToolbarButton
 {
 public:
