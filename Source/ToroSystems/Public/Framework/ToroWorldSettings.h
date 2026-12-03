@@ -34,4 +34,14 @@ public:
 			"T must derive from AToroWorldSettings");
 		return Cast<T>(GetWorldSettings(Context, T::StaticClass()));
 	}
+
+	UFUNCTION(BlueprintPure, Category = WorldSettings)
+	[[nodiscard]] FORCEINLINE bool IsMainLevelSettings() const
+	{
+		return bIsMainLevelSettings;
+	}
+
+protected:
+
+	bool bIsMainLevelSettings;
 };

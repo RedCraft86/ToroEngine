@@ -5,6 +5,7 @@
 #include "Engine/World.h"
 
 AToroWorldSettings::AToroWorldSettings()
+	: bIsMainLevelSettings(false)
 {
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bTickEvenWhenPaused = true;
@@ -34,4 +35,11 @@ AToroWorldSettings* AToroWorldSettings::GetWorldSettings(
 	}
 
 	return FoundObj;
+}
+
+void AToroWorldSettings::BeginPlay()
+{
+	Super::BeginPlay();
+	bIsMainLevelSettings = GetWorld()->GetWorldSettings() == this;
+}
 }
