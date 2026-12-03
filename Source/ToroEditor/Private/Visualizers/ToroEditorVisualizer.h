@@ -27,7 +27,7 @@ public:
 	/** Registers the mode and activates it when the Level Editor is ready. */
 	static void Register()
 	{
-		FEditorModeRegistry::Get().RegisterMode<FToroEditorVisualizer>(ModeID);
+		FEditorModeRegistry::Get().RegisterMode<FToroEditorVisualizer>(ModeID, INVTEXT("ToroEditorVisualizer"));
 		FLevelEditorModule& Module = FModuleManager::LoadModuleChecked<FLevelEditorModule>("LevelEditor");
 		LevelEditorCreatedHandle = Module.OnLevelEditorCreated().AddStatic(&FToroEditorVisualizer::Activate, true);
 		Activate(Module.GetFirstLevelEditor(), false);
@@ -112,6 +112,11 @@ private:
 	virtual bool IsCompatibleWith(FEditorModeID OtherModeID) const override
 	{
 		return true;
+	}
+
+	virtual bool RequiresLegacyViewportInteractions() const override
+	{
+		return false;
 	}
 
 	virtual void Render(const FSceneView* View, FViewport*, FPrimitiveDrawInterface* PDI) override
