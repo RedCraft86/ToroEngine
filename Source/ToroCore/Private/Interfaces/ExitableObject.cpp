@@ -5,6 +5,6 @@
 
 bool IExitableObject::RequestExit(UObject* Target, const UObject* Requester)
 {
-	return ToroUtilities::Implements<UExitableObject>(Target)
+	return ToroEngine::Implements<UExitableObject>(Target)
 		&& Execute_RequestExit(Target, Requester);
 }

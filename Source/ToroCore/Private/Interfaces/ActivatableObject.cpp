@@ -5,7 +5,7 @@
 
 bool IActivatableObject::GetActiveState(const UObject* Target)
 {
-	if (ToroUtilities::Implements<UActivatableObject>(Target))
+	if (ToroEngine::Implements<UActivatableObject>(Target))
 	{
 		return Execute_GetActiveState(Target);
 	}
@@ -14,7 +14,7 @@ bool IActivatableObject::GetActiveState(const UObject* Target)
 
 void IActivatableObject::SetActiveState(UObject* Target, bool bNewState)
 {
-	if (ToroUtilities::Implements<UActivatableObject>(Target))
+	if (ToroEngine::Implements<UActivatableObject>(Target))
 	{
 		Execute_SetActiveState(Target, bNewState);
 	}

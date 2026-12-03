@@ -8,7 +8,7 @@
 #include "Engine/World.h"
 
 #define LOCTEXT_NAMESPACE "ToroEditor"
-namespace ToroValidation
+namespace ToroEditor::Validation
 {
 	namespace
 	{

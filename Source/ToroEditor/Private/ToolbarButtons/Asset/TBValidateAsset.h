@@ -51,7 +51,7 @@ private:
 				if (UToroDataAsset* Asset = Cast<UToroDataAsset>(Object))
 				{
 					Asset->RefreshData();
-					ToroValidation::ValidateAsset(Asset);
+					ToroEditor::Validation::ValidateAsset(Asset);
 				}
 			}
 		}

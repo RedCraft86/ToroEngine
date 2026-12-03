@@ -7,7 +7,7 @@
 #include "UObject/Interface.h"
 #include "Engine/LatentActionManager.h"
 
-namespace ToroUtilities
+namespace ToroEngine
 {
 	/** Returns whether the target is valid and implements the specified Unreal interface. */
 	template<typename Interface>

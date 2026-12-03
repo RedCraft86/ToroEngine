@@ -35,7 +35,7 @@ private:
 		const UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
 		if (IsValid(World) && World->IsEditorWorld())
 		{
-			ToroValidation::ValidateWorld(World);
+			ToroEditor::Validation::ValidateWorld(World);
 		}
 	}
 };

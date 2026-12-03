@@ -6,7 +6,7 @@
 
 DEFINE_LOG_CATEGORY(LogToroEngine)
 
-namespace ToroLogging
+namespace ToroEngine::Logging
 {
 	void Log(Verbosity Verbosity, const FString& Message)
 	{

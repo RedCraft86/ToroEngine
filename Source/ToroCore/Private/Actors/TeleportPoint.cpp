@@ -84,7 +84,7 @@ ATeleportPoint::ATeleportPoint(): bUseSupportPlane(true)
 
 ATeleportPoint* ATeleportPoint::Get(const UObject* ContextObject, FName SearchTag)
 {
-	const UWorld* World = ToroUtilities::GetWorld(ContextObject);
+	const UWorld* World = ToroEngine::GetWorld(ContextObject);
 	if (!IsValid(World) || SearchTag.IsNone())
 	{
 		return nullptr;

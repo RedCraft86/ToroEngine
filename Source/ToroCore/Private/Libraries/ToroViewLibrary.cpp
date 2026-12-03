@@ -57,7 +57,7 @@ FTransform UToroViewLibrary::GetViewTransform(const UObject* ContextObject)
 
 TOptional<FTransform> UToroViewLibrary::TryGetViewTransform(const UObject* ContextObject)
 {
-	const UWorld* World = ToroUtilities::GetWorld(ContextObject);
+	const UWorld* World = ToroEngine::GetWorld(ContextObject);
 	if (!IsValid(World))
 	{
 		return {};

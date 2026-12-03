@@ -6,7 +6,7 @@
 
 TOROCORE_API DECLARE_LOG_CATEGORY_EXTERN(LogToroEngine, All, All)
 
-namespace ToroLogging
+namespace ToroEngine::Logging
 {
 	/** Severity of a Toro log message. Fatal terminates execution. */
 	enum Verbosity
@@ -23,6 +23,6 @@ namespace ToroLogging
 
 /** Logs a printf-style TCHAR format string with the source filename and line of the call. */
 #define TORO_LOG(Level, ...) \
-	::ToroLogging::Log( \
-		::ToroLogging::Verbosity::Level, \
-		::ToroLogging::LogPosition(TEXT(__FILE__), __LINE__) + FString::Printf(__VA_ARGS__))
+	::ToroEngine::Logging::Log( \
+		::ToroEngine::Logging::Verbosity::Level, \
+		::ToroEngine::Logging::LogPosition(TEXT(__FILE__), __LINE__) + FString::Printf(__VA_ARGS__))

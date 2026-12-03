@@ -8,7 +8,7 @@ class AActor;
 class UObject;
 class UWorld;
 
-namespace ToroValidation
+namespace ToroEditor::Validation
 {
 	/**
 	 * Runs the object's native data validation and opens the results in the Message Log.

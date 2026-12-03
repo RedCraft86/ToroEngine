@@ -4,7 +4,7 @@
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 
-namespace ToroUtilities
+namespace ToroEngine
 {
 	UWorld* GetWorld(const UObject* Context, bool bFindPossible)
 	{

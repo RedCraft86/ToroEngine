@@ -10,7 +10,7 @@
 
 UWorld* UToroWorldLibrary::GetWorldContext(const UObject* Target, bool bFindPossible)
 {
-	return ToroUtilities::GetWorld(Target, bFindPossible);
+	return ToroEngine::GetWorld(Target, bFindPossible);
 }
 
 void UToroWorldLibrary::ReloadLevel(const UObject* ContextObject, bool bAbsolute, const FString& Options)
@@ -33,7 +33,7 @@ void UToroWorldLibrary::CallRemoteEvent(const UObject* ContextObject, FName Even
 		return;
 	}
 
-	if (const UWorld* World = ToroUtilities::GetWorld(ContextObject))
+	if (const UWorld* World = ToroEngine::GetWorld(ContextObject))
 	{
 		for (const ULevel* Level : World->GetLevels())
 		{

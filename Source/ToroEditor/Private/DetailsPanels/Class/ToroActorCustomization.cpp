@@ -20,7 +20,7 @@ FReply FToroActorCustomization::OnValidateActor() const
 {
 	if (const AActor* Actor = GetPrimaryActor())
 	{
-		ToroValidation::ValidateActor(Actor);
+		ToroEditor::Validation::ValidateActor(Actor);
 	}
 
 	return FReply::Handled();
