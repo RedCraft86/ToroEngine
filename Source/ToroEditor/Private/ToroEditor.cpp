@@ -24,6 +24,7 @@
 #include "DetailsPanels/Class/ToroActorCustomization.h"
 #include "DetailsPanels/Class/ToroCharacterCustomization.h"
 #include "DetailsPanels/Class/ToroDatabaseCustomization.h"
+#include "DetailsPanels/Class/ActorBehaviorCustomization.h"
 
 #include "Actors/ToroActor.h"
 #include "Actors/ToroVolume.h"
@@ -52,6 +53,7 @@ void FToroEditorModule::StartupModule()
 	FToroClassCustomization::Register<FToroActorCustomization, AToroVolume>();
 	FToroClassCustomization::Register<FToroCharacterCustomization, AToroCharacter>();
 	FToroClassCustomization::Register<FToroDatabaseCustomization, UToroDatabase>();
+	FToroClassCustomization::Register<FActorBehaviorCustomization, UActorBehaviorBase>();
 
 	FToroRuntimeSettingsPage::Register();
 	FToroEditorVisualizer::Register();
