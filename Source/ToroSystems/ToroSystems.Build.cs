@@ -16,6 +16,7 @@ public class ToroSystems : ModuleRules
 	        "SlateCore",
 	        "CommonUI",
 	        "ToroCore",
+	        "UE5Coro"
         ]);
     }
 }
