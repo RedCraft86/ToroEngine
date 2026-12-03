@@ -41,3 +41,17 @@ AToroPlayerCameraManager* AToroPlayerCameraManager::GetPlayerCameraManager(
 
 	return FoundObj;
 }
+
+void AToroPlayerCameraManager::BeginPlay()
+{
+	Super::BeginPlay();
+
+	// Start the game faded out.
+	SetManualCameraFade(1.0f, FLinearColor::Black, true);
+
+	// Allow Motion Blur and Anti Aliasing to continue working while paused.
+	if (UWorld* World = GetWorld())
+	{
+		World->bIsCameraMoveableWhenPaused = true;
+	}
+}

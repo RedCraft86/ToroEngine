@@ -34,4 +34,8 @@ public:
 			"T must derive from AToroPlayerCameraManager");
 		return Cast<T>(GetPlayerCameraManager(Context, T::StaticClass()));
 	}
+
+protected:
+
+	virtual void BeginPlay() override;
 };
