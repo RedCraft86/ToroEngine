@@ -1,0 +1,27 @@
+// Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
+
+#include "Framework/ToroGameInstance.h"
+#include "Utilities/ToroUtilities.h"
+#include "Engine/World.h"
+
+UToroGameInstance::UToroGameInstance()
+{
+}
+
+UToroGameInstance* UToroGameInstance::GetGameInstance(
+	const UObject* ContextObject, TSubclassOf<UToroGameInstance> Class)
+{
+	const UWorld* World = ToroEngine::GetWorld(ContextObject);
+	if (!IsValid(World))
+	{
+		return nullptr;
+	}
+
+	UToroGameInstance* FoundObj = World->GetGameInstance<UToroGameInstance>();
+	if (!IsValid(FoundObj) || (IsValid(Class) && !FoundObj->IsA(Class)))
+	{
+		return nullptr;
+	}
+
+	return FoundObj;
+}

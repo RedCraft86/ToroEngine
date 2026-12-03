@@ -14,7 +14,8 @@ public class ToroSystems : ModuleRules
 	        "Engine",
 	        "Slate",
 	        "SlateCore",
-	        "ToroCore"
+	        "CommonUI",
+	        "ToroCore",
         ]);
     }
 }
