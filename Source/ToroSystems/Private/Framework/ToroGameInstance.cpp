@@ -25,3 +25,18 @@ UToroGameInstance* UToroGameInstance::GetGameInstance(
 
 	return FoundObj;
 }
+
+void UToroGameInstance::WorldBeginPlay()
+{
+	ReceiveWorldBeginPlay();
+}
+
+void UToroGameInstance::WorldEndPlay()
+{
+	ReceiveWorldEndPlay();
+}
+
+void UToroGameInstance::WorldTick(float DeltaTime, bool bGamePaused)
+{
+	ReceiveWorldTick(DeltaTime, bGamePaused);
+}

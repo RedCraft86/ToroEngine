@@ -13,6 +13,8 @@ class UToroGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 
+	friend class AToroWorldSettings;
+
 public:
 
 	TOROSYSTEMS_API UToroGameInstance();
@@ -34,4 +36,19 @@ public:
 			"T must derive from UToroGameInstance");
 		return Cast<T>(GetGameInstance(Context, T::StaticClass()));
 	}
+
+	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Begin Play")
+	void ReceiveWorldBeginPlay();
+
+	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World End Play")
+	void ReceiveWorldEndPlay();
+
+	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Tick")
+	void ReceiveWorldTick(float DeltaTime, bool bGamePaused);
+
+protected:
+
+	virtual void WorldBeginPlay();
+	virtual void WorldEndPlay();
+	virtual void WorldTick(float DeltaTime, bool bGamePaused);
 };

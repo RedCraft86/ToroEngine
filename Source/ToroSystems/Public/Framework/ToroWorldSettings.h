@@ -2,8 +2,11 @@
 
 #pragma once
 
+#include "DataTypes/CachedGetter.h"
 #include "GameFramework/WorldSettings.h"
 #include "ToroWorldSettings.generated.h"
+
+class UToroGameInstance;
 
 /**
  * Base world settings for the ToroEngine framework.
@@ -44,4 +47,9 @@ public:
 protected:
 
 	bool bIsMainLevelSettings;
+	TCachedGetter<UToroGameInstance> GameInstance;
+
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void Tick(float DeltaSeconds) override;
 };

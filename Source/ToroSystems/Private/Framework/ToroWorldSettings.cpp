@@ -1,11 +1,20 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "Framework/ToroWorldSettings.h"
+#include "Framework/ToroGameInstance.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 
 AToroWorldSettings::AToroWorldSettings()
 	: bIsMainLevelSettings(false)
+	, GameInstance([WeakThis = TWeakObjectPtr(this)] -> UToroGameInstance*
+	{
+		if (WeakThis.IsValid() && WeakThis->bIsMainLevelSettings)
+		{
+			return UToroGameInstance::Get(WeakThis.Get());
+		}
+		return nullptr;
+	})
 {
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bTickEvenWhenPaused = true;
@@ -41,5 +50,26 @@ void AToroWorldSettings::BeginPlay()
 {
 	Super::BeginPlay();
 	bIsMainLevelSettings = GetWorld()->GetWorldSettings() == this;
+	if (UToroGameInstance* GameInst = GameInstance.Get())
+	{
+		GameInst->WorldBeginPlay();
+	}
 }
+
+void AToroWorldSettings::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	Super::EndPlay(EndPlayReason);
+	if (UToroGameInstance* GameInst = GameInstance.Get())
+	{
+		GameInst->WorldEndPlay();
+	}
+}
+
+void AToroWorldSettings::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (UToroGameInstance* GameInst = GameInstance.Get())
+	{
+		GameInst->WorldTick(DeltaSeconds, GetWorld()->IsPaused());
+	}
 }
