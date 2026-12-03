@@ -1,22 +1,20 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "Libraries/ToroViewLibrary.h"
-#include "UObject/WeakObjectPtrTemplates.h"
-#include "GameFramework/PlayerController.h"
-#include "GameFramework/Actor.h"
-#include "Utilities/ToroLogging.h"
 #include "Utilities/ToroUtilities.h"
 #include "Kismet/GameplayStatics.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/Actor.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
-#include "Misc/FrameValue.h"
 #include "ConvexVolume.h"
 #include "UnrealClient.h"
 #include "SceneView.h"
 #if WITH_EDITOR
-#include "EditorViewportClient.h"
 #include "Editor.h"
+#include "EditorViewportClient.h"
 #endif
 
 bool UToroViewLibrary::IsActorInView(const UObject* ContextObject,
@@ -123,97 +121,4 @@ TOptional<FTransform> UToroViewLibrary::TryGetViewTransform(const UObject* Conte
 	}
 
 	return {};
-}
-
-bool UToroViewLibrary::StopCameraFade(const UObject* ContextObject)
-{
-	APlayerCameraManager* PCM = UGameplayStatics::GetPlayerCameraManager(ContextObject, 0);
-	if (IsValid(PCM))
-	{
-		PCM->StopCameraFade();
-		return true;
-	}
-	return false;
-}
-
-bool UToroViewLibrary::SetCameraFade(const UObject* ContextObject,
-	FLinearColor Color, float Alpha, bool bFadeAudio)
-{
-	APlayerCameraManager* PCM = UGameplayStatics::GetPlayerCameraManager(ContextObject, 0);
-	if (IsValid(PCM))
-	{
-		PCM->SetManualCameraFade(Alpha, Color, bFadeAudio);
-		return true;
-	}
-	return false;
-}
-
-bool UToroViewLibrary::StartCameraFade(const UObject* ContextObject, FLinearColor Color,
-	float Duration, float FromAlpha, float ToAlpha, bool bFadeAudio, bool bHoldAtEnd)
-{
-	if (FMath::IsFinite(Duration))
-	{
-		const float AdjustedDuration = FMath::Max(Duration, 0.0f);
-		APlayerCameraManager* PCM = UGameplayStatics::GetPlayerCameraManager(ContextObject, 0);
-		if (IsValid(PCM))
-		{
-			if (AdjustedDuration > 0.0f)
-			{
-				PCM->StartCameraFade(FromAlpha, ToAlpha, AdjustedDuration, Color, bFadeAudio, bHoldAtEnd);
-			}
-			else if (bHoldAtEnd)
-			{
-				PCM->SetManualCameraFade(ToAlpha, Color, bFadeAudio);
-			}
-			else
-			{
-				PCM->StopCameraFade();
-			}
-			return true;
-		}
-	}
-	else
-	{
-		TORO_LOG(Error, TEXT("Duration must be finite."));
-	}
-
-	return false;
-}
-
-AActor* UToroViewLibrary::GetPlayerViewTarget(const UObject* ContextObject)
-{
-	const APlayerController* PC = UGameplayStatics::GetPlayerController(ContextObject, 0);
-	return IsValid(PC) ? PC->GetViewTarget() : nullptr;
-}
-
-bool UToroViewLibrary::SetPlayerViewTarget(const UObject* ContextObject, AActor* NewTarget)
-{
-	APlayerController* PC = UGameplayStatics::GetPlayerController(ContextObject, 0);
-	if (IsValid(PC))
-	{
-		PC->SetViewTarget(NewTarget);
-		return true;
-	}
-	return false;
-}
-
-bool UToroViewLibrary::BlendPlayerViewTarget(const UObject* ContextObject, AActor* NewTarget,
-	float Duration, EViewTargetBlendFunction BlendFunc, float BlendExp, bool bLockOutgoing)
-{
-	if (FMath::IsFinite(Duration))
-	{
-		const float AdjustedDuration = FMath::Max(Duration, 0.0f);
-		APlayerController* PC = UGameplayStatics::GetPlayerController(ContextObject, 0);
-		if (IsValid(PC))
-		{
-			PC->SetViewTargetWithBlend(NewTarget, AdjustedDuration, BlendFunc, BlendExp, bLockOutgoing);
-			return true;
-		}
-	}
-	else
-	{
-		TORO_LOG(Error, TEXT("Duration must be finite."));
-	}
-
-	return false;
 }

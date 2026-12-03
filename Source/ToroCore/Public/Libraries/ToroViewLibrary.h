@@ -3,7 +3,6 @@
 #pragma once
 
 #include "Misc/Optional.h"
-#include "Camera/PlayerCameraManager.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "ToroViewLibrary.generated.h"
 
@@ -41,48 +40,4 @@ public:
 	 * Repeated queries can reuse the resolved transform within the same frame.
 	 */
 	[[nodiscard]] static TOROCORE_API TOptional<FTransform> TryGetViewTransform(const UObject* ContextObject);
-
-	/** Clears the player's camera fade. Returns false if the player has no camera manager. */
-	UFUNCTION(BlueprintCallable, Category = "Game|Player|View", meta = (WorldContext = ContextObject))
-	static TOROCORE_API bool StopCameraFade(const UObject* ContextObject);
-
-	/**
-	 * Applies a fixed fade, with Alpha from 0 (clear) to 1 (opaque).
-	 * Returns false if the player has no camera manager.
-	 */
-	UFUNCTION(BlueprintCallable, Category = "Game|Player|View", meta = (WorldContext = ContextObject))
-	static TOROCORE_API bool SetCameraFade(const UObject* ContextObject, FLinearColor Color = FLinearColor::Black,
-		float Alpha = 1.0f, bool bFadeAudio = true);
-
-	/**
-	 * Animates fade opacity from FromAlpha to ToAlpha. Returns false for nonfinite duration or missing camera manager.
-	 * @param Duration Fade time in seconds. Zero or negative values apply the end state immediately.
-	 * @param bHoldAtEnd Keep the final opacity instead of clearing the fade when it completes.
-	 */
-	UFUNCTION(BlueprintCallable, Category = "Game|Player|View",
-		meta = (WorldContext = ContextObject, AdvancedDisplay = "bFadeAudio, bHoldAtEnd"))
-	static TOROCORE_API bool StartCameraFade(const UObject* ContextObject, FLinearColor Color = FLinearColor::Black,
-		float Duration = 1.0f, float FromAlpha = 0.0f, float ToAlpha = 1.0f,
-		bool bFadeAudio = true, bool bHoldAtEnd = true);
-
-	/** Returns the player's current view target, or nullptr if unavailable. */
-	UFUNCTION(BlueprintCallable, Category = "Game|Player|View", meta = (WorldContext = ContextObject))
-	[[nodiscard]] static TOROCORE_API AActor* GetPlayerViewTarget(const UObject* ContextObject);
-
-	/** Requests an immediate switch to NewTarget. Returns false if the player controller is unavailable. */
-	UFUNCTION(BlueprintCallable, Category = "Game|Player|View",
-		meta = (WorldContext = ContextObject, DefaultToSelf = NewTarget))
-	static TOROCORE_API bool SetPlayerViewTarget(const UObject* ContextObject, AActor* NewTarget);
-
-	/**
-	 * Requests a blend to NewTarget. Returns false for a nonfinite duration or missing player controller.
-	 * @param Duration Blend time in seconds. Zero or negative values switch immediately.
-	 * @param BlendExp Curve exponent for blend functions that use it.
-	 * @param bLockOutgoing Hold the outgoing view at its last position for the duration of the blend.
-	 */
-	UFUNCTION(BlueprintCallable, Category = "Game|Player|View", meta = (WorldContext = ContextObject,
-		DefaultToSelf = NewTarget, AdvancedDisplay = "BlendFunc, BlendExp, bLockOutgoing"))
-	static TOROCORE_API bool BlendPlayerViewTarget(const UObject* ContextObject, AActor* NewTarget,
-		float Duration = 1.0f, EViewTargetBlendFunction BlendFunc = VTBlend_Linear,
-		float BlendExp = 0.0f, bool bLockOutgoing = false);
 };
