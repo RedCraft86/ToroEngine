@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "World/ToroWorldSettings.h"
+#include "World/WorldPostProcess.h"
 #include "Framework/ToroGameInstance.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
@@ -20,6 +21,8 @@ AToroWorldSettings::AToroWorldSettings()
 	PrimaryActorTick.bTickEvenWhenPaused = true;
 	PrimaryActorTick.bStartWithTickEnabled = true;
 	PrimaryActorTick.TickGroup = TG_DuringPhysics;
+
+	PostProcess = CreateDefaultSubobject<UWorldPostProcess>(TEXT("PostProcess"));
 
 #if WITH_EDITORONLY_DATA
 	bIsSpatiallyLoaded = false; // Stop World Partition from unloading this

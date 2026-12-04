@@ -6,6 +6,7 @@
 #include "GameFramework/WorldSettings.h"
 #include "ToroWorldSettings.generated.h"
 
+class UWorldPostProcess;
 class UToroGameInstance;
 
 /**
@@ -38,13 +39,20 @@ public:
 		return Cast<T>(GetWorldSettings(Context, T::StaticClass()));
 	}
 
+	[[nodiscard]] UWorldPostProcess* GetPostProcess() const
 	{
+		return PostProcess;
+	}
+
 	[[nodiscard]] FORCEINLINE bool IsMainWorldSettings() const
 	{
 		return bIsMainWorldSettings;
 	}
 
 protected:
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = WorldSettings)
+	TObjectPtr<UWorldPostProcess> PostProcess;
 
 	UPROPERTY(BlueprintReadOnly, Category = WorldSettings)
 	bool bIsMainWorldSettings;
