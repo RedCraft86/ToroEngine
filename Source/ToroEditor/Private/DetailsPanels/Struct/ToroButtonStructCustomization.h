@@ -36,6 +36,7 @@ class FToroButtonStructCustomization final : public FToroStructCustomization
 			Label = StructHandle->GetPropertyDisplayName();
 		}
 
+		const FText TooltipText = StructHandle->GetToolTipText();
 		static const FName META_WholeRowButton(TEXT("WholeRowButton"));
 		if (StructHandle->HasMetaData(META_WholeRowButton))
 		{
@@ -47,8 +48,12 @@ class FToroButtonStructCustomization final : public FToroStructCustomization
 				.AutoHeight()
 				[
 					SNew(STextBlock)
+					.Text(TooltipText)
 					.AutoWrapText(true)
-					.Text(StructHandle->GetToolTipText())
+					.Visibility(TooltipText.IsEmptyOrWhitespace()
+						? EVisibility::Collapsed
+						: EVisibility::Visible
+					)
 				]
 				+SVerticalBox::Slot()
 				.Padding(2.0f)
@@ -66,7 +71,7 @@ class FToroButtonStructCustomization final : public FToroStructCustomization
 			]
 			.ValueContent()
 			[
-				CreateButton(Label, StructHandle->GetToolTipText())
+				CreateButton(Label, TooltipText)
 			];
 		}
 	}
