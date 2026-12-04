@@ -21,9 +21,13 @@ class TCachedGetter final
 
 public:
 
-	TCachedGetter() = delete;
 	TCachedGetter(const TCachedGetter&) = delete;
 	TCachedGetter& operator=(const TCachedGetter&) = delete;
+
+	/** Default constructor initializing a null getter. Internal use only. */
+	TCachedGetter()
+		: Getter(nullptr)
+	{}
 
 	/** Stores a bound callback for later lookup. Construction does not invoke it. */
 	TCachedGetter(TFunction<T*()> InGetter)
