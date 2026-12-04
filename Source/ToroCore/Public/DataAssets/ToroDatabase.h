@@ -92,8 +92,14 @@ public:
 	template<typename T>
 	const T* Get(const FGameplayTag& Key) const
 	{
-		static_assert(TModels<CStaticStructProvider, T>::Value, "T must be a USTRUCT");
-		static_assert(TIsDerivedFrom<T, FToroDatabaseEntry>::Value, "T must derive from FToroDatabaseEntry");
+		static_assert(TModels<CStaticStructProvider, T>::Value,
+			"T must be an unreal-reflected USTRUCT");
+
+		static_assert(TIsDerivedFrom<T, FToroDatabaseEntry>::Value,
+			"T must derive from FToroDatabaseEntry");
+
+		static_assert(!std::is_same_v<T, FToroDatabaseEntry>,
+			"T must be a concrete type derived from FToroDatabaseEntry");
 
 		const FInstancedStruct& FoundValue = GetValue(Key);
 		return FoundValue.IsValid() ? FoundValue.GetPtr<T>() : nullptr;
