@@ -73,6 +73,9 @@ public:
 	template<typename T>
 	[[nodiscard]] const T* GetConfig()
 	{
+		static_assert(TModels<CStaticStructProvider, T>::Value,
+			"T must be an unreal-reflected USTRUCT");
+
 		static_assert(TIsDerivedFrom<T, FToroWorldConfig>::Value,
 			"T must derive from FToroWorldConfig");
 
