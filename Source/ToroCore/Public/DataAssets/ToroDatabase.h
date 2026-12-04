@@ -92,11 +92,8 @@ public:
 	template<typename T>
 	const T* Get(const FGameplayTag& Key) const
 	{
-		static_assert(TModels<CStaticStructProvider, T>::Value,
-			"StructType must be a USTRUCT");
-
-		static_assert(TIsDerivedFrom<T, FToroDatabaseEntry>::Value,
-			"StructType must derive from FToroDatabaseEntry");
+		static_assert(TModels<CStaticStructProvider, T>::Value, "T must be a USTRUCT");
+		static_assert(TIsDerivedFrom<T, FToroDatabaseEntry>::Value, "T must derive from FToroDatabaseEntry");
 
 		const FInstancedStruct& FoundValue = GetValue(Key);
 		return FoundValue.IsValid() ? FoundValue.GetPtr<T>() : nullptr;
