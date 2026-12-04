@@ -2,21 +2,36 @@
 
 #pragma once
 
+#include <type_traits>
+#if WITH_EDITORONLY_DATA
+#include "DataTypes/ToroButtonStruct.h"
+#endif
+#include "ToroWorldConfig.h"
 #include "DataTypes/CachedGetter.h"
+#include "Framework/ToroGameInstance.h"
 #include "GameFramework/WorldSettings.h"
+#include "StructUtils/InstancedStruct.h"
 #include "ToroWorldSettings.generated.h"
 
 class UWorldPostProcess;
-class UToroGameInstance;
 
 /**
- * Base world settings for the ToroEngine framework.
+ * World settings for ToroEngine maps.
+ * Uses AToroGameMode by default and provides fallback post-process settings.
+ * 
+ * Game systems can define FToroWorldConfig types for per-map settings.
+ * Edit their values in World Settings and read them at runtime with GetConfig<T>().
+ * 
+ * Also forwards world begin play, tick, and end play to UToroGameInstance.
  */
 UCLASS(MinimalAPI, Blueprintable, BlueprintType)
 class AToroWorldSettings : public AWorldSettings
 {
 	GENERATED_BODY()
 
+#if WITH_EDITOR
+	friend class FToroWorldSettingsCustomization;
+#endif
 public:
 
 	TOROSYSTEMS_API AToroWorldSettings();
@@ -39,27 +54,79 @@ public:
 		return Cast<T>(GetWorldSettings(Context, T::StaticClass()));
 	}
 
+	/** Returns the world settings' fallback post-process component. */
 	[[nodiscard]] UWorldPostProcess* GetPostProcess() const
 	{
 		return PostProcess;
 	}
 
+	/** Returns whether this instance is the world's primary settings actor, determined at BeginPlay. */
 	[[nodiscard]] FORCEINLINE bool IsMainWorldSettings() const
 	{
 		return bIsMainWorldSettings;
 	}
 
+	/**
+	 * Returns the config stored as exactly T, or nullptr if that type is absent.
+	 * A config refresh can invalidate the returned pointer.
+	 */
+	template<typename T>
+	[[nodiscard]] const T* GetConfig()
+	{
+		static_assert(TIsDerivedFrom<T, FToroWorldConfig>::Value,
+			"T must derive from FToroWorldConfig");
+
+		static_assert(!std::is_same_v<T, FToroWorldConfig>,
+			"T must be a concrete type derived from FToroWorldConfig");
+
+		const UScriptStruct* StructType = T::StaticStruct();
+		for (const TInstancedStruct<FToroWorldConfig>& Config : Configs)
+		{
+			if (Config.IsValid() && Config.GetScriptStruct() == StructType)
+			{
+				return Config.GetPtr<T>();
+			}
+		}
+
+		return nullptr;
+	}
+
 protected:
 
+	/** Provides the world's fallback post-process settings. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = WorldSettings)
 	TObjectPtr<UWorldPostProcess> PostProcess;
 
+	/** Per-map settings contributed by game systems. Each config type has its own entry. */
+	UPROPERTY(EditAnywhere, Category = WorldSettings)
+	TArray<TInstancedStruct<FToroWorldConfig>> Configs;
+
+	/** Whether this actor is the world's primary settings instance, determined at BeginPlay. */
 	UPROPERTY(BlueprintReadOnly, Category = WorldSettings)
 	bool bIsMainWorldSettings;
 
 	TCachedGetter<UToroGameInstance> GameInstance;
 
-	virtual void BeginPlay() override;
-	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
-	virtual void Tick(float DeltaSeconds) override;
+	virtual TOROSYSTEMS_API void BeginPlay() override;
+	virtual TOROSYSTEMS_API void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual TOROSYSTEMS_API void Tick(float DeltaSeconds) override;
+
+#if WITH_EDITOR
+	virtual TOROSYSTEMS_API void PostLoad() override;
+	virtual TOROSYSTEMS_API void PostActorCreated() override;
+	virtual TOROSYSTEMS_API void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
+#endif
+
+private:
+
+#if WITH_EDITORONLY_DATA
+	/** Adds missing config types and removes invalid entries while preserving existing config values. */
+	UPROPERTY(EditAnywhere, Category = WorldConfigs, DisplayName = "Refresh Configs", meta = (WholeRowButton))
+	FToroButtonStruct RefreshConfigsButton;
+#endif
+
+#if WITH_EDITOR
+	void PruneInvalidConfigs();
+	void RefreshWorldConfigs(bool bTransactional = false);
+#endif
 };

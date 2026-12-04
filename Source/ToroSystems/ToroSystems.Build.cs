@@ -18,5 +18,12 @@ public class ToroSystems : ModuleRules
 	        "ToroCore",
 	        "UE5Coro"
         ]);
+
+        if (Target.Type == TargetType.Editor)
+        {
+	        PrivateDependencyModuleNames.AddRange([
+		        "UnrealEd"
+	        ]);
+        }
     }
 }

@@ -3,9 +3,12 @@
 #include "World/ToroWorldSettings.h"
 #include "World/WorldPostProcess.h"
 #include "Framework/ToroGameMode.h"
-#include "Framework/ToroGameInstance.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
+#if WITH_EDITOR
+#include "ScopedTransaction.h"
+#include "UObject/UObjectIterator.h"
+#endif
 
 AToroWorldSettings::AToroWorldSettings()
 	: bIsMainWorldSettings(false)
@@ -32,6 +35,10 @@ AToroWorldSettings::AToroWorldSettings()
 #endif
 	bEnableAutoLODGeneration = false; // Exclude from HLOD
 	SetCanBeDamaged(false);
+
+#if WITH_EDITOR && WITH_EDITORONLY_DATA
+	(*RefreshConfigsButton).AddUObject(this, &AToroWorldSettings::RefreshWorldConfigs, true);
+#endif
 }
 
 AToroWorldSettings* AToroWorldSettings::GetWorldSettings(
@@ -54,8 +61,10 @@ AToroWorldSettings* AToroWorldSettings::GetWorldSettings(
 
 void AToroWorldSettings::BeginPlay()
 {
-	Super::BeginPlay();
 	bIsMainWorldSettings = GetWorld()->GetWorldSettings() == this;
+
+	Super::BeginPlay();
+
 	if (UToroGameInstance* GameInst = GameInstance.Get())
 	{
 		GameInst->WorldBeginPlay();
@@ -79,3 +88,76 @@ void AToroWorldSettings::Tick(float DeltaSeconds)
 		GameInst->WorldTick(DeltaSeconds, GetWorld()->IsPaused());
 	}
 }
+
+#if WITH_EDITOR
+void AToroWorldSettings::PostLoad()
+{
+	Super::PostLoad();
+	RefreshWorldConfigs();
+}
+
+void AToroWorldSettings::PostActorCreated()
+{
+	Super::PostActorCreated();
+	RefreshWorldConfigs();
+}
+
+void AToroWorldSettings::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
+{
+	Super::PostEditChangeProperty(PropertyChangedEvent);
+	if (PropertyChangedEvent.GetPropertyName() == GET_MEMBER_NAME_CHECKED(ThisClass, Configs))
+	{
+		PruneInvalidConfigs();
+	}
+}
+
+void AToroWorldSettings::PruneInvalidConfigs()
+{
+	Configs.RemoveAllSwap([](const TInstancedStruct<FToroWorldConfig>& Config)
+	{
+		return !Config.IsValid();
+	});
+}
+
+void AToroWorldSettings::RefreshWorldConfigs(bool bTransactional)
+{
+	TArray<const UScriptStruct*> MissingTypes;
+	const UScriptStruct* BaseStruct = FToroWorldConfig::StaticStruct();
+	for (TObjectIterator<UScriptStruct> It; It; ++It)
+	{
+		const UScriptStruct* Struct = *It;
+		if (Struct != BaseStruct && Struct->IsChildOf(BaseStruct))
+		{
+			if (!Configs.FindByPredicate([Struct](const TInstancedStruct<FToroWorldConfig>& Config)
+			{
+				return Config.GetScriptStruct() == Struct;
+			}))
+			{
+				MissingTypes.Add(Struct);
+			}
+		}
+	}
+
+	if (MissingTypes.IsEmpty() && !Configs.ContainsByPredicate([](const TInstancedStruct<FToroWorldConfig>& Config)
+	{
+		return !Config.IsValid();
+	}))
+	{
+		return;
+	}
+
+	const FScopedTransaction Transaction(TEXT("ToroWorldSettings"),
+		NSLOCTEXT("ToroEngine", "RefreshWorldConfigs", "Refresh World Configs"), this, bTransactional);
+	if (bTransactional)
+	{
+		Modify();
+	}
+
+	for (const UScriptStruct* Struct : MissingTypes)
+	{
+		Configs.Emplace_GetRef().InitializeAsScriptStruct(Struct);
+	}
+
+	PruneInvalidConfigs();
+}
+#endif
