@@ -2,6 +2,7 @@
 
 #include "World/ToroWorldSettings.h"
 #include "World/WorldPostProcess.h"
+#include "Framework/ToroGameMode.h"
 #include "Framework/ToroGameInstance.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
@@ -23,6 +24,8 @@ AToroWorldSettings::AToroWorldSettings()
 	PrimaryActorTick.TickGroup = TG_DuringPhysics;
 
 	PostProcess = CreateDefaultSubobject<UWorldPostProcess>(TEXT("PostProcess"));
+
+	DefaultGameMode = AToroGameMode::StaticClass();
 
 #if WITH_EDITORONLY_DATA
 	bIsSpatiallyLoaded = false; // Stop World Partition from unloading this
