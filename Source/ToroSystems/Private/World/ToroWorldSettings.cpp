@@ -6,10 +6,10 @@
 #include "Engine/World.h"
 
 AToroWorldSettings::AToroWorldSettings()
-	: bIsMainLevelSettings(false)
-	, GameInstance([WeakThis = TWeakObjectPtr(this)] -> UToroGameInstance*
+	: bIsMainWorldSettings(false)
+	, GameInstance([WeakThis = TWeakObjectPtr(this)]() -> UToroGameInstance*
 	{
-		if (WeakThis.IsValid() && WeakThis->bIsMainLevelSettings)
+		if (WeakThis.IsValid() && WeakThis->bIsMainWorldSettings)
 		{
 			return UToroGameInstance::Get(WeakThis.Get());
 		}
@@ -49,7 +49,7 @@ AToroWorldSettings* AToroWorldSettings::GetWorldSettings(
 void AToroWorldSettings::BeginPlay()
 {
 	Super::BeginPlay();
-	bIsMainLevelSettings = GetWorld()->GetWorldSettings() == this;
+	bIsMainWorldSettings = GetWorld()->GetWorldSettings() == this;
 	if (UToroGameInstance* GameInst = GameInstance.Get())
 	{
 		GameInst->WorldBeginPlay();

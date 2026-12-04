@@ -38,15 +38,17 @@ public:
 		return Cast<T>(GetWorldSettings(Context, T::StaticClass()));
 	}
 
-	UFUNCTION(BlueprintPure, Category = WorldSettings)
-	[[nodiscard]] FORCEINLINE bool IsMainLevelSettings() const
 	{
-		return bIsMainLevelSettings;
+	[[nodiscard]] FORCEINLINE bool IsMainWorldSettings() const
+	{
+		return bIsMainWorldSettings;
 	}
 
 protected:
 
-	bool bIsMainLevelSettings;
+	UPROPERTY(BlueprintReadOnly, Category = WorldSettings)
+	bool bIsMainWorldSettings;
+
 	TCachedGetter<UToroGameInstance> GameInstance;
 
 	virtual void BeginPlay() override;
