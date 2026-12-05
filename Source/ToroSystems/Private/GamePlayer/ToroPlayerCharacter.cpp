@@ -10,6 +10,12 @@ AToroPlayerCharacter::AToroPlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = true;
 	PrimaryActorTick.TickGroup = TG_PrePhysics;
+
+#if WITH_EDITORONLY_DATA
+	bIsSpatiallyLoaded = false; // Stop World Partition from unloading this
+#endif
+	bEnableAutoLODGeneration = false; // Exclude from HLOD
+	SetCanBeDamaged(false);
 }
 
 AToroPlayerCharacter* AToroPlayerCharacter::GetPlayerCharacter(

@@ -14,6 +14,12 @@ AToroPlayerController::AToroPlayerController()
 	bShouldPerformFullTickWhenPaused = true;
 
 	PlayerCameraManagerClass = AToroPlayerCameraManager::StaticClass();
+
+#if WITH_EDITORONLY_DATA
+	bIsSpatiallyLoaded = false; // Stop World Partition from unloading this
+#endif
+	bEnableAutoLODGeneration = false; // Exclude from HLOD
+	SetCanBeDamaged(false);
 }
 
 AToroPlayerController* AToroPlayerController::GetPlayerController(
