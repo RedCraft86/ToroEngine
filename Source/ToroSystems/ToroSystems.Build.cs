@@ -14,7 +14,9 @@ public class ToroSystems : ModuleRules
 	        "Engine",
 	        "Slate",
 	        "SlateCore",
+	        "UMG",
 	        "CommonUI",
+	        "DeveloperSettings",
 	        "ToroCore",
 	        "UE5Coro"
         ]);
