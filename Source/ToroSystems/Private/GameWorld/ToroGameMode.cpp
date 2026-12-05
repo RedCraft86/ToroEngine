@@ -1,11 +1,11 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
-#include "Framework/ToroGameMode.h"
-#include "Framework/ToroGameState.h"
-#include "Framework/ToroPlayerController.h"
-#include "Framework/ToroPlayerCharacter.h"
-#include "Framework/ToroPlayerState.h"
-#include "Framework/ToroPlayerHUD.h"
+#include "GameWorld/ToroGameMode.h"
+#include "GameWorld/ToroGameState.h"
+#include "GamePlayer/ToroPlayerController.h"
+#include "GamePlayer/ToroPlayerCharacter.h"
+#include "GamePlayer/ToroPlayerState.h"
+#include "GamePlayer/ToroPlayerHUD.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 

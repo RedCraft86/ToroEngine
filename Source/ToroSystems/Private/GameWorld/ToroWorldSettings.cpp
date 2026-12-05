@@ -1,8 +1,8 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
-#include "World/ToroWorldSettings.h"
-#include "World/WorldPostProcess.h"
-#include "Framework/ToroGameMode.h"
+#include "GameWorld/ToroWorldSettings.h"
+#include "GameWorld/WorldPostProcess.h"
+#include "GameWorld/ToroGameMode.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 #if WITH_EDITOR

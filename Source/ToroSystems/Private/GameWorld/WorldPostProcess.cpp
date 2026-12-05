@@ -1,6 +1,6 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
-#include "World/WorldPostProcess.h"
+#include "GameWorld/WorldPostProcess.h"
 
 UWorldPostProcess::UWorldPostProcess(): Priority(0.0f)
 {

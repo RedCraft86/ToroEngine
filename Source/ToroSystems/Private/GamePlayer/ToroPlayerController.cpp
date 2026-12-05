@@ -1,7 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
-#include "Framework/ToroPlayerController.h"
-#include "Framework/ToroPlayerCameraManager.h"
+#include "GamePlayer/ToroPlayerController.h"
+#include "GamePlayer/ToroPlayerCameraManager.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 

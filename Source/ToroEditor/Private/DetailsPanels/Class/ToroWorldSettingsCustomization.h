@@ -3,8 +3,8 @@
 #pragma once
 
 #include "DetailsPanels/ToroClassCustomization.h"
+#include "GameWorld/ToroWorldSettings.h"
 #include "Widgets/Text/STextBlock.h"
-#include "World/ToroWorldSettings.h"
 #include "InstancedStructDetails.h"
 #include "DetailCategoryBuilder.h"
 #include "DetailWidgetRow.h"

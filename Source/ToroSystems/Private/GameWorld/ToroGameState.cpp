@@ -1,6 +1,6 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
-#include "Framework/ToroGameState.h"
+#include "GameWorld/ToroGameState.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 
