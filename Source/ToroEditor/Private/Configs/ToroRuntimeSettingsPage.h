@@ -65,7 +65,7 @@ class FToroRuntimeSettingsPage final
 		DetailsArgs.bAllowSearch = false;
 		DetailsArgs.bShowOptions = false;
 
-		FSlateFontInfo HeadingFont = FAppStyle::GetFontStyle("PropertyWindow.BoldFont");
+		FSlateFontInfo HeadingFont = FAppStyle::GetFontStyle("PropertyWindow.NormalFont");
 		HeadingFont.Size = 16.0f;
 
 		for (const UClass* Class : Classes)
@@ -84,18 +84,17 @@ class FToroRuntimeSettingsPage final
 
 			Content.AddSlot()
 			.AutoHeight()
-			.Padding(0.0f, 0.0f, 0.0f, 4.0f)
 			[
-				SNew(STextBlock)
-				.Font(HeadingFont)
-				.Text(Settings->GetSectionText())
-			];
-
-			Content.AddSlot()
-			.AutoHeight()
-			.Padding(0.0f, 0.0f, 0.0f, 16.0f)
-			[
-				Details
+				SNew(SExpandableArea)
+				.AreaTitleFont(HeadingFont)
+				.AreaTitle(Settings->GetSectionText())
+				.BorderImage(FStyleDefaults::GetNoBrush())
+				.AllowAnimatedTransition(false)
+				.HeaderPadding(FMargin(8.0f))
+				.BodyContent()
+				[
+					Details
+				]
 			];
 		}
 	}
@@ -104,12 +103,21 @@ public:
 
 	static void Register()
 	{
+		static const FSlateColorBrush InsetBrush(FStyleColors::Recessed);
+
 		const TSharedRef<SVerticalBox> Content = SNew(SVerticalBox);
 		Page = SNew(SScrollBox)
 			+SScrollBox::Slot()
-			.Padding(12.0f)
+			.Padding(1.0f)
+			.FillSize(1.0f)
 			[
-				Content
+				SNew(SBorder)
+				.VAlign(VAlign_Fill)
+				.Padding(FMargin(0.0f))
+				.BorderImage(&InsetBrush)
+				[
+					Content
+				]
 			];
 
 		ISettingsModule& Module = FModuleManager::LoadModuleChecked<ISettingsModule>("Settings");
