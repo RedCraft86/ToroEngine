@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 
 AToroPlayerController::AToroPlayerController()
+	: PauseRequests(FRequestSet::Make())
 {
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = true;
@@ -20,6 +21,8 @@ AToroPlayerController::AToroPlayerController()
 #endif
 	bEnableAutoLODGeneration = false; // Exclude from HLOD
 	SetCanBeDamaged(false);
+
+	PauseRequests->OnChanged().AddUObject(this, &AToroPlayerController::OnPauseRequestsChanged);
 }
 
 AToroPlayerController* AToroPlayerController::GetPlayerController(
@@ -38,4 +41,19 @@ AToroPlayerController* AToroPlayerController::GetPlayerController(
 	}
 
 	return FoundObj;
+}
+
+void AToroPlayerController::RequestPause(const UObject* Source)
+{
+	PauseRequests->Add(Source);
+}
+
+void AToroPlayerController::ReleasePause(const UObject* Source)
+{
+	PauseRequests->Remove(Source);
+}
+
+void AToroPlayerController::OnPauseRequestsChanged()
+{
+	SetPause(!PauseRequests->IsEmpty());
 }

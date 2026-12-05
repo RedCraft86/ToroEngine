@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "DataTypes/RequestSet.h"
 #include "GameFramework/PlayerController.h"
 #include "ToroPlayerController.generated.h"
 
@@ -35,4 +36,15 @@ public:
 			"T must derive from AToroPlayerController");
 		return Cast<T>(GetPlayerController(Context, T::StaticClass()));
 	}
+
+	UFUNCTION(BlueprintCallable, Category = PlayerController, meta = (DefaultToSelf = Source))
+	virtual void RequestPause(const UObject* Source);
+
+	UFUNCTION(BlueprintCallable, Category = PlayerController, meta = (DefaultToSelf = Source))
+	virtual void ReleasePause(const UObject* Source);
+
+private:
+
+	TSharedPtr<FRequestSet> PauseRequests;
+	void OnPauseRequestsChanged();
 };
