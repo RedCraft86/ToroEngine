@@ -84,20 +84,20 @@ struct TOROCORE_API FToroIdentity final
 		Record << SA_VALUE(TEXT("Group"), Identity.Group) << SA_VALUE(TEXT("Guid"), Identity.Guid);
 	}
 
-	FORCEINLINE bool Serialize(FArchive& Ar)
+	bool Serialize(FArchive& Ar)
 	{
 		Ar << *this;
 		return true;
 	}
 
-	FORCEINLINE bool Serialize(FStructuredArchive::FSlot Slot)
+	bool Serialize(FStructuredArchive::FSlot Slot)
 	{
 		Slot << *this;
 		return true;
 	}
 
 	/** Returns whether both the group and GUID are valid. */
-	[[nodiscard]] FORCEINLINE bool IsValid() const
+	[[nodiscard]] bool IsValid() const
 	{
 		return Group.IsValid() && Guid.IsValid();
 	}

@@ -33,7 +33,7 @@ struct TOROCORE_API FInlineFloatCurve final
 	}
 
 	/** Returns the assigned asset, or nullptr when the curve uses inline data. */
-	[[nodiscard]] FORCEINLINE const UCurveFloat* GetCurveAsset() const
+	[[nodiscard]] const UCurveFloat* GetCurveAsset() const
 	{
 		return Curve.ExternalCurve;
 	}
@@ -92,7 +92,7 @@ struct TOROCORE_API FInlineVectorCurve final
 	}
 
 	/** Returns the assigned asset, or nullptr when the curve uses inline data. */
-	[[nodiscard]] FORCEINLINE const UCurveVector* GetCurveAsset() const
+	[[nodiscard]] const UCurveVector* GetCurveAsset() const
 	{
 		return Curve.ExternalCurve;
 	}
@@ -154,7 +154,7 @@ struct TOROCORE_API FInlineColorCurve final
 	}
 
 	/** Returns the assigned asset, or nullptr when the curve uses inline data. */
-	[[nodiscard]] FORCEINLINE const UCurveLinearColor* GetCurveAsset() const
+	[[nodiscard]] const UCurveLinearColor* GetCurveAsset() const
 	{
 		return Curve.ExternalCurve;
 	}

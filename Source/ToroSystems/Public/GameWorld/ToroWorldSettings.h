@@ -61,7 +61,7 @@ public:
 	}
 
 	/** Returns whether this instance is the world's primary settings actor, determined at BeginPlay. */
-	[[nodiscard]] FORCEINLINE bool IsMainWorldSettings() const
+	[[nodiscard]] bool IsMainWorldSettings() const
 	{
 		return bIsMainWorldSettings;
 	}

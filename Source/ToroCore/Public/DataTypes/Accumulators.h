@@ -60,7 +60,7 @@ namespace ToroEngine::Private
 		}
 
 		/** Registers listeners for value changes and removal of expired sources. */
-		[[nodiscard]] FORCEINLINE FSimpleMulticastDelegate::RegistrationType& OnChanged()
+		[[nodiscard]] FSimpleMulticastDelegate::RegistrationType& OnChanged()
 		{
 			return OnChangedEvent;
 		}
@@ -207,7 +207,7 @@ public:
 		return NewAccumulator;
 	}
 
-	[[nodiscard]] FORCEINLINE const TMap<TWeakObjectPtr<const UObject>, T>& operator*() const
+	[[nodiscard]] const TMap<TWeakObjectPtr<const UObject>, T>& operator*() const
 	{
 		return InnerMap;
 	}
@@ -301,7 +301,7 @@ public:
 		return NewAccumulator;
 	}
 
-	[[nodiscard]] FORCEINLINE const TArray<TPair<TWeakObjectPtr<const UObject>, T>>& operator*() const
+	[[nodiscard]] const TArray<TPair<TWeakObjectPtr<const UObject>, T>>& operator*() const
 	{
 		return InnerArray;
 	}

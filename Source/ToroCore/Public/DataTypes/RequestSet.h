@@ -69,31 +69,31 @@ public:
 		return NewSet;
 	}
 
-	[[nodiscard]] FORCEINLINE const TSet<TWeakObjectPtr<const UObject>>& operator*() const
+	[[nodiscard]] const TSet<TWeakObjectPtr<const UObject>>& operator*() const
 	{
 		return InnerSet;
 	}
 
 	/** Registers listeners for membership changes, including automatic removal after garbage collection. */
-	[[nodiscard]] FORCEINLINE FSimpleMulticastDelegate::RegistrationType& OnChanged()
+	[[nodiscard]] FSimpleMulticastDelegate::RegistrationType& OnChanged()
 	{
 		return OnChangedEvent;
 	}
 
 	/** Returns the number of stored requests, including expired entries awaiting cleanup. */
-	[[nodiscard]] FORCEINLINE int32 Num() const
+	[[nodiscard]] int32 Num() const
 	{
 		return InnerSet.Num();
 	}
 
 	/** Returns whether there are no stored requests. */
-	[[nodiscard]] FORCEINLINE bool IsEmpty() const
+	[[nodiscard]] bool IsEmpty() const
 	{
 		return InnerSet.IsEmpty();
 	}
 
 	/** Returns whether the requester has an entry in the set. */
-	[[nodiscard]] FORCEINLINE bool Contains(const UObject* Requester) const
+	[[nodiscard]] bool Contains(const UObject* Requester) const
 	{
 		return InnerSet.Contains(Requester);
 	}

@@ -45,7 +45,7 @@ public:
 	}
 
 	/** Returns whether the weak cache currently points to a valid object. */
-	[[nodiscard]] FORCEINLINE bool IsCached() const
+	[[nodiscard]] bool IsCached() const
 	{
 		return Cache.IsValid();
 	}
@@ -73,7 +73,7 @@ public:
 	}
 
 	/** Discards the cached result so the next lookup runs the callback again. */
-	FORCEINLINE void Reset()
+	void Reset()
 	{
 		Cache.Reset();
 	}

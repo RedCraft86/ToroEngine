@@ -23,7 +23,7 @@ struct TOROCORE_API FToroButtonStruct final
 	}
 
 	/** Provides access to register or remove native listeners. */
-	[[nodiscard]] FORCEINLINE FSimpleMulticastDelegate::RegistrationType& OnTriggered()
+	[[nodiscard]] FSimpleMulticastDelegate::RegistrationType& OnTriggered()
 	{
 		return NativeDelegate;
 	}

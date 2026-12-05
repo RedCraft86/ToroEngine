@@ -83,7 +83,7 @@ public:
 	}
 
 	/** Returns whether the cache holds a valid behavior. */
-	[[nodiscard]] FORCEINLINE bool IsCached() const
+	[[nodiscard]] bool IsCached() const
 	{
 		return Reference.IsValid();
 	}
