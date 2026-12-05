@@ -37,11 +37,11 @@ FPostProcessVolumeProperties UWorldPostProcess::GetProperties() const
 	return Properties;
 }
 
-bool UWorldPostProcess::EncompassesPoint(FVector, float, float* OutDistanceToPoint)
+bool UWorldPostProcess::EncompassesPoint(FVector, float, float* OutDistToPoint)
 {
-	if (OutDistanceToPoint)
+	if (OutDistToPoint)
 	{
-		*OutDistanceToPoint = 0.0f;
+		*OutDistToPoint = 0.0f;
 	}
 	return true;
 }

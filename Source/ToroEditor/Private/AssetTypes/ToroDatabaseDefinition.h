@@ -6,7 +6,7 @@
 #include "AssetTypes/ToroAssetDefinition.h"
 #include "ToroDatabaseDefinition.generated.h"
 
-UCLASS(MinimalAPI)
+UCLASS()
 class UToroDatabaseDefinition final : public UToroAssetDefinition
 {
 	GENERATED_BODY()

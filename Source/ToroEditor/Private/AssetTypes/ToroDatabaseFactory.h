@@ -6,7 +6,7 @@
 #include "AssetTypes/ToroAssetFactory.h"
 #include "ToroDatabaseFactory.generated.h"
 
-UCLASS(MinimalAPI)
+UCLASS()
 class UToroDatabaseFactory final : public UToroAssetFactory
 {
 	GENERATED_BODY()

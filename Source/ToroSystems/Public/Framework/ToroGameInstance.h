@@ -8,8 +8,8 @@
 /**
  * Base game instance for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType)
-class UToroGameInstance : public UGameInstance
+UCLASS(Blueprintable, BlueprintType)
+class TOROSYSTEMS_API UToroGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 
@@ -17,7 +17,7 @@ class UToroGameInstance : public UGameInstance
 
 public:
 
-	TOROSYSTEMS_API UToroGameInstance();
+	UToroGameInstance();
 
 	/**
 	 * Returns the context's Toro game instance, or nullptr if no matching instance exists.
@@ -25,7 +25,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API UToroGameInstance* GetGameInstance(
+	[[nodiscard]] static UToroGameInstance* GetGameInstance(
 		const UObject* ContextObject, TSubclassOf<UToroGameInstance> Class);
 
 	/** Returns the context's game instance as T, or nullptr if no compatible instance exists. */

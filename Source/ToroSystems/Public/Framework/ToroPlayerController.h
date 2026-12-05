@@ -9,14 +9,14 @@
  * Base player controller for the ToroEngine framework.
  * Uses AToroPlayerCameraManager by default.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType)
-class AToroPlayerController : public APlayerController
+UCLASS(Blueprintable, BlueprintType)
+class TOROSYSTEMS_API AToroPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API AToroPlayerController();
+	AToroPlayerController();
 
 	/**
 	 * Returns the Toro player controller, or nullptr if no matching controller is available.
@@ -24,7 +24,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroPlayerController* GetPlayerController(
+	[[nodiscard]] static AToroPlayerController* GetPlayerController(
 		const UObject* ContextObject, TSubclassOf<AToroPlayerController> Class);
 
 	/** Returns the player controller as T, or nullptr if no compatible controller is available. */

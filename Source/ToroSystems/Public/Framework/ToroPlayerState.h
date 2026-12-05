@@ -8,14 +8,14 @@
 /**
  * Base player state for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType, meta = (ChildCanTick = true))
-class AToroPlayerState : public APlayerState
+UCLASS(Blueprintable, BlueprintType, meta = (ChildCanTick = true))
+class TOROSYSTEMS_API AToroPlayerState : public APlayerState
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API AToroPlayerState();
+	AToroPlayerState();
 
 	/**
 	 * Returns the Toro player state, or nullptr if no matching state is available.
@@ -23,7 +23,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroPlayerState* GetPlayerState(
+	[[nodiscard]] static AToroPlayerState* GetPlayerState(
 		const UObject* ContextObject, TSubclassOf<AToroPlayerState> Class);
 
 	/** Returns the player state as T, or nullptr if no compatible state is available. */

@@ -9,14 +9,14 @@
  * Base game mode that supplies ToroEngine's default game state, player controller,
  * player character, player state, and HUD classes used by the framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType, meta = (ChildCanTick = true))
-class AToroGameMode : public AGameModeBase
+UCLASS(Blueprintable, BlueprintType, meta = (ChildCanTick = true))
+class TOROSYSTEMS_API AToroGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API AToroGameMode();
+	AToroGameMode();
 
 	/**
 	 * Returns the context's Toro game mode, or nullptr if no matching mode exists.
@@ -24,7 +24,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroGameMode* GetGameMode(
+	[[nodiscard]] static AToroGameMode* GetGameMode(
 		const UObject* ContextObject, TSubclassOf<AToroGameMode> Class);
 
 	/** Returns the context's game mode as T, or nullptr if no compatible mode exists. */

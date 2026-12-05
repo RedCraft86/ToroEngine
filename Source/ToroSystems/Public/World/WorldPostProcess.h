@@ -15,7 +15,7 @@ class UWorldPostProcess final : public UActorComponent, public IInterface_PostPr
 
 public:
 
-	UWorldPostProcess();
+	TOROSYSTEMS_API UWorldPostProcess();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = PostProcess, meta = (ShowOnlyInnerProperties))
 	FPostProcessSettings Settings;
@@ -23,8 +23,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = PostProcess)
 	float Priority;
 
-	virtual FPostProcessVolumeProperties GetProperties() const override;
-	virtual bool EncompassesPoint(FVector Point, float SphereRadius, float* OutDistanceToPoint) override;
+	TOROSYSTEMS_API virtual FPostProcessVolumeProperties GetProperties() const override;
+	TOROSYSTEMS_API virtual bool EncompassesPoint(FVector Point, float SphereRadius, float* OutDistToPoint) override;
 
 #if DEBUG_POST_PROCESS_VOLUME_ENABLE
 	FORCEINLINE virtual FString GetDebugName() const override

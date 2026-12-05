@@ -8,14 +8,14 @@
 /**
  * Base game user settings for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Config = GameUserSettings, ConfigDoNotCheckDefaults, Blueprintable, BlueprintType)
-class UToroGameUserSettings : public UGameUserSettings
+UCLASS(Config = GameUserSettings, ConfigDoNotCheckDefaults, Blueprintable, BlueprintType)
+class TOROSYSTEMS_API UToroGameUserSettings : public UGameUserSettings
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API UToroGameUserSettings();
+	UToroGameUserSettings();
 
 	/**
 	 * Returns the active Toro game user settings, or nullptr if no matching instance is available.
@@ -23,7 +23,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (DisplayName = "Get Game User Settings", DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API UToroGameUserSettings* GetGameUserSettingsByClass(
+	[[nodiscard]] static UToroGameUserSettings* GetGameUserSettingsByClass(
 		TSubclassOf<UToroGameUserSettings> Class);
 
 	/** Returns the active game user settings as T, or nullptr if no compatible instance is available. */

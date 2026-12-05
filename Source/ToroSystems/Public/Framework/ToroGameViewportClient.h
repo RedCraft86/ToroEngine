@@ -11,14 +11,14 @@
 /**
  * Game viewport client for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType)
-class UToroGameViewportClient : public UCommonGameViewportClient
+UCLASS(Blueprintable, BlueprintType)
+class TOROSYSTEMS_API UToroGameViewportClient : public UCommonGameViewportClient
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API UToroGameViewportClient();
+	UToroGameViewportClient();
 
 	/**
 	 * Returns the context's Toro viewport client, or nullptr if none matches.
@@ -26,7 +26,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API UToroGameViewportClient* GetGameViewportClient(
+	[[nodiscard]] static UToroGameViewportClient* GetGameViewportClient(
 		const UObject* ContextObject, TSubclassOf<UToroGameViewportClient> Class);
 
 	/** Returns the context's viewport client as T, or nullptr if no compatible client exists. */
@@ -44,7 +44,7 @@ public:
 	 * The overlay is drawn only above 0.01 opacity.
 	 */
 	UFUNCTION(BlueprintCallable, Category = GameViewport)
-	TOROSYSTEMS_API void SetScreenFade(float Target);
+	void SetScreenFade(float Target);
 
 	/**
 	 * Starts a fade and continues the Blueprint execution when it ends, including after cancellation.
@@ -54,7 +54,7 @@ public:
 	 * @param Duration Real-time seconds. Near-zero or negative durations apply the target immediately.
 	 */
 	UFUNCTION(BlueprintCallable, Category = GameViewport, meta = (Latent, LatentInfo = LatentInfo))
-	TOROSYSTEMS_API FVoidCoroutine StartScreenFade(FLatentActionInfo LatentInfo, float Target, float Duration = 0.5f);
+	FVoidCoroutine StartScreenFade(FLatentActionInfo LatentInfo, float Target, float Duration = 0.5f);
 
 	/**
 	 * Replaces the active fade and starts from the current opacity. Non-finite inputs leave the current fade as is.
@@ -63,12 +63,12 @@ public:
 	 * @param Duration Real-time seconds. Near-zero or negative durations apply the target immediately.
 	 * @return Awaiting resumes when playback ends, including after cancellation. Canceling keeps the current opacity.
 	 */
-	TOROSYSTEMS_API UE5Coro::TCoroutine<> StartScreenFade(float Target, float Duration = 0.5f);
+	UE5Coro::TCoroutine<> StartScreenFade(float Target, float Duration = 0.5f);
 
 protected:
 
 	float ScreenFade;
 	TOptional<UE5Coro::TCoroutine<>> FadeTimeline;
 
-	virtual TOROSYSTEMS_API void PostRender(UCanvas* Canvas) override;
+	virtual void PostRender(UCanvas* Canvas) override;
 };

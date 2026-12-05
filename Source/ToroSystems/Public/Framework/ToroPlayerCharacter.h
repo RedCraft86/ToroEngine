@@ -8,14 +8,14 @@
 /**
  * Base player character for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType)
-class AToroPlayerCharacter : public AToroCharacter
+UCLASS(Blueprintable, BlueprintType)
+class TOROSYSTEMS_API AToroPlayerCharacter : public AToroCharacter
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API AToroPlayerCharacter();
+	AToroPlayerCharacter();
 
 	/**
 	 * Returns the possessed Toro player character, or nullptr if no matching character is available.
@@ -23,7 +23,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroPlayerCharacter* GetPlayerCharacter(
+	[[nodiscard]] static AToroPlayerCharacter* GetPlayerCharacter(
 		const UObject* ContextObject, TSubclassOf<AToroPlayerCharacter> Class);
 
 	/** Returns the possessed character as T, or nullptr if no compatible character is available. */

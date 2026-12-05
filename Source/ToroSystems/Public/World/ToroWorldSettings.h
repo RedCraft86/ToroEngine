@@ -24,8 +24,8 @@ class UWorldPostProcess;
  * 
  * Also forwards world begin play, tick, and end play to UToroGameInstance.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType)
-class AToroWorldSettings : public AWorldSettings
+UCLASS(Blueprintable, BlueprintType)
+class TOROSYSTEMS_API AToroWorldSettings : public AWorldSettings
 {
 	GENERATED_BODY()
 
@@ -34,7 +34,7 @@ class AToroWorldSettings : public AWorldSettings
 #endif
 public:
 
-	TOROSYSTEMS_API AToroWorldSettings();
+	AToroWorldSettings();
 
 	/**
 	 * Returns the world's Toro settings, or nullptr if no world or matching settings are available.
@@ -42,7 +42,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroWorldSettings* GetWorldSettings(
+	[[nodiscard]] static AToroWorldSettings* GetWorldSettings(
 		const UObject* ContextObject, TSubclassOf<AToroWorldSettings> Class);
 
 	/** Returns the world's settings as T, or nullptr if no compatible settings are available. */
@@ -110,14 +110,14 @@ protected:
 
 	TCachedGetter<UToroGameInstance> GameInstance;
 
-	virtual TOROSYSTEMS_API void BeginPlay() override;
-	virtual TOROSYSTEMS_API void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
-	virtual TOROSYSTEMS_API void Tick(float DeltaSeconds) override;
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void Tick(float DeltaSeconds) override;
 
 #if WITH_EDITOR
-	virtual TOROSYSTEMS_API void PostLoad() override;
-	virtual TOROSYSTEMS_API void PostActorCreated() override;
-	virtual TOROSYSTEMS_API void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
+	virtual void PostLoad() override;
+	virtual void PostActorCreated() override;
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
 #endif
 
 private:

@@ -8,14 +8,14 @@
 /**
  * Base player camera manager for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType, meta = (ChildCanTick = true))
-class AToroPlayerCameraManager : public APlayerCameraManager
+UCLASS(Blueprintable, BlueprintType, meta = (ChildCanTick = true))
+class TOROSYSTEMS_API AToroPlayerCameraManager : public APlayerCameraManager
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API AToroPlayerCameraManager();
+	AToroPlayerCameraManager();
 
 	/**
 	 * Returns the Toro camera manager, or nullptr if no matching manager is available.
@@ -23,7 +23,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroPlayerCameraManager* GetPlayerCameraManager(
+	[[nodiscard]] static AToroPlayerCameraManager* GetPlayerCameraManager(
 		const UObject* ContextObject, TSubclassOf<AToroPlayerCameraManager> Class);
 
 	/** Returns the camera manager as T, or nullptr if no compatible manager is available. */

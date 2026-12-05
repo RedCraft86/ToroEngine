@@ -8,14 +8,14 @@
 /**
  * Base player HUD for the ToroEngine framework.
  */
-UCLASS(MinimalAPI, Blueprintable, BlueprintType, meta = (ChildCanTick = true))
-class AToroPlayerHUD : public AHUD
+UCLASS(Blueprintable, BlueprintType, meta = (ChildCanTick = true))
+class TOROSYSTEMS_API AToroPlayerHUD : public AHUD
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API AToroPlayerHUD();
+	AToroPlayerHUD();
 
 	/**
 	 * Returns the Toro player HUD, or nullptr if no matching HUD is available.
@@ -23,7 +23,7 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = ToroEngine,
 		meta = (WorldContext = ContextObject, DeterminesOutputType = Class))
-	[[nodiscard]] static TOROSYSTEMS_API AToroPlayerHUD* GetPlayerHUD(
+	[[nodiscard]] static AToroPlayerHUD* GetPlayerHUD(
 		const UObject* ContextObject, TSubclassOf<AToroPlayerHUD> Class);
 
 	/** Returns the player HUD as T, or nullptr if no compatible HUD is available. */
