@@ -1,6 +1,6 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
-#include "GamePlayer/ToroPlayerHUD.h"
+#include "UserInterface/ToroPlayerHUD.h"
 #include "GameFramework/PlayerController.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"

@@ -5,7 +5,7 @@
 #include "GamePlayer/ToroPlayerController.h"
 #include "GamePlayer/ToroPlayerCharacter.h"
 #include "GamePlayer/ToroPlayerState.h"
-#include "GamePlayer/ToroPlayerHUD.h"
+#include "UserInterface/ToroPlayerHUD.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 
