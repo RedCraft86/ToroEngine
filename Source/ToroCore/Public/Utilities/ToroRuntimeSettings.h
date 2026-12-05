@@ -6,6 +6,13 @@
 #include "Engine/DeveloperSettings.h"
 #include "ToroRuntimeSettings.generated.h"
 
+#define TORO_RUNTIME_SETTINGS_GETTER(Class) \
+	[[nodiscard]] static const Class& Get() { \
+		const Class* Cfg = GetDefault<Class>(); \
+		checkf(Cfg, TEXT("Failed to obtain ")TEXT(#Class)TEXT("'s CDO.")); \
+		return *Cfg; \
+	}
+
 /**
  * Base for config-backed runtime settings shown together on the ToroEngine Project Settings page.
  * Define editable settings as Config properties on a concrete native subclass.
@@ -25,14 +32,6 @@ public:
 		meta = (DeterminesOutputType = Class, CompactNodeTitle = "ToroEngine Settings"))
 	static TOROCORE_API const UToroRuntimeSettings* GetToroEngineSettings(
 		UPARAM(meta = (AllowAbstract = false)) TSubclassOf<UToroRuntimeSettings> Class);
-
-	/** Returns the read-only class defaults for a ToroRuntimeSettings. */
-	template<typename T>
-	static const T* Get()
-	{
-		static_assert(TIsDerivedFrom<T, UToroRuntimeSettings>::Value, "T must derive from UToroRuntimeSettings.");
-		return GetDefault<T>();
-	}
 
 #if WITH_EDITOR
 private:
