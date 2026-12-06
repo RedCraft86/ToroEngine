@@ -93,6 +93,12 @@ void AToroPlayerHUD::BeginPlay()
 		TORO_LOG(Error, TEXT("Failed to create master widget."));
 		return;
 	}
+
+	const UUserInterfaceConfig& Cfg = UUserInterfaceConfig::Get();
+	for (const TPair<TSoftClassPtr<UToroUserWidget>, EToroWidgetLayer>& Pair : Cfg.AutoWidgets)
+	{
+		AddWidgetToLayer(Pair.Key.LoadSynchronous(), Pair.Value);
+	}
 }
 
 void AToroPlayerHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
