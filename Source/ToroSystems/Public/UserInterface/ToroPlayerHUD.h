@@ -3,10 +3,16 @@
 #pragma once
 
 #include "GameFramework/HUD.h"
+#include "UserInterfaceTypes.h"
 #include "ToroPlayerHUD.generated.h"
 
+class UToroUserWidget;
+class UToroMasterWidget;
+
 /**
- * Base player HUD for the ToroEngine framework.
+ * Hosts ToroEngine's widget layers on the owning local player's screen.
+ * The HUD attaches its master widget before Blueprint BeginPlay and adds
+ * configured auto widgets afterward when the player screen is available.
  */
 UCLASS(Blueprintable, BlueprintType, meta = (ChildCanTick = true))
 class TOROSYSTEMS_API AToroPlayerHUD : public AHUD
@@ -34,4 +40,26 @@ public:
 			"T must derive from AToroPlayerHUD");
 		return Cast<T>(GetPlayerHUD(Context, T::StaticClass()));
 	}
+
+	/** Returns whether this HUD's master widget is attached to the player screen. */
+	UFUNCTION(BlueprintPure, Category = HUD)
+	[[nodiscard]] bool HasMasterWidget() const;
+
+	/** Requests removal from the owning layer when the master widget is attached. */
+	UFUNCTION(BlueprintCallable, Category = HUD)
+	void RemoveWidgetToLayer(UToroUserWidget* Instance) const;
+
+	/** Adds a widget to a layer, or returns nullptr if the master widget is unavailable or the add fails. */
+	UFUNCTION(BlueprintCallable, Category = HUD)
+	UToroUserWidget* AddWidgetToLayer(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const;
+
+protected:
+
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
+private:
+
+	UPROPERTY(Transient)
+	TObjectPtr<UToroMasterWidget> MasterWidget;
 };

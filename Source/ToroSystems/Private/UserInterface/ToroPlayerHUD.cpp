@@ -1,8 +1,12 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "UserInterface/ToroPlayerHUD.h"
+#include "UserInterface/Bases/ToroUserWidget.h"
+#include "UserInterface/Master/ToroMasterWidget.h"
+#include "UserInterface/UserInterfaceConfig.h"
 #include "GameFramework/PlayerController.h"
 #include "Utilities/ToroUtilities.h"
+#include "Utilities/ToroLogging.h"
 #include "Engine/World.h"
 
 AToroPlayerHUD::AToroPlayerHUD()
@@ -40,4 +44,63 @@ AToroPlayerHUD* AToroPlayerHUD::GetPlayerHUD(
 	}
 
 	return FoundObj;
+}
+
+bool AToroPlayerHUD::HasMasterWidget() const
+{
+	return IsValid(MasterWidget) && MasterWidget->IsInViewport();
+}
+
+void AToroPlayerHUD::RemoveWidgetToLayer(UToroUserWidget* Instance) const
+{
+	if (HasMasterWidget())
+	{
+		MasterWidget->RemoveWidget(Instance);
+	}
+}
+
+UToroUserWidget* AToroPlayerHUD::AddWidgetToLayer(
+	const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const
+{
+	if (!HasMasterWidget())
+	{
+		TORO_LOG(Error,
+			TEXT("Failed to add %s to HUD because the master widget is either null or not on screen."),
+			*GetNameSafe(Class)
+		);
+		return nullptr;
+	}
+
+	return MasterWidget->AddWidget(Class, Layer);
+}
+
+void AToroPlayerHUD::BeginPlay()
+{
+	APlayerController* PlayerController = GetOwningPlayerController();
+	if (IsValid(PlayerController) && PlayerController->IsLocalController())
+	{
+		MasterWidget = CreateWidget<UToroMasterWidget>(PlayerController);
+		if (IsValid(MasterWidget))
+		{
+			MasterWidget->AddToPlayerScreen();
+		}
+	}
+
+	Super::BeginPlay();
+
+	if (!HasMasterWidget())
+	{
+		TORO_LOG(Error, TEXT("Failed to create master widget."));
+		return;
+	}
+}
+
+void AToroPlayerHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	Super::EndPlay(EndPlayReason);
+	if (IsValid(MasterWidget))
+	{
+		MasterWidget->RemoveFromParent();
+	}
+	MasterWidget = nullptr;
 }
