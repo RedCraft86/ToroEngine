@@ -11,7 +11,7 @@ class UToroUserWidget;
  * Displays Toro user widgets as a stack, with the newest entry on top.
  * Multiple instances of the same widget class can be on the stack at once.
  */
-UCLASS(MinimalAPI, NotBlueprintable, NotPlaceable)
+UCLASS(MinimalAPI, HideDropdown, NotBlueprintable, NotBlueprintType, NotPlaceable)
 class UToroMasterWidgetStack final : public UCommonActivatableWidgetContainerBase
 {
 	GENERATED_BODY()

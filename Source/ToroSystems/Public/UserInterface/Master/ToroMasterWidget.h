@@ -21,7 +21,7 @@ class UCommonActivatableWidget;
  * menu stack empties. Camera fades dim Gameplay and Menu and suppress pointer
  * input while those layers are fading out. Modal and Overlay remain available.
  */
-UCLASS(MinimalAPI, NotBlueprintable, NotPlaceable)
+UCLASS(MinimalAPI, HideDropdown, NotBlueprintable, NotBlueprintType, NotPlaceable)
 class UToroMasterWidget final : public UUserWidget
 {
 	GENERATED_BODY()
