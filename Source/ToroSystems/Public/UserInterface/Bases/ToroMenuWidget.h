@@ -3,8 +3,13 @@
 #pragma once
 
 #include "ToroUserWidget.h"
+#include "Input/UIActionBindingHandle.h"
 #include "ToroMenuWidget.generated.h"
 
+/**
+ * Base widget for menus and modal screens in the ToroEngine UI.
+ * Defaults to menu input, handles Back, and restores focus when reactivated.
+ */
 UCLASS(Abstract, MinimalAPI, Blueprintable, BlueprintType, NotPlaceable)
 class UToroMenuWidget : public UToroUserWidget
 {
@@ -12,13 +17,15 @@ class UToroMenuWidget : public UToroUserWidget
 
 public:
 
-	UToroMenuWidget();
+	TOROSYSTEMS_API UToroMenuWidget();
 
 protected:
 
+	/** Input configuration used when CommonUI supplies no override. Defaults to menu mode with no mouse capture. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation|Input")
 	FUIInputConfig InputConfig;
 
+	/** Requests a pause from the owning Toro player controller while active. Deactivation releases this menu's request. */
 	UPROPERTY(EditAnywhere, Category = Activation)
 	bool bPausesGame;
 

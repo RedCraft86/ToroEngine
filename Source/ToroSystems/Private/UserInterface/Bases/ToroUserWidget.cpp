@@ -85,8 +85,16 @@ UE5Coro::TCoroutine<> UToroUserWidget::PlayFading()
 		FadeTimeline.Reset();
 	}
 
+	const bool bActivated = IsActivated();
+	const ESlateVisibility CurrentVisibility = GetVisibility();
+	const bool bHasAutoVisibility = bActivated ? SetsVisibilityOnActivated() : SetsVisibilityOnDeactivated();
+	if (PostFadeVisibility.IsSet() && (bHasAutoVisibility || CurrentVisibility != ESlateVisibility::HitTestInvisible))
+	{
+		PostFadeVisibility = CurrentVisibility;
+	}
+
 	const float CurrentOpacity = GetRenderOpacity();
-	const float TargetOpacity = IsActivated() ? 1.0f : 0.0f;
+	const float TargetOpacity = bActivated ? 1.0f : 0.0f;
 	if (FMath::IsNearlyEqual(CurrentOpacity, TargetOpacity, 0.1f))
 	{
 		SetRenderOpacity(TargetOpacity);
@@ -96,7 +104,7 @@ UE5Coro::TCoroutine<> UToroUserWidget::PlayFading()
 
 	if (!PostFadeVisibility.IsSet())
 	{
-		PostFadeVisibility = GetVisibility();
+		PostFadeVisibility = CurrentVisibility;
 	}
 
 	const TWeakObjectPtr<UToroUserWidget> WeakThis(this);

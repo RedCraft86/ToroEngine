@@ -7,6 +7,10 @@
 #include "CommonActivatableWidget.h"
 #include "ToroUserWidget.generated.h"
 
+/**
+ * Base activatable widget for ToroEngine UI.
+ * Supports fading on activation and deactivation.
+ */
 UCLASS(Abstract, MinimalAPI, Blueprintable, BlueprintType, NotPlaceable)
 class UToroUserWidget : public UCommonActivatableWidget
 {
@@ -14,26 +18,34 @@ class UToroUserWidget : public UCommonActivatableWidget
 
 public:
 
-	UToroUserWidget();
+	TOROSYSTEMS_API UToroUserWidget();
 
+	/** Enables activation fades. Disabling them stops playback, restores visibility, and resets opacity to 1. */
 	UFUNCTION(BlueprintCallable, Category = UserWidget)
 	TOROSYSTEMS_API void SetFadingEnabled(bool bEnabled);
 
+	/** Returns whether activation and deactivation can start a fade. */
 	UFUNCTION(BlueprintCallable, Category = UserWidget)
 	[[nodiscard]] bool IsFadingEnabled() const
 	{
 		return bEnableFading;
 	}
 
+	/**
+	 * Sets the duration of future fades in real-time seconds.
+	 * Clamps to at least 0.1 and uses 0.4 for non-finite values.
+	 */
 	UFUNCTION(BlueprintCallable, Category = UserWidget)
 	TOROSYSTEMS_API void SetFadeDuration(float Duration);
 
+	/** Returns the configured duration of a fade in real-time seconds. */
 	UFUNCTION(BlueprintCallable, Category = UserWidget)
 	[[nodiscard]] float GetFadeDuration() const
 	{
 		return FadeDuration;
 	}
 
+	/** Returns whether a fade is playing. The widget and its children are excluded from hit testing during playback. */
 	UFUNCTION(BlueprintPure, Category = UserWidget)
 	[[nodiscard]] TOROSYSTEMS_API bool IsFading() const;
 
@@ -41,9 +53,11 @@ public:
 
 protected:
 
+	/** Enables opacity fades on activation and deactivation. */
 	UPROPERTY(EditAnywhere, Category = "Activation|Fading", meta = (InlineEditConditionToggle))
 	bool bEnableFading;
 
+	/** Duration of each fade in real-time seconds. */
 	UPROPERTY(EditAnywhere, Category = "Activation|Fading",
 		meta = (EditCondition = "bEnableFading", ClampMin = 0.1f, UIMin = 0.1f))
 	float FadeDuration;
