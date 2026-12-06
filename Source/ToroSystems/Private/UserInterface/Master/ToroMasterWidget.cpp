@@ -78,6 +78,7 @@ bool UToroMasterWidget::Initialize()
 
 		GameplayLayer = WidgetTree->ConstructWidget<UToroMasterWidgetOverlay>(
 			UToroMasterWidgetOverlay::StaticClass(), TEXT("GameplayLayer"));
+		GameplayLayer->ConfigureAsGameplayRoot();
 		AttachWidget(FadeOverlay, GameplayLayer);
 
 		MenuLayer = WidgetTree->ConstructWidget<UToroMasterWidgetStack>(

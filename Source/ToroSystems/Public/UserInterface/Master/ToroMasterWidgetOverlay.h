@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Blueprint/UserWidgetPool.h"
+#include "Input/UIActionBindingHandle.h"
 #include "UserInterface/Bases/ToroUserWidget.h"
 #include "ToroMasterWidgetOverlay.generated.h"
 
@@ -21,6 +22,9 @@ public:
 
 	TOROSYSTEMS_API UToroMasterWidgetOverlay();
 
+	/** Configures this overlay to request game-only input and mouse capture while active. Call before attaching it. */
+	TOROSYSTEMS_API void ConfigureAsGameplayRoot();
+
 	/** Deactivates and removes an instance owned by this overlay, then returns it to the pool. */
 	TOROSYSTEMS_API void RemoveWidget(UToroUserWidget* Instance);
 
@@ -38,6 +42,9 @@ private:
 	UPROPERTY(Transient)
 	FUserWidgetPool WidgetPool;
 
+	bool bGameplayRoot = false;
+
 	virtual bool Initialize() override;
 	virtual void ReleaseSlateResources(bool bReleaseChildren) override;
+	virtual TOptional<FUIInputConfig> GetDesiredInputConfig() const override;
 };

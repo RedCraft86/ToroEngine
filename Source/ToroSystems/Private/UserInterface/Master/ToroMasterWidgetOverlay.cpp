@@ -13,6 +13,12 @@ UToroMasterWidgetOverlay::UToroMasterWidgetOverlay()
 	bSupportsActivationFocus = false;
 }
 
+void UToroMasterWidgetOverlay::ConfigureAsGameplayRoot()
+{
+	bGameplayRoot = true;
+	bSupportsActivationFocus = true;
+}
+
 void UToroMasterWidgetOverlay::RemoveWidget(UToroUserWidget* Instance)
 {
 	if (IsValid(Instance) && RootOverlay->GetAllChildren().Contains(Instance))
@@ -68,4 +74,19 @@ void UToroMasterWidgetOverlay::ReleaseSlateResources(bool bReleaseChildren)
 {
 	Super::ReleaseSlateResources(bReleaseChildren);
 	WidgetPool.ReleaseAllSlateResources();
+}
+
+TOptional<FUIInputConfig> UToroMasterWidgetOverlay::GetDesiredInputConfig() const
+{
+	if (!bGameplayRoot)
+	{
+		return Super::GetDesiredInputConfig();
+	}
+
+	return FUIInputConfig(
+		ECommonInputMode::Game,
+		EMouseCaptureMode::CapturePermanently_IncludingInitialMouseDown,
+		EMouseLockMode::LockOnCapture,
+		true
+	);
 }
