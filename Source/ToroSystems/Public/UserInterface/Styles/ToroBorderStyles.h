@@ -8,7 +8,7 @@
 /**
  * Opaque graphite panel for menus and modal dialogs.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroBorder: Panel"))
 class TOROSYSTEMS_API UToroBorderStylePanel : public UCommonBorderStyle
 {
 	GENERATED_BODY()
@@ -21,7 +21,7 @@ public:
 /**
  * Translucent graphite panel for dialogue and in-game HUD content.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroBorder: HUD"))
 class TOROSYSTEMS_API UToroBorderStyleHud : public UCommonBorderStyle
 {
 	GENERATED_BODY()

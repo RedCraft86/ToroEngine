@@ -8,7 +8,7 @@
 /**
  * Medium-weight heading for menus and dialogs.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: Title"))
 class TOROSYSTEMS_API UToroTextStyleTitle : public UCommonTextStyle
 {
 	GENERATED_BODY()
@@ -21,7 +21,7 @@ public:
 /**
  * Primary text for dialogue, settings, and button labels.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: Body"))
 class TOROSYSTEMS_API UToroTextStyleBody : public UCommonTextStyle
 {
 	GENERATED_BODY()
@@ -34,7 +34,7 @@ public:
 /**
  * Secondary text for descriptions and version labels.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: Muted"))
 class TOROSYSTEMS_API UToroTextStyleMuted : public UCommonTextStyle
 {
 	GENERATED_BODY()
@@ -47,7 +47,7 @@ public:
 /**
  * Shadowed text for notifications and subtitles over gameplay.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: HUD"))
 class TOROSYSTEMS_API UToroTextStyleHud : public UCommonTextStyle
 {
 	GENERATED_BODY()
@@ -60,7 +60,7 @@ public:
 /**
  * Yellow text for active controls and keyboard prompts.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: Accent"))
 class TOROSYSTEMS_API UToroTextStyleAccent : public UCommonTextStyle
 {
 	GENERATED_BODY()
@@ -73,7 +73,7 @@ public:
 /**
  * Muted red text for warnings and destructive actions.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: Danger"))
 class TOROSYSTEMS_API UToroTextStyleDanger : public UCommonTextStyle
 {
 	GENERATED_BODY()
@@ -86,7 +86,7 @@ public:
 /**
  * Dimmed text for unavailable controls.
  */
-UCLASS(BlueprintType, Blueprintable)
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroText: Disabled"))
 class TOROSYSTEMS_API UToroTextStyleDisabled : public UCommonTextStyle
 {
 	GENERATED_BODY()
