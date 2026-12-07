@@ -3,6 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "UObject/Class.h"
+#include "UObject/CoreReflectedTypeAccessors.h"
 
 TOROCORE_API DECLARE_LOG_CATEGORY_EXTERN(LogToroEngine, All, All)
 
@@ -19,6 +21,29 @@ namespace ToroEngine::Logging
 
 	TOROCORE_API void Log(Verbosity Verbosity, const FString& Message);
 	TOROCORE_API FString LogPosition(const FString& File, int32 Line);
+
+	template<typename EnumType>
+	FString EnumToString(EnumType Value)
+	{
+		const int64 ValueAsInt = static_cast<int64>(Value);
+		if constexpr (requires { FString(LexToString(Value)); })
+		{
+			return FString(LexToString(Value));
+		}
+		else if constexpr (requires { ::StaticEnum<EnumType>(); })
+		{
+			if (const UEnum* Enum = ::StaticEnum<EnumType>())
+			{
+				const FString Name = Enum->GetNameStringByValue(ValueAsInt);
+				if (!Name.IsEmpty())
+				{
+					return Name;
+				}
+			}
+		}
+
+		return LexToString(ValueAsInt);
+	}
 }
 
 /** Logs a printf-style TCHAR format string with the source filename and line of the call. */
