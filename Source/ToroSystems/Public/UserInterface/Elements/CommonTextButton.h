@@ -18,7 +18,7 @@ class UCommonTextBlock;
  * CommonUI button with a built-in text label.
  * Appearance settings supply the label style when the button has no active text style.
  */
-UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, PrioritizeCategories = (Style))
+UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, PrioritizeCategories = (Style, Text))
 class UCommonTextButton final : public UCommonButtonBase
 {
 	GENERATED_BODY()

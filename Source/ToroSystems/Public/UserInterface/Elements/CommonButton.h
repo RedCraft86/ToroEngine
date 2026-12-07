@@ -13,7 +13,7 @@ class UNamedSlot;
  * CommonUI button that hosts a single widget in its Content slot.
  * Slot layout settings apply to the hosted widget.
  */
-UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, PrioritizeCategories = (Style))
+UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, PrioritizeCategories = (Style, ContentSlot))
 class UCommonButton final : public UCommonButtonBase
 {
 	GENERATED_BODY()
