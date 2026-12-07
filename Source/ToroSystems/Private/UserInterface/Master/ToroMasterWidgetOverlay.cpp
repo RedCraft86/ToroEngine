@@ -58,6 +58,33 @@ UToroUserWidget* UToroMasterWidgetOverlay::AddWidget(const TSubclassOf<UToroUser
 	return nullptr;
 }
 
+// ReSharper disable once CppMemberFunctionMayBeConst
+EToroWidgetInstAddResult UToroMasterWidgetOverlay::AddWidget(UToroUserWidget* Instance)
+{
+	if (!IsValid(Instance))
+	{
+		return EToroWidgetInstAddResult::Invalid;
+	}
+
+	const UClass* WidgetClass = Instance->GetClass();
+	TArray<UWidget*> AttachedWidgets = RootOverlay->GetAllChildren();
+	for (const UWidget* AttachedWidget : AttachedWidgets)
+	{
+		if (IsValid(AttachedWidget) && AttachedWidget->GetClass() == WidgetClass)
+		{
+			return EToroWidgetInstAddResult::Duplicate;
+		}
+	}
+
+	UOverlaySlot* OverlaySlot = RootOverlay->AddChildToOverlay(Instance);
+	OverlaySlot->SetHorizontalAlignment(HAlign_Fill);
+	OverlaySlot->SetVerticalAlignment(VAlign_Fill);
+	OverlaySlot->SetPadding(FMargin(0.0f));
+	Instance->ActivateWidget();
+
+	return EToroWidgetInstAddResult::Success;
+}
+
 bool UToroMasterWidgetOverlay::Initialize()
 {
 	const bool bInitializedThisFrame = Super::Initialize();

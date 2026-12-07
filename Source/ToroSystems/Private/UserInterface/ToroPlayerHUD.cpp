@@ -59,8 +59,7 @@ void AToroPlayerHUD::RemoveWidget(UToroUserWidget* Instance) const
 	}
 }
 
-UToroUserWidget* AToroPlayerHUD::AddWidget(
-	const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const
+UToroUserWidget* AToroPlayerHUD::AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const
 {
 	if (!HasMasterWidget())
 	{
@@ -72,6 +71,20 @@ UToroUserWidget* AToroPlayerHUD::AddWidget(
 	}
 
 	return MasterWidget->AddWidget(Class, Layer);
+}
+
+EToroWidgetInstAddResult AToroPlayerHUD::AddWidgetInstance(UToroUserWidget* Instance, EToroWidgetLayer Layer) const
+{
+	if (!HasMasterWidget())
+	{
+		TORO_LOG(Error,
+			TEXT("Failed to add %s to HUD because the master widget is either null or not on screen."),
+			*GetNameSafe(Instance)
+		);
+		return EToroWidgetInstAddResult::Unknown;
+	}
+
+	return MasterWidget->AddWidget(Instance, Layer);
 }
 
 void AToroPlayerHUD::BeginPlay()

@@ -4,6 +4,7 @@
 
 #include "Blueprint/UserWidgetPool.h"
 #include "Input/UIActionBindingHandle.h"
+#include "UserInterface/UserInterfaceTypes.h"
 #include "UserInterface/Bases/ToroUserWidget.h"
 #include "ToroMasterWidgetOverlay.generated.h"
 
@@ -33,6 +34,12 @@ public:
 	 * Returns nullptr if the class is invalid or abstract, or if an instance cannot be obtained.
 	 */
 	TOROSYSTEMS_API UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class);
+
+	/**
+	 * If the same class does not already exist, adds an activates the provided widget instance.
+	 * Returns status on whether the addition was successful.
+	 */
+	TOROSYSTEMS_API EToroWidgetInstAddResult AddWidget(UToroUserWidget* Instance);
 
 private:
 

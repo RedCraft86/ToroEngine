@@ -23,3 +23,22 @@ enum class EToroWidgetLayer : uint8
 	/** Topmost layer for passive UI such as toasts, notices, and debug text. */
 	Overlay		= 3
 };
+
+/**
+ * Result for a widget being added to a master panel by the instance.
+ */
+UENUM(BlueprintType)
+enum class EToroWidgetInstAddResult : uint8
+{
+	/** Widget was successfully added. */
+	Success,
+
+	/** Failed to add because the same class already exist and the container does not allow duplicates. */
+	Duplicate,
+
+	/** Failed to add because the widget was null or invalid. */
+	Invalid,
+
+	/** Failed to add for an unknown reason. */
+	Unknown
+};

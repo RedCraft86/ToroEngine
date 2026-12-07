@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "UserInterface/UserInterfaceTypes.h"
 #include "Widgets/CommonActivatableWidgetContainer.h"
 #include "ToroMasterWidgetStack.generated.h"
 
@@ -31,6 +32,12 @@ public:
 	 * Returns nullptr if the class is invalid or abstract, or if an instance cannot be obtained.
 	 */
 	TOROSYSTEMS_API UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class);
+
+	/**
+	 * Pushes a widget and transitions to it. Call after the stack's Slate widget is built.
+	 * Returns status on whether the push was successful.
+	 */
+	TOROSYSTEMS_API EToroWidgetInstAddResult AddWidget(UToroUserWidget* Instance);
 
 private:
 

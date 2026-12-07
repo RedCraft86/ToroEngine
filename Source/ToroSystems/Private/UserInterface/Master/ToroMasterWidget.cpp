@@ -42,6 +42,31 @@ UToroUserWidget* UToroMasterWidget::AddWidget(const TSubclassOf<UToroUserWidget>
 	return nullptr;
 }
 
+EToroWidgetInstAddResult UToroMasterWidget::AddWidget(UToroUserWidget* Instance, EToroWidgetLayer Layer) const
+{
+	if (!IsValid(Instance))
+	{
+		return EToroWidgetInstAddResult::Invalid;
+	}
+
+	switch (Layer)
+	{
+	case EToroWidgetLayer::Gameplay:
+		return GameplayLayer->AddWidget(Instance);
+
+	case EToroWidgetLayer::Menu:
+		return MenuLayer->AddWidget(Instance);
+
+	case EToroWidgetLayer::Modal:
+		return ModalLayer->AddWidget(Instance);
+
+	case EToroWidgetLayer::Overlay:
+		return OverlayLayer->AddWidget(Instance);
+	}
+
+	return EToroWidgetInstAddResult::Unknown;
+}
+
 // ReSharper disable once CppParameterMayBeConstPtrOrRef
 void UToroMasterWidget::OnMenuChanged(UCommonActivatableWidget* Widget) const
 {

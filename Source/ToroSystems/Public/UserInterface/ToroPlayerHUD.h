@@ -53,6 +53,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = HUD)
 	UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const;
 
+	/** Adds a widget instance to a layer and returns a status to indicate success or failure. */
+	UFUNCTION(BlueprintCallable, Category = HUD)
+	EToroWidgetInstAddResult AddWidgetInstance(UToroUserWidget* Instance, EToroWidgetLayer Layer) const;
+
 protected:
 
 	virtual void BeginPlay() override;

@@ -37,6 +37,9 @@ public:
 	 */
 	TOROSYSTEMS_API UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const;
 
+	/** Adds a concrete user widget instance to the selected layer and returns the status. */
+	TOROSYSTEMS_API EToroWidgetInstAddResult AddWidget(UToroUserWidget* Instance, EToroWidgetLayer Layer) const;
+
 private:
 
 	UPROPERTY(Transient)

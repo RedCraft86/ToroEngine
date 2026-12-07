@@ -27,6 +27,17 @@ UToroUserWidget* UToroMasterWidgetStack::AddWidget(const TSubclassOf<UToroUserWi
 	return Cast<UToroUserWidget>(Super::AddWidget(Class));
 }
 
+EToroWidgetInstAddResult UToroMasterWidgetStack::AddWidget(UToroUserWidget* Instance)
+{
+	if (!IsValid(Instance))
+	{
+		return EToroWidgetInstAddResult::Invalid;
+	}
+
+	Super::AddWidgetInstance(*Instance);
+	return EToroWidgetInstAddResult::Success;
+}
+
 void UToroMasterWidgetStack::OnWidgetAddedToList(UCommonActivatableWidget& AddedWidget)
 {
 	if (MySwitcher)
