@@ -51,7 +51,7 @@ bool AToroPlayerHUD::HasMasterWidget() const
 	return IsValid(MasterWidget) && MasterWidget->IsInViewport();
 }
 
-void AToroPlayerHUD::RemoveWidgetToLayer(UToroUserWidget* Instance) const
+void AToroPlayerHUD::RemoveWidget(UToroUserWidget* Instance) const
 {
 	if (HasMasterWidget())
 	{
@@ -59,7 +59,7 @@ void AToroPlayerHUD::RemoveWidgetToLayer(UToroUserWidget* Instance) const
 	}
 }
 
-UToroUserWidget* AToroPlayerHUD::AddWidgetToLayer(
+UToroUserWidget* AToroPlayerHUD::AddWidget(
 	const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const
 {
 	if (!HasMasterWidget())
@@ -97,7 +97,7 @@ void AToroPlayerHUD::BeginPlay()
 	const UUserInterfaceConfig& Cfg = UUserInterfaceConfig::Get();
 	for (const TPair<TSoftClassPtr<UToroUserWidget>, EToroWidgetLayer>& Pair : Cfg.AutoWidgets)
 	{
-		AddWidgetToLayer(Pair.Key.LoadSynchronous(), Pair.Value);
+		AddWidget(Pair.Key.LoadSynchronous(), Pair.Value);
 	}
 }
 

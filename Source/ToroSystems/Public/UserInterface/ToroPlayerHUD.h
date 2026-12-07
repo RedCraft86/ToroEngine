@@ -47,11 +47,11 @@ public:
 
 	/** Requests removal from the owning layer when the master widget is attached. */
 	UFUNCTION(BlueprintCallable, Category = HUD)
-	void RemoveWidgetToLayer(UToroUserWidget* Instance) const;
+	void RemoveWidget(UToroUserWidget* Instance) const;
 
 	/** Adds a widget to a layer, or returns nullptr if the master widget is unavailable or the add fails. */
 	UFUNCTION(BlueprintCallable, Category = HUD)
-	UToroUserWidget* AddWidgetToLayer(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const;
+	UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const;
 
 protected:
 
