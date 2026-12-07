@@ -4,11 +4,23 @@
 #include "UserInterface/Bases/ToroMenuWidget.h"
 #include "UObject/Class.h"
 
+#include "UserInterface/Widgets/ToroDialogWidget.h"
+
+#define NATIVE_MENU_WIDGET(Class, Path) \
+	MenuWidgets.Add(Class::StaticClass()) = FSoftClassPath(Path)
+
+#define NATIVE_AUTO_WIDGET(Layer, Path) \
+	AutoWidgets.Add(TSoftClassPtr<UToroUserWidget>(FSoftClassPath(Path))) = EToroWidgetLayer::Layer
+
 UUserInterfaceConfig::UUserInterfaceConfig()
 	: MinReadDuration(2.0f)
 	, CharsReadPerSecond(15.0f)
 {
+	NATIVE_MENU_WIDGET(UToroDialogWidget, TEXT("/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C"));
 }
+
+#undef NATIVE_AUTO_WIDGET
+#undef NATIVE_MENU_WIDGET
 
 float UUserInterfaceConfig::CalcReadingTime(const FText& Text, float ExtraTime) const
 {
