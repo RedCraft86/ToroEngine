@@ -8,14 +8,16 @@
 UToroMasterWidgetOverlay::UToroMasterWidgetOverlay()
 	: WidgetPool(*this)
 {
-	bEnableFading = true;
-	bAutoActivate = true;
+	bEnableFading = false;
+	bAutoActivate = false;
 	bSupportsActivationFocus = false;
 }
 
 void UToroMasterWidgetOverlay::ConfigureAsGameplayRoot()
 {
 	bGameplayRoot = true;
+	bEnableFading = true;
+	bAutoActivate = true;
 	bSupportsActivationFocus = true;
 }
 

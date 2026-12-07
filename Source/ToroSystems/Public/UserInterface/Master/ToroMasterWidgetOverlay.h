@@ -13,6 +13,7 @@ class UOverlay;
 /**
  * Hosts full-size Toro user widgets in an overlay.
  * Holds one instance per concrete widget class at a time.
+ * The host stays passive unless configured as the gameplay input root.
  */
 UCLASS(MinimalAPI, HideDropdown, NotBlueprintable, NotBlueprintType, NotPlaceable)
 class UToroMasterWidgetOverlay final : public UToroUserWidget
