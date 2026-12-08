@@ -51,5 +51,5 @@ UToroTextStyleDanger::UToroTextStyleDanger()
 
 UToroTextStyleDisabled::UToroTextStyleDisabled()
 {
-	SetTextDefaults(*this, FLinearColor::FromSRGBColor(FColor(0x78, 0x79, 0x7A)));
+	SetTextDefaults(*this, FColor::FromHex(TEXT("78797A")));
 }
