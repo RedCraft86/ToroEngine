@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "UserInterface/Elements/CommonTextButton.h"
+#include "UserInterface/Styles/ToroButtonStyles.h"
 #include "Components/SizeBoxSlot.h"
 #include "Components/SizeBox.h"
 #include "Blueprint/WidgetTree.h"
@@ -9,14 +10,7 @@
 UCommonTextButton::UCommonTextButton(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
-	if (const UCommonTextBlock* DefaultTextBlock = GetDefault<UCommonTextBlock>())
-	{
-		TextFont = DefaultTextBlock->GetFont();
-		TextColorAndOpacity = DefaultTextBlock->GetColorAndOpacity();
-		TextShadowOffset = DefaultTextBlock->GetShadowOffset();
-		TextShadowColorAndOpacity = DefaultTextBlock->GetShadowColorAndOpacity();
-		TextStrikeBrush = DefaultTextBlock->GetStrikeBrush();
-	}
+	SetStyle(UToroButtonStyleDefault::StaticClass());
 }
 
 void UCommonTextButton::SetButtonText(const FText& InText)
@@ -119,16 +113,6 @@ void UCommonTextButton::SetTextVerticalAlignment(EVerticalAlignment InAlignment)
 	ApplyTextSlotProperties();
 }
 
-void UCommonTextButton::ApplyTextSlotProperties() const
-{
-	if (USizeBoxSlot* TextSlot = TextBlock ? Cast<USizeBoxSlot>(TextBlock->Slot) : nullptr)
-	{
-		TextSlot->SetPadding(TextPadding);
-		TextSlot->SetHorizontalAlignment(TextHorizontalAlignment);
-		TextSlot->SetVerticalAlignment(TextVerticalAlignment);
-	}
-}
-
 void UCommonTextButton::ApplyTextProperties() const
 {
 	if (!TextBlock)
@@ -157,6 +141,16 @@ void UCommonTextButton::ApplyTextProperties() const
 	TextBlock->SetAutoWrapText(bTextAutoWrapText);
 	TextBlock->SetWrapTextAt(TextWrapTextAt);
 	TextBlock->SetTextOverflowPolicy(TextOverflowPolicy);
+}
+
+void UCommonTextButton::ApplyTextSlotProperties() const
+{
+	if (USizeBoxSlot* TextSlot = TextBlock ? Cast<USizeBoxSlot>(TextBlock->Slot) : nullptr)
+	{
+		TextSlot->SetPadding(TextPadding);
+		TextSlot->SetHorizontalAlignment(TextHorizontalAlignment);
+		TextSlot->SetVerticalAlignment(TextVerticalAlignment);
+	}
 }
 
 void UCommonTextButton::SynchronizeProperties()

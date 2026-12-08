@@ -22,6 +22,8 @@ class UCommonButton final : public UCommonButtonBase
 
 public:
 
+	TOROSYSTEMS_API UCommonButton(const FObjectInitializer& ObjectInitializer);
+
 	/** Returns the widget in the Content slot, or nullptr when the slot is empty. */
 	UFUNCTION(BlueprintPure, Category = Content)
 	TOROSYSTEMS_API UWidget* GetContent() const;
