@@ -22,7 +22,7 @@ UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, PrioritizeCategories = (Styl
 class UCommonTextButton final : public UCommonButtonBase
 {
 	GENERATED_BODY()
-	
+
 public:
 
 	TOROSYSTEMS_API UCommonTextButton(const FObjectInitializer& ObjectInitializer);
