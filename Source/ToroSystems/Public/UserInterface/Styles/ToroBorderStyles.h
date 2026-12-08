@@ -6,7 +6,7 @@
 #include "ToroBorderStyles.generated.h"
 
 /**
- * Opaque graphite panel for menus and modal dialogs.
+ * Opaque dark panel for menus and modal dialogs.
  */
 UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroBorder: Panel"))
 class TOROSYSTEMS_API UToroBorderStylePanel : public UCommonBorderStyle
@@ -19,7 +19,7 @@ public:
 };
 
 /**
- * Translucent graphite panel for dialogue and in-game HUD content.
+ * Translucent dark panel for dialogue and in-game HUD content.
  */
 UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroBorder: HUD"))
 class TOROSYSTEMS_API UToroBorderStyleHud : public UCommonBorderStyle

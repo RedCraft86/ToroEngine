@@ -6,7 +6,7 @@
 #include "ToroButtonStyles.generated.h"
 
 /**
- * Graphite button with a yellow outline in the selected state.
+ * Dark button with a yellow outline in the selected state.
  */
 UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroButton: Default"))
 class TOROSYSTEMS_API UToroButtonStyleDefault : public UCommonButtonStyle
@@ -32,7 +32,7 @@ public:
 };
 
 /**
- * Graphite button for destructive actions.
+ * Dark button with red text for destructive actions.
  */
 UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroButton: Danger"))
 class TOROSYSTEMS_API UToroButtonStyleDanger : public UCommonButtonStyle
