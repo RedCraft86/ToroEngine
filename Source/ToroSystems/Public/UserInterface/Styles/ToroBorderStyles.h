@@ -30,3 +30,16 @@ public:
 
 	UToroBorderStyleHud();
 };
+
+/**
+ * Soft-edged dark backdrop that improves HUD text readability over gameplay.
+ */
+UCLASS(BlueprintType, Blueprintable, meta = (DisplayName = "ToroBorder: Text Shadow"))
+class TOROSYSTEMS_API UToroBorderStyleTextShadow : public UCommonBorderStyle
+{
+	GENERATED_BODY()
+
+public:
+
+	UToroBorderStyleTextShadow();
+};
