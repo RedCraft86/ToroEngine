@@ -1,0 +1,82 @@
+// Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
+
+#pragma once
+
+#include "Layout/Margin.h"
+#include "Blueprint/UserWidget.h"
+#include "AnimatedWidgetList.generated.h"
+
+class USizeBox;
+class FActiveTimerHandle;
+enum class EActiveTimerReturnType : uint8;
+
+/**
+ * Displays a vertical list of widgets with animated insertion and removal.
+ * Entries are appended at the bottom. Keep the returned IDs to query or remove individual entries.
+ * An entry stops appearing in queries as soon as removal starts.
+ */
+UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, NotPlaceable)
+class UAnimatedWidgetList final : public UUserWidget
+{
+	GENERATED_BODY()
+
+	struct FEntry final
+	{
+		bool bMeasured = false;
+		bool bAnimating = true;
+		float StartHeight = 0.0f;
+		float TargetHeight = 0.0f;
+		float ElapsedTime = 0.0f;
+		TWeakObjectPtr<USizeBox> SizeBox;
+		FGuid EntryId = FGuid::NewGuid();
+	};
+
+public:
+
+	TOROSYSTEMS_API UAnimatedWidgetList(const FObjectInitializer& ObjectInitializer);
+
+	/**
+	 * Appends a widget using its desired height. The widget must have no panel parent.
+	 * Remove it through RemoveEntry to detach it after the exit animation.
+	 * @return The entry ID, or an invalid ID if the widget cannot be added.
+	 */
+	UFUNCTION(BlueprintCallable, Category = WidgetList)
+	TOROSYSTEMS_API FGuid AddEntry(UWidget* InWidget);
+
+	/** Starts the entry's exit animation. Unknown IDs are ignored. */
+	UFUNCTION(BlueprintCallable, Category = WidgetList)
+	TOROSYSTEMS_API void RemoveEntry(const FGuid& InGuid);
+
+	/** Replaces OutEntries with the current entry IDs in insertion order. */
+	UFUNCTION(BlueprintPure, Category = WidgetList)
+	TOROSYSTEMS_API void GetAllEntries(TArray<FGuid>& OutEntries);
+
+	/** Returns whether the given ID identifies a current entry. */
+	UFUNCTION(BlueprintPure, Category = WidgetList)
+	[[nodiscard]] TOROSYSTEMS_API bool HasEntry(const FGuid& InGuid) const;
+
+	/** Returns whether the list has any current entries. */
+	UFUNCTION(BlueprintPure, Category = WidgetList)
+	[[nodiscard]] TOROSYSTEMS_API bool HasAnyEntries() const;
+
+private:
+
+	/** Padding around the content within each entry. */
+	UPROPERTY(EditAnywhere, Category = Appearance)
+	FMargin EntryPadding;
+
+	/** Duration of each entry or exit animation in seconds. */
+	UPROPERTY(EditAnywhere, Category = Appearance, meta = (ClampMin = 0.05f, UIMin = 0.05f))
+	float EntryTime;
+
+	TArray<FEntry> Entries;
+	TWeakPtr<FActiveTimerHandle> TickTimer;
+
+	void StopTickTimer();
+	void StartTickTimer();
+	EActiveTimerReturnType OnTick(double CurrentTime, float DeltaTime);
+
+	virtual bool Initialize() override;
+	virtual TSharedRef<SWidget> RebuildWidget() override;
+	virtual void ReleaseSlateResources(bool bReleaseChildren) override;
+};
