@@ -33,7 +33,7 @@ public:
 
 	/** Sets the button's label text. */
 	UFUNCTION(BlueprintCallable, Category = "Text")
-	TOROSYSTEMS_API void SetButtonText(const FText InText);
+	TOROSYSTEMS_API void SetButtonText(const FText& InText);
 
 	/** Returns automatic wrapping to the available width. */
 	UFUNCTION(BlueprintPure, Category = "Text|Wrapping")

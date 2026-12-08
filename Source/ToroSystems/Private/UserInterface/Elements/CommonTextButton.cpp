@@ -19,7 +19,7 @@ UCommonTextButton::UCommonTextButton(const FObjectInitializer& ObjectInitializer
 	}
 }
 
-void UCommonTextButton::SetButtonText(const FText InText)
+void UCommonTextButton::SetButtonText(const FText& InText)
 {
 	ButtonText = InText;
 	if (TextBlock)
