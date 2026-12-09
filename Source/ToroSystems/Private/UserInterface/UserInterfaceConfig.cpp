@@ -9,8 +9,8 @@
 #define NATIVE_MENU_WIDGET(Class, Path) \
 	MenuWidgets.Add(Class::StaticClass()) = FSoftClassPath(Path)
 
-#define NATIVE_AUTO_WIDGET(Layer, Path) \
-	AutoWidgets.Add(TSoftClassPtr<UToroUserWidget>(FSoftClassPath(Path))) = EToroWidgetLayer::Layer
+#define NATIVE_AUTO_WIDGET(Path) \
+	AutoWidgets.Add(TSoftClassPtr<UToroAutoWidget>(FSoftClassPath(Path)))
 
 UUserInterfaceConfig::UUserInterfaceConfig()
 	: MinReadDuration(2.0f)

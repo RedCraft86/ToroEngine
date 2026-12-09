@@ -2,14 +2,13 @@
 
 #pragma once
 
-#include "UserInterfaceTypes.h"
 #include "Templates/SubclassOf.h"
 #include "UObject/SoftObjectPtr.h"
 #include "Utilities/ToroRuntimeSettings.h"
 #include "UserInterfaceConfig.generated.h"
 
+class UToroAutoWidget;
 class UToroMenuWidget;
-class UToroUserWidget;
 
 /**
  * Project-wide UI settings for reading-time estimates, menu classes,
@@ -38,9 +37,8 @@ public:
 	float CharsReadPerSecond;
 
 	/** Widgets the HUD loads into their assigned Gameplay or Overlay layers when it starts. */
-	UPROPERTY(Config, EditAnywhere, Category = Widgets, NoClear,
-		meta = (AllowAbstract = false, ValidEnumValues = "Gameplay,Overlay"))
-	TMap<TSoftClassPtr<UToroUserWidget>, EToroWidgetLayer> AutoWidgets;
+	UPROPERTY(Config, EditAnywhere, Category = Widgets, NoClear, meta = (AllowAbstract = false))
+	TSet<TSoftClassPtr<UToroAutoWidget>> AutoWidgets;
 
 	/** Maps each native menu class to a concrete Widget Blueprint derived from it. */
 	UPROPERTY(Config, EditAnywhere, Category = Widgets)

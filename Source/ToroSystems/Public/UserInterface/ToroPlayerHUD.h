@@ -7,6 +7,7 @@
 #include "ToroPlayerHUD.generated.h"
 
 class UToroUserWidget;
+class UToroAutoWidget;
 class UToroMasterWidget;
 
 /**
@@ -47,15 +48,31 @@ public:
 
 	/** Requests removal from the owning layer when the master widget is attached. */
 	UFUNCTION(BlueprintCallable, Category = HUD)
-	void RemoveWidget(UToroUserWidget* Instance) const;
+	void RemoveWidget(UToroUserWidget* Instance);
 
 	/** Adds a widget to a layer, or returns nullptr if the master widget is unavailable or the add fails. */
 	UFUNCTION(BlueprintCallable, Category = HUD)
-	UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const;
+	UToroUserWidget* AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer);
 
 	/** Adds a widget instance to a layer and returns a status to indicate success or failure. */
 	UFUNCTION(BlueprintCallable, Category = HUD)
-	EToroWidgetInstAddResult AddWidgetInstance(UToroUserWidget* Instance, EToroWidgetLayer Layer) const;
+	EToroWidgetInstAddResult AddWidgetInstance(UToroUserWidget* Instance, EToroWidgetLayer Layer);
+
+	/**
+	 * Returns a registered auto widget matching Class or a subclass, or nullptr if none is available.
+	 * The HUD registers configured widgets after Blueprint BeginPlay. Use a concrete class to select a specific widget.
+	 */
+	UFUNCTION(BlueprintPure, Category = HUD, meta = (DeterminesOutputType = Class))
+	[[nodiscard]] UToroAutoWidget* GetAutoWidget(TSubclassOf<UToroAutoWidget> Class) const;
+
+	/** Returns a registered auto widget compatible with T, or nullptr if none is available. */
+	template<typename T>
+	[[nodiscard]] T* GetAutoWidget() const
+	{
+		static_assert(TIsDerivedFrom<T, UToroAutoWidget>::Value,
+			"T must derive from UToroAutoWidget");
+		return Cast<T>(GetAutoWidget(T::StaticClass()));
+	}
 
 protected:
 
@@ -66,4 +83,6 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UToroMasterWidget> MasterWidget;
+
+	TSet<TWeakObjectPtr<UToroAutoWidget>> AutoWidgets;
 };

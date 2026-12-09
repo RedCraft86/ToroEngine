@@ -2,6 +2,7 @@
 
 #include "UserInterface/ToroPlayerHUD.h"
 #include "UserInterface/Bases/ToroUserWidget.h"
+#include "UserInterface/Bases/ToroAutoWidget.h"
 #include "UserInterface/Master/ToroMasterWidget.h"
 #include "UserInterface/UserInterfaceConfig.h"
 #include "GameFramework/PlayerController.h"
@@ -51,15 +52,21 @@ bool AToroPlayerHUD::HasMasterWidget() const
 	return IsValid(MasterWidget) && MasterWidget->IsInViewport();
 }
 
-void AToroPlayerHUD::RemoveWidget(UToroUserWidget* Instance) const
+void AToroPlayerHUD::RemoveWidget(UToroUserWidget* Instance)
 {
 	if (HasMasterWidget())
 	{
 		MasterWidget->RemoveWidget(Instance);
 	}
+
+	if (UToroAutoWidget* AutoWidget = Cast<UToroAutoWidget>(Instance))
+	{
+		AutoWidgets.Remove(AutoWidget);
+	}
 }
 
-UToroUserWidget* AToroPlayerHUD::AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer) const
+// ReSharper disable once CppUE4BlueprintCallableFunctionMayBeConst
+UToroUserWidget* AToroPlayerHUD::AddWidget(const TSubclassOf<UToroUserWidget>& Class, EToroWidgetLayer Layer)
 {
 	if (!HasMasterWidget())
 	{
@@ -73,7 +80,8 @@ UToroUserWidget* AToroPlayerHUD::AddWidget(const TSubclassOf<UToroUserWidget>& C
 	return MasterWidget->AddWidget(Class, Layer);
 }
 
-EToroWidgetInstAddResult AToroPlayerHUD::AddWidgetInstance(UToroUserWidget* Instance, EToroWidgetLayer Layer) const
+// ReSharper disable once CppUE4BlueprintCallableFunctionMayBeConst
+EToroWidgetInstAddResult AToroPlayerHUD::AddWidgetInstance(UToroUserWidget* Instance, EToroWidgetLayer Layer)
 {
 	if (!HasMasterWidget())
 	{
@@ -85,6 +93,24 @@ EToroWidgetInstAddResult AToroPlayerHUD::AddWidgetInstance(UToroUserWidget* Inst
 	}
 
 	return MasterWidget->AddWidget(Instance, Layer);
+}
+
+UToroAutoWidget* AToroPlayerHUD::GetAutoWidget(TSubclassOf<UToroAutoWidget> Class) const
+{
+	if (!IsValid(Class))
+	{
+		return nullptr;
+	}
+
+	for (TWeakObjectPtr<UToroAutoWidget> Widget : AutoWidgets)
+	{
+		if (Widget.IsValid() && Widget->IsA(Class))
+		{
+			return Widget.Get();
+		}
+	}
+
+	return nullptr;
 }
 
 void AToroPlayerHUD::BeginPlay()
@@ -108,15 +134,29 @@ void AToroPlayerHUD::BeginPlay()
 	}
 
 	const UUserInterfaceConfig& Cfg = UUserInterfaceConfig::Get();
-	for (const TPair<TSoftClassPtr<UToroUserWidget>, EToroWidgetLayer>& Pair : Cfg.AutoWidgets)
+
+	AutoWidgets.Reserve(Cfg.AutoWidgets.Num());
+	for (const TSoftClassPtr<UToroAutoWidget>& Widget : Cfg.AutoWidgets)
 	{
-		AddWidget(Pair.Key.LoadSynchronous(), Pair.Value);
+		TSubclassOf<UToroAutoWidget> Class = Widget.LoadSynchronous();
+		if (!IsValid(Class) || Class->HasAnyClassFlags(CLASS_Abstract))
+		{
+			continue;
+		}
+
+		if (const UToroAutoWidget* CDO = Class->GetDefaultObject<UToroAutoWidget>())
+		{
+			AutoWidgets.Add(Cast<UToroAutoWidget>(AddWidget(Class, CDO->GetAutoLayer())));
+		}
 	}
 }
 
 void AToroPlayerHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	Super::EndPlay(EndPlayReason);
+
+	AutoWidgets.Empty();
+
 	if (IsValid(MasterWidget))
 	{
 		MasterWidget->RemoveFromParent();
