@@ -7,16 +7,16 @@
 #include "UserInterface/Widgets/ToroDialogWidget.h"
 
 #define NATIVE_MENU_WIDGET(Class, Path) \
-	MenuWidgets.Add(Class::StaticClass()) = FSoftClassPath(Path)
+	MenuWidgets.Add(Class::StaticClass()) = FSoftClassPath(TEXT(Path))
 
 #define NATIVE_AUTO_WIDGET(Path) \
-	AutoWidgets.Add(TSoftClassPtr<UToroAutoWidget>(FSoftClassPath(Path)))
+	AutoWidgets.Add(TSoftClassPtr<UToroAutoWidget>(FSoftClassPath(TEXT(Path))))
 
 UUserInterfaceConfig::UUserInterfaceConfig()
 	: MinReadDuration(2.0f)
 	, CharsReadPerSecond(15.0f)
 {
-	NATIVE_MENU_WIDGET(UToroDialogWidget, TEXT("/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C"));
+	NATIVE_MENU_WIDGET(UToroDialogWidget, "/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C");
 
 	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
 }
