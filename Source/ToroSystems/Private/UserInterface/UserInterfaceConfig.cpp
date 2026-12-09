@@ -1,9 +1,13 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "UserInterface/UserInterfaceConfig.h"
-#include "UserInterface/Bases/ToroMenuWidget.h"
+#include "UserInterface/Styles/ToroWidgetPalette.h"
+#include "Fonts/SlateFontInfo.h"
 #include "UObject/Class.h"
+#include "Engine/Font.h"
+#include "Misc/Char.h"
 
+#include "UserInterface/Bases/ToroMenuWidget.h"
 #include "UserInterface/Widgets/ToroDialogWidget.h"
 
 #define NATIVE_MENU_WIDGET(Class, Path) \
@@ -12,6 +16,9 @@
 #define NATIVE_AUTO_WIDGET(Path) \
 	AutoWidgets.Add(TSoftClassPtr<UToroAutoWidget>(FSoftClassPath(TEXT(Path))))
 
+#define NATIVE_FONT_TYPE(Name, Path) \
+	FontNameMap.Add(TEXT(#Name)) = FSoftObjectPath(TEXT(Path))
+
 UUserInterfaceConfig::UUserInterfaceConfig()
 	: MinReadDuration(2.0f)
 	, CharsReadPerSecond(15.0f)
@@ -19,6 +26,9 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 	NATIVE_MENU_WIDGET(UToroDialogWidget, "/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C");
 
 	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
+
+	NATIVE_FONT_TYPE(roboto, "/Engine/EngineFonts/Roboto.Roboto");
+	NATIVE_FONT_TYPE(droid_sans_mono, "/Engine/EngineFonts/DroidSansMono.DroidSansMono");
 }
 
 #undef NATIVE_AUTO_WIDGET
@@ -86,4 +96,53 @@ TSubclassOf<UToroMenuWidget> UUserInterfaceConfig::GetMenuClass(const TSubclassO
 	}
 
 	return nullptr;
+}
+
+void UUserInterfaceConfig::ResolveFont(FSlateFontInfo& InOutFont, const FString& FontKey) const
+{
+	const FString FontName = FontKey.TrimStartAndEnd().ToLower();
+	const TSoftObjectPtr<UFont>* SoftFont = FontName.IsEmpty() ? nullptr : FontNameMap.Find(*FontName);
+	if (const UFont* Font = SoftFont ? SoftFont->LoadSynchronous() : nullptr)
+	{
+		InOutFont.FontObject = Font;
+	}
+}
+
+bool UUserInterfaceConfig::ResolveColor(FLinearColor& InOutColor, const FString& ColorKey) const
+{
+	const int32 TokenLength = ColorKey.Len();
+	if (ColorKey.StartsWith(TEXT("#")) && (TokenLength == 4 || TokenLength == 7 || TokenLength == 9))
+	{
+		for (int32 Index = 1; Index < TokenLength; ++Index)
+		{
+			if (!FChar::IsHexDigit(ColorKey[Index]))
+			{
+				return false;
+			}
+		}
+
+		InOutColor = FColor::FromHex(ColorKey).WithAlpha(255);
+		return true;
+	}
+
+	if (const FColor* FoundColor = ColorNameMap.Find(*ColorKey.ToLower()))
+	{
+		InOutColor = *FoundColor;
+		return true;
+	}
+
+	if (const FColor* FoundColor = ToroEngine::UI::Palette::ColorMap.Find(*ColorKey.ToLower()))
+	{
+		InOutColor = *FoundColor;
+		return true;
+	}
+
+	FLinearColor ParsedColor;
+	if (ParsedColor.InitFromString(ColorKey))
+	{
+		InOutColor = ParsedColor;
+		return true;
+	}
+
+	return false;
 }

@@ -2,13 +2,16 @@
 
 #pragma once
 
+#include "Math/Color.h"
 #include "Templates/SubclassOf.h"
 #include "UObject/SoftObjectPtr.h"
 #include "Utilities/ToroRuntimeSettings.h"
 #include "UserInterfaceConfig.generated.h"
 
+class UFont;
 class UToroAutoWidget;
 class UToroMenuWidget;
+struct FSlateFontInfo;
 
 /**
  * Project-wide UI settings for reading-time estimates, menu classes,
@@ -44,6 +47,17 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = Widgets)
 	TMap<TSoftClassPtr<UToroMenuWidget>, TSoftClassPtr<UToroMenuWidget>> MenuWidgets;
 
+	/** Maps case-insensitive rich-text font aliases to font assets. */
+	UPROPERTY(Config, EditAnywhere, Category = RichText, meta = (DisplayThumbnail = true))
+	TMap<FName, TSoftObjectPtr<UFont>> FontNameMap;
+
+	/**
+	 * Maps case-insensitive rich-text color names to sRGB colors.
+	 * This takes precendence over <c>ToroEngine::UI::Palette::ColorMap</c>'s entries.
+	 */
+	UPROPERTY(Config, EditAnywhere, Category = RichText, meta = (NoAlphaChannel = true))
+	TMap<FName, FColor> ColorNameMap;
+
 	/**
 	 * Estimates reading time in seconds. Empty or whitespace-only text returns zero.
 	 * @param ExtraTime Nonnegative seconds added after applying the minimum duration.
@@ -58,4 +72,13 @@ public:
 	 */
 	TSubclassOf<UToroMenuWidget> GetMenuClass(const TSubclassOf<UToroMenuWidget>& BaseClass) const;
 
+	/** Loads the font for an alias synchronously. Unknown aliases and failed loads leave the font unchanged. */
+	void ResolveFont(FSlateFontInfo& InOutFont, const FString& FontKey) const;
+
+	/**
+	 * Resolves a named color, a #RGB, #RRGGBB or #RRGGBBAA hex value, or an Unreal linear-color string.
+	 * Hex colors are made opaque. An unrecognized value leaves the supplied color unchanged.
+	 * @return Whether a color was resolved.
+	 */
+	bool ResolveColor(FLinearColor& InOutColor, const FString& ColorKey) const;
 };
