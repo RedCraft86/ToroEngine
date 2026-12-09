@@ -62,15 +62,15 @@ private:
 
 	/** Padding around the content within each entry. */
 	UPROPERTY(EditAnywhere, Category = Appearance)
-	FMargin EntryPadding;
+	FMargin EntryPadding = FMargin(0.0f, 2.0f);
 
 	/** Duration of each entry or exit animation in seconds. */
 	UPROPERTY(EditAnywhere, Category = Appearance, meta = (ClampMin = 0.05f, UIMin = 0.05f))
-	float EntryTime;
+	float EntryTime = 0.2f;
 
 	/** Whether entry animations should also fade the widget entry. */
 	UPROPERTY(EditAnywhere, Category = Appearance)
-	bool bFadeEntry;
+	bool bFadeEntry = true;
 
 	TArray<FEntry> Entries;
 

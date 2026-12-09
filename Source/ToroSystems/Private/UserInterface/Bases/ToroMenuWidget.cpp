@@ -5,7 +5,6 @@
 
 UToroMenuWidget::UToroMenuWidget()
 	: InputConfig(ECommonInputMode::Menu, EMouseCaptureMode::NoCapture, EMouseLockMode::LockAlways)
-	, bPausesGame(false)
 {
 	bEnableFading = false;
 	bAutoActivate = false;

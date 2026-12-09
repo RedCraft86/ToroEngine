@@ -10,9 +10,6 @@
 
 UAnimatedWidgetList::UAnimatedWidgetList(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
-	, EntryPadding(0.0f, 2.0f)
-	, EntryTime(0.2f)
-	, bFadeEntry(true)
 {
 }
 

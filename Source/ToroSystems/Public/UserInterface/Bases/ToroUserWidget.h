@@ -55,12 +55,12 @@ protected:
 
 	/** Enables opacity fades on activation and deactivation. */
 	UPROPERTY(EditAnywhere, Category = "Activation|Fading", meta = (InlineEditConditionToggle))
-	bool bEnableFading;
+	bool bEnableFading = true;
 
 	/** Duration of each fade in real-time seconds. */
 	UPROPERTY(EditAnywhere, Category = "Activation|Fading",
 		meta = (EditCondition = "bEnableFading", ClampMin = 0.1f, UIMin = 0.1f))
-	float FadeDuration;
+	float FadeDuration = 0.4f;
 
 	TOROSYSTEMS_API virtual void NativeOnActivated() override;
 	TOROSYSTEMS_API virtual void NativeOnDeactivated() override;

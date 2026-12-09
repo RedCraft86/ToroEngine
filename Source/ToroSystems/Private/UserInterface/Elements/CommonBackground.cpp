@@ -8,7 +8,6 @@
 UCommonBackground::UCommonBackground()
 {
 	Style = UToroBorderStyleHud::StaticClass();
-	BackgroundBlur = 2.0f;
 }
 
 void UCommonBackground::SetBackgroundBlur(float InStrength)

@@ -33,7 +33,7 @@ private:
 
 	/** Strength of the blur behind the border. Zero disables the blur. */
 	UPROPERTY(EditAnywhere, Category = Appearance)
-	float BackgroundBlur;
+	float BackgroundBlur = 2.0f;
 
 	TSharedPtr<SBackgroundBlur> Blur;
 

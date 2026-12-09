@@ -25,9 +25,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation|Input")
 	FUIInputConfig InputConfig;
 
-	/** Requests a pause from the owning Toro player controller while active. Deactivation releases this menu's request. */
+	/** Requests a pause from the owning player controller while active. Deactivation releases this menu's request. */
 	UPROPERTY(EditAnywhere, Category = Activation)
-	bool bPausesGame;
+	bool bPausesGame = false;
 
 	TOROSYSTEMS_API virtual void NativeOnActivated() override;
 	TOROSYSTEMS_API virtual void NativeOnDeactivated() override;

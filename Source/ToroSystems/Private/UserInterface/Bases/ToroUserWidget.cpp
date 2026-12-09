@@ -3,8 +3,6 @@
 #include "UserInterface/Bases/ToroUserWidget.h"
 
 UToroUserWidget::UToroUserWidget()
-	: bEnableFading(true)
-	, FadeDuration(0.4f)
 {
 	bAutoActivate = true;
 	bSupportsActivationFocus = false;
