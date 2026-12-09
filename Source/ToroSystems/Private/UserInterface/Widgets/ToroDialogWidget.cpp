@@ -82,7 +82,7 @@ UToroDialogWidget* UToroDialogWidget::CreateInternal(
 	int32 AutoSelectIdx,
 	float AutoSelectTime)
 {
-	const AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
+	AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
 	if (!IsValid(HUD) || !HUD->HasMasterWidget())
 	{
 		TORO_LOG(Error, TEXT("HUD or MasterWidget is unavailable."));
