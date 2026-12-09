@@ -17,6 +17,8 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 	, CharsReadPerSecond(15.0f)
 {
 	NATIVE_MENU_WIDGET(UToroDialogWidget, TEXT("/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C"));
+
+	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
 }
 
 #undef NATIVE_AUTO_WIDGET
