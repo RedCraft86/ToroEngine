@@ -69,6 +69,10 @@ private:
 	UPROPERTY(EditAnywhere, Category = Appearance, meta = (ClampMin = 0.05f, UIMin = 0.05f))
 	float EntryTime;
 
+	/** Whether entry animations should also fade the widget entry. */
+	UPROPERTY(EditAnywhere, Category = Appearance)
+	bool bFadeEntry;
+
 	TArray<FEntry> Entries;
 	TWeakPtr<FActiveTimerHandle> TickTimer;
 

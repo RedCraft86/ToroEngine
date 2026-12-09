@@ -14,6 +14,7 @@ UAnimatedWidgetList::UAnimatedWidgetList(const FObjectInitializer& ObjectInitial
 	: Super(ObjectInitializer)
 	, EntryPadding(0.0f, 2.0f)
 	, EntryTime(0.2f)
+	, bFadeEntry(true)
 {
 }
 
@@ -178,6 +179,11 @@ EActiveTimerReturnType UAnimatedWidgetList::OnTick(double, float DeltaTime)
 		Entry.ElapsedTime += DeltaTime;
 		const float Alpha = FMath::Clamp(Entry.ElapsedTime / FMath::Max(EntryTime, 0.05f), 0.0f, 1.0f);
 		SizeBox->SetHeightOverride(FMath::Lerp(Entry.StartHeight, Entry.TargetHeight, Alpha));
+		if (bFadeEntry)
+		{
+			SizeBox->SetRenderOpacity(Entry.EntryId.IsValid() ? Alpha : (1.0f - Alpha));
+		}
+
 		Entry.bAnimating = Alpha < 1.0f && Entry.StartHeight != Entry.TargetHeight;
 
 		if (Entry.bAnimating)
