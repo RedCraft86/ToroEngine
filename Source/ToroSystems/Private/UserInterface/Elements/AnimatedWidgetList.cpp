@@ -5,9 +5,7 @@
 #include "Components/VerticalBox.h"
 #include "Components/SizeBox.h"
 #include "Components/Widget.h"
-#include "Widgets/SWidget.h"
 #include "Blueprint/WidgetTree.h"
-#include "Types/WidgetActiveTimerDelegate.h"
 #include "Types/SlateEnums.h"
 
 UAnimatedWidgetList::UAnimatedWidgetList(const FObjectInitializer& ObjectInitializer)
@@ -41,7 +39,6 @@ FGuid UAnimatedWidgetList::AddEntry(UWidget* InWidget, bool bAddAtTop)
 	SizeSlot->SetPadding(EntryPadding);
 
 	const FGuid EntryId = Entry.EntryId;
-	StartTickTimer();
 	UVerticalBox* RootBox = CastChecked<UVerticalBox>(GetRootWidget());
 	if (bAddAtTop)
 	{
@@ -87,7 +84,6 @@ void UAnimatedWidgetList::RemoveEntry(const FGuid& InGuid)
 		Entry->ElapsedTime = 0.0f;
 		Entry->bAnimating = true;
 		Entry->EntryId.Invalidate();
-		StartTickTimer();
 	}
 }
 
@@ -124,34 +120,26 @@ bool UAnimatedWidgetList::HasAnyEntries() const
 	});
 }
 
-void UAnimatedWidgetList::StopTickTimer()
+bool UAnimatedWidgetList::Initialize()
 {
-	if (const TSharedPtr<FActiveTimerHandle> Handle = TickTimer.Pin())
+	const bool bInitializedThisFrame = Super::Initialize();
+	if (bInitializedThisFrame && WidgetTree)
 	{
-		if (const TSharedPtr<SWidget> ListWidget = GetRootWidget()->GetCachedWidget())
-		{
-			ListWidget->UnRegisterActiveTimer(Handle.ToSharedRef());
-		}
+		WidgetTree->RootWidget = WidgetTree->ConstructWidget<UVerticalBox>(
+			UVerticalBox::StaticClass(), TEXT("EntryList"));
 	}
-	TickTimer.Reset();
+
+	return bInitializedThisFrame;
 }
 
-void UAnimatedWidgetList::StartTickTimer()
+void UAnimatedWidgetList::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
-	if (!TickTimer.IsValid())
+	Super::NativeTick(MyGeometry, InDeltaTime);
+	if (Entries.IsEmpty())
 	{
-		if (const TSharedPtr<SWidget> ListWidget = GetRootWidget()->GetCachedWidget())
-		{
-			TickTimer = ListWidget->RegisterActiveTimer(
-				0.0f, FWidgetActiveTimerDelegate::CreateUObject(this, &UAnimatedWidgetList::OnTick)
-			);
-		}
+		return;
 	}
-}
 
-EActiveTimerReturnType UAnimatedWidgetList::OnTick(double, float DeltaTime)
-{
-	bool bHasActiveEntries = false;
 	for (auto It = Entries.CreateIterator(); It; ++It)
 	{
 		FEntry& Entry = *It;
@@ -177,7 +165,6 @@ EActiveTimerReturnType UAnimatedWidgetList::OnTick(double, float DeltaTime)
 		{
 			if (!Content->GetCachedWidget().IsValid())
 			{
-				bHasActiveEntries = true;
 				continue;
 			}
 
@@ -189,21 +176,22 @@ EActiveTimerReturnType UAnimatedWidgetList::OnTick(double, float DeltaTime)
 			Entry.bMeasured = true;
 		}
 
-		Entry.ElapsedTime += DeltaTime;
+		Entry.ElapsedTime += InDeltaTime;
 		const float Alpha = FMath::Clamp(Entry.ElapsedTime / FMath::Max(EntryTime, 0.05f), 0.0f, 1.0f);
 		SizeBox->SetHeightOverride(FMath::Lerp(Entry.StartHeight, Entry.TargetHeight, Alpha));
 		if (bFadeEntry)
 		{
-			SizeBox->SetRenderOpacity(Entry.EntryId.IsValid() ? Alpha : (1.0f - Alpha));
+			SizeBox->SetRenderOpacity(Entry.EntryId.IsValid() ? Alpha : 1.0f - Alpha);
 		}
 
 		Entry.bAnimating = Alpha < 1.0f && Entry.StartHeight != Entry.TargetHeight;
 
 		if (Entry.bAnimating)
 		{
-			bHasActiveEntries = true;
+			continue;
 		}
-		else if (!Entry.EntryId.IsValid())
+
+		if (!Entry.EntryId.IsValid())
 		{
 			SizeBox->RemoveFromParent();
 			SizeBox->RemoveChild(Content);
@@ -214,46 +202,4 @@ EActiveTimerReturnType UAnimatedWidgetList::OnTick(double, float DeltaTime)
 			SizeBox->ClearHeightOverride();
 		}
 	}
-
-	if (bHasActiveEntries)
-	{
-		return EActiveTimerReturnType::Continue;
-	}
-
-	TickTimer.Reset();
-	return EActiveTimerReturnType::Stop;
-}
-
-bool UAnimatedWidgetList::Initialize()
-{
-	const bool bInitializedThisFrame = Super::Initialize();
-	if (bInitializedThisFrame && WidgetTree)
-	{
-		WidgetTree->RootWidget = WidgetTree->ConstructWidget<UVerticalBox>(
-			UVerticalBox::StaticClass(), TEXT("EntryList"));
-	}
-
-	return bInitializedThisFrame;
-}
-
-TSharedRef<SWidget> UAnimatedWidgetList::RebuildWidget()
-{
-	StopTickTimer();
-	TSharedRef<SWidget> Widget = Super::RebuildWidget();
-	for (const FEntry& Entry : Entries)
-	{
-		if (Entry.bAnimating)
-		{
-			StartTickTimer();
-			break;
-		}
-	}
-
-	return Widget;
-}
-
-void UAnimatedWidgetList::ReleaseSlateResources(bool bReleaseChildren)
-{
-	StopTickTimer();
-	Super::ReleaseSlateResources(bReleaseChildren);
 }

@@ -7,8 +7,6 @@
 #include "AnimatedWidgetList.generated.h"
 
 class USizeBox;
-class FActiveTimerHandle;
-enum class EActiveTimerReturnType : uint8;
 
 /**
  * Displays a vertical list of widgets with animated insertion and removal.
@@ -75,13 +73,7 @@ private:
 	bool bFadeEntry;
 
 	TArray<FEntry> Entries;
-	TWeakPtr<FActiveTimerHandle> TickTimer;
-
-	void StopTickTimer();
-	void StartTickTimer();
-	EActiveTimerReturnType OnTick(double CurrentTime, float DeltaTime);
 
 	virtual bool Initialize() override;
-	virtual TSharedRef<SWidget> RebuildWidget() override;
-	virtual void ReleaseSlateResources(bool bReleaseChildren) override;
+	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 };
