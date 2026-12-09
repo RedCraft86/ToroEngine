@@ -38,10 +38,11 @@ public:
 	/**
 	 * Appends a widget using its desired height. The widget must have no panel parent.
 	 * Remove it through RemoveEntry to detach it after the exit animation.
+	 * @param bAddAtTop Adds the entry to the start of the list rather than the end.
 	 * @return The entry ID, or an invalid ID if the widget cannot be added.
 	 */
 	UFUNCTION(BlueprintCallable, Category = WidgetList)
-	TOROSYSTEMS_API FGuid AddEntry(UWidget* InWidget);
+	TOROSYSTEMS_API FGuid AddEntry(UWidget* InWidget, bool bAddAtTop = false);
 
 	/** Starts the entry's exit animation. Unknown IDs are ignored. */
 	UFUNCTION(BlueprintCallable, Category = WidgetList)

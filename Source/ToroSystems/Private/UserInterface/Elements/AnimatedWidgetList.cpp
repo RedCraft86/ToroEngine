@@ -18,7 +18,7 @@ UAnimatedWidgetList::UAnimatedWidgetList(const FObjectInitializer& ObjectInitial
 {
 }
 
-FGuid UAnimatedWidgetList::AddEntry(UWidget* InWidget)
+FGuid UAnimatedWidgetList::AddEntry(UWidget* InWidget, bool bAddAtTop)
 {
 	if (!IsValid(InWidget) || InWidget == this || InWidget->GetParent())
 	{
@@ -41,8 +41,21 @@ FGuid UAnimatedWidgetList::AddEntry(UWidget* InWidget)
 	SizeSlot->SetPadding(EntryPadding);
 
 	const FGuid EntryId = Entry.EntryId;
-	CastChecked<UVerticalBox>(GetRootWidget())->AddChild(Entry.SizeBox.Get());
 	StartTickTimer();
+	UVerticalBox* RootBox = CastChecked<UVerticalBox>(GetRootWidget());
+	if (bAddAtTop)
+	{
+		const TArray<UWidget*> ExistingRows = RootBox->GetAllChildren();
+		RootBox->AddChild(Entry.SizeBox.Get());
+		for (UWidget* Row : ExistingRows)
+		{
+			RootBox->AddChild(Row);
+		}
+	}
+	else
+	{
+		RootBox->AddChild(Entry.SizeBox.Get());
+	}
 
 	return EntryId;
 }
