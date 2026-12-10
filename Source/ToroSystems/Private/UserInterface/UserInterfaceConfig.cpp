@@ -31,6 +31,7 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 	NATIVE_FONT_TYPE(droid_sans_mono, "/Engine/EngineFonts/DroidSansMono.DroidSansMono");
 }
 
+#undef NATIVE_FONT_TYPE
 #undef NATIVE_AUTO_WIDGET
 #undef NATIVE_MENU_WIDGET
 
@@ -113,9 +114,9 @@ bool UUserInterfaceConfig::ResolveColor(FLinearColor& InOutColor, const FString&
 	const int32 TokenLength = ColorKey.Len();
 	if (ColorKey.StartsWith(TEXT("#")) && (TokenLength == 4 || TokenLength == 7 || TokenLength == 9))
 	{
-		for (int32 Index = 1; Index < TokenLength; ++Index)
+		for (int32 i = 1; i < TokenLength; i++)
 		{
-			if (!FChar::IsHexDigit(ColorKey[Index]))
+			if (!FChar::IsHexDigit(ColorKey[i]))
 			{
 				return false;
 			}
