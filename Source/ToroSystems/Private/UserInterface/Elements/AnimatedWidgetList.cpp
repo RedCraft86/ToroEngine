@@ -117,6 +117,30 @@ bool UAnimatedWidgetList::HasAnyEntries() const
 	});
 }
 
+UWidget* UAnimatedWidgetList::GetEntryWidget(const FGuid& InGuid, bool bGetWrapper) const
+{
+	if (!InGuid.IsValid())
+	{
+		return nullptr;
+	}
+
+	if (const FEntry* Entry = Entries.FindByPredicate([InGuid](const FEntry& Candidate)
+		{
+			return Candidate.EntryId.IsValid() && Candidate.EntryId == InGuid;
+		}))
+	{
+		if (!Entry->SizeBox.IsValid())
+		{
+			return nullptr;
+		}
+
+		USizeBox* Wrapper = Entry->SizeBox.Get();
+		return bGetWrapper ? Wrapper : Wrapper->GetContent();
+	}
+
+	return nullptr;
+}
+
 bool UAnimatedWidgetList::Initialize()
 {
 	const bool bInitializedThisFrame = Super::Initialize();

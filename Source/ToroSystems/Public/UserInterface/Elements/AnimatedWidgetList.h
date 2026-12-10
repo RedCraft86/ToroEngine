@@ -58,6 +58,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = WidgetList)
 	[[nodiscard]] TOROSYSTEMS_API bool HasAnyEntries() const;
 
+	/**
+	 * Returns the widget supplied to AddEntry, or nullptr if the entry is unavailable.
+	 * An entry becomes unavailable as soon as its exit animation starts.
+	 * @param bGetWrapper Returns the list-owned USizeBox that controls the row animation instead.
+	 */
+	UFUNCTION(BlueprintPure, Category = WidgetList)
+	[[nodiscard]] TOROSYSTEMS_API UWidget* GetEntryWidget(const FGuid& InGuid, bool bGetWrapper = false) const;
+
 private:
 
 	/** Padding around the content within each entry. */
