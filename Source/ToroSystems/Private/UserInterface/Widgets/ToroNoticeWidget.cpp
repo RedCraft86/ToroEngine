@@ -7,6 +7,8 @@
 #include "UserInterface/UserInterfaceConfig.h"
 #include "UserInterface/ToroPlayerHUD.h"
 #include "Components/BorderSlot.h"
+#include "Components/SizeBoxSlot.h"
+#include "Components/SizeBox.h"
 #include "Blueprint/WidgetTree.h"
 #include "CommonTextBlock.h"
 #include "CommonBorder.h"
@@ -52,7 +54,16 @@ FGuid UToroNoticeWidget::CreateTextEntry(const FText& Text) const
 	BorderSlot->SetVerticalAlignment(VAlign_Fill);
 	BorderSlot->SetPadding(TextBorderPadding);
 
-	return NoticeList->AddEntry(Border, true);
+	const FGuid EntryId = NoticeList->AddEntry(Border, true);
+	if (const USizeBox* Wrapper = Cast<USizeBox>(NoticeList->GetEntryWidget(EntryId, true)))
+	{
+		if (USizeBoxSlot* WrapperSlot = Cast<USizeBoxSlot>(Wrapper->GetContentSlot()))
+		{
+			WrapperSlot->SetHorizontalAlignment(HAlign_Center);
+		}
+	}
+
+	return EntryId;
 }
 
 bool UToroNoticeWidget::AddInternal(const FText& Text, float ExtraTime, bool bAllowConsecutiveDuplicates)
