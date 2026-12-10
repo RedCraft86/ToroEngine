@@ -6,6 +6,7 @@
 #include "ToroDialogWidget.generated.h"
 
 class UTextBlock;
+class UCommonRichTextBlock;
 class UCommonTextButton;
 class UCommonButtonStyle;
 class UPanelWidget;
@@ -78,7 +79,7 @@ private:
 	TObjectPtr<UTextBlock> TitleBlock;
 
 	UPROPERTY(Transient, meta = (BindWidget))
-	TObjectPtr<UTextBlock> BodyBlock;
+	TObjectPtr<UCommonRichTextBlock> BodyBlock;
 
 	UPROPERTY(Transient, meta = (BindWidget))
 	TObjectPtr<UPanelWidget> ButtonContainer;

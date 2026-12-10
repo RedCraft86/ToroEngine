@@ -2,6 +2,7 @@
 
 #include "UserInterface/Widgets/ToroDialogWidget.h"
 #include "UserInterface/Elements/CommonTextButton.h"
+#include "UserInterface/Elements/ToroRichTextBlock.h"
 #include "UserInterface/Styles/ToroButtonStyles.h"
 #include "UserInterface/UserInterfaceConfig.h"
 #include "UserInterface/ToroPlayerHUD.h"
