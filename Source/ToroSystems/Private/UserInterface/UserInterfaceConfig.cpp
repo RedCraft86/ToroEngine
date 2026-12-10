@@ -100,7 +100,7 @@ TSubclassOf<UToroMenuWidget> UUserInterfaceConfig::GetMenuClass(const TSubclassO
 
 void UUserInterfaceConfig::ResolveFont(FSlateFontInfo& InOutFont, const FString& FontKey) const
 {
-	const FString FontName = FontKey.TrimStartAndEnd().ToLower();
+	const FString FontName = FontKey.TrimStartAndEnd();
 	const TSoftObjectPtr<UFont>* SoftFont = FontName.IsEmpty() ? nullptr : FontNameMap.Find(*FontName);
 	if (const UFont* Font = SoftFont ? SoftFont->LoadSynchronous() : nullptr)
 	{
@@ -125,13 +125,13 @@ bool UUserInterfaceConfig::ResolveColor(FLinearColor& InOutColor, const FString&
 		return true;
 	}
 
-	if (const FColor* FoundColor = ColorNameMap.Find(*ColorKey.ToLower()))
+	if (const FColor* FoundColor = ColorNameMap.Find(*ColorKey))
 	{
 		InOutColor = *FoundColor;
 		return true;
 	}
 
-	if (const FColor* FoundColor = ToroEngine::UI::Palette::ColorMap.Find(*ColorKey.ToLower()))
+	if (const FColor* FoundColor = ToroEngine::UI::Palette::ColorMap.Find(*ColorKey))
 	{
 		InOutColor = *FoundColor;
 		return true;
