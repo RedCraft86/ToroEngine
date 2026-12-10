@@ -43,6 +43,12 @@ public:
 	static TOROSYSTEMS_API bool AddNotice(const UObject* ContextObject,
 		const FText& Text, float ExtraTime = 0.0f, bool bAllowConsecutiveDuplicates = false);
 
+	/**
+	 * Clears all notices currently posted to the HUD's notice widget.
+	 */
+	UFUNCTION(BlueprintCallable, Category = Notice, meta = (WorldContext = ContextObject))
+	static TOROSYSTEMS_API void ClearNotices(const UObject* ContextObject);
+
 private:
 
 	/** Style applied to the notice text. */
@@ -64,5 +70,7 @@ private:
 
 	FGuid CreateTextEntry(const FText& Text) const;
 	bool AddInternal(const FText& Text, float ExtraTime, bool bAllowConsecutiveDuplicates);
+	void ClearAllInternal();
+
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 };

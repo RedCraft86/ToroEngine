@@ -28,6 +28,15 @@ bool UToroNoticeWidget::AddNotice(const UObject* ContextObject, const FText& Tex
 	return false;
 }
 
+void UToroNoticeWidget::ClearNotices(const UObject* ContextObject)
+{
+	const AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
+	if (UToroNoticeWidget* Widget = HUD ? HUD->GetAutoWidget<UToroNoticeWidget>() : nullptr)
+	{
+		Widget->ClearAllInternal();
+	}
+}
+
 FGuid UToroNoticeWidget::CreateTextEntry(const FText& Text) const
 {
 	UCommonBorder* Border = WidgetTree->ConstructWidget<UCommonBorder>();
@@ -68,6 +77,14 @@ bool UToroNoticeWidget::AddInternal(const FText& Text, float ExtraTime, bool bAl
 	}
 
 	return false;
+}
+
+void UToroNoticeWidget::ClearAllInternal()
+{
+	for (FEntry& Entry : Entries)
+	{
+		Entry.Lifetime = 0.0f;
+	}
 }
 
 void UToroNoticeWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
