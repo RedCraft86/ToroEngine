@@ -35,11 +35,11 @@ public:
 	 * @return Whether the dialog was added to the HUD. An unbound callback also causes creation to fail.
 	 */
 	UFUNCTION(BlueprintCallable, Category = UserInterface, DisplayName = "Prompt Modal User Dialog",
-		meta = (WorldContext = ContextObject, AutoCreateRefTerm = Choices, AdvancedDisplay = 6))
+		meta = (WorldContext = ContextObject, AutoCreateRefTerm = "TitleText, BodyText, Choices", AdvancedDisplay = 6))
 	static TOROSYSTEMS_API bool Create(
 		const UObject* ContextObject,
-		const FText TitleText,
-		const FText BodyText,
+		const FText& TitleText,
+		const FText& BodyText,
 		const TArray<FText>& Choices,
 		bool bShouldPauseGame,
 		FToroDialogReturnDelegate OnClosed,

@@ -19,8 +19,8 @@ UToroDialogWidget::UToroDialogWidget()
 
 bool UToroDialogWidget::Create(
 	const UObject* ContextObject,
-	const FText TitleText,
-	const FText BodyText,
+	const FText& TitleText,
+	const FText& BodyText,
 	const TArray<FText>& Choices,
 	bool bShouldPauseGame,
 	FToroDialogReturnDelegate OnClosed,

@@ -39,7 +39,7 @@ public:
 	 * @return Whether a notice was added. Blank text, suppressed repeats,
 	 *         and an unavailable notice widget return false.
 	 */
-	UFUNCTION(BlueprintCallable, Category = Notice, meta = (WorldContext = ContextObject))
+	UFUNCTION(BlueprintCallable, Category = Notice, meta = (WorldContext = ContextObject, AutoCreateRefTerm = "Text"))
 	static TOROSYSTEMS_API bool AddNotice(const UObject* ContextObject,
 		const FText& Text, float ExtraTime = 0.0f, bool bAllowConsecutiveDuplicates = false);
 
