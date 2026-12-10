@@ -32,7 +32,7 @@ public:
 	const FText& GetButtonText() const { return ButtonText; }
 
 	/** Sets the button's label text. */
-	UFUNCTION(BlueprintCallable, Category = "Text")
+	UFUNCTION(BlueprintCallable, Category = "Text", meta = (AutoCreateRefTerm = "InText"))
 	TOROSYSTEMS_API void SetButtonText(const FText& InText);
 
 	/** Returns automatic wrapping to the available width. */
