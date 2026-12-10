@@ -122,7 +122,7 @@ bool UUserInterfaceConfig::ResolveColor(FLinearColor& InOutColor, const FString&
 			}
 		}
 
-		InOutColor = FColor::FromHex(ColorKey).WithAlpha(255);
+		InOutColor = FColor::FromHex(ColorKey);
 		return true;
 	}
 

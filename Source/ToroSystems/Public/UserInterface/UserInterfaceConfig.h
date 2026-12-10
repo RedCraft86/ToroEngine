@@ -77,7 +77,7 @@ public:
 
 	/**
 	 * Resolves a named color, a #RGB, #RRGGBB or #RRGGBBAA hex value, or an Unreal linear-color string.
-	 * Hex colors are made opaque. An unrecognized value leaves the supplied color unchanged.
+	 * An unrecognized value leaves the supplied color unchanged.
 	 * @return Whether a color was resolved.
 	 */
 	bool ResolveColor(FLinearColor& InOutColor, const FString& ColorKey) const;
