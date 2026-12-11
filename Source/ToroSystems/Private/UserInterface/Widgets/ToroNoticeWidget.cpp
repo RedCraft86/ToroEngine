@@ -20,12 +20,13 @@ UToroNoticeWidget::UToroNoticeWidget()
 {
 }
 
-bool UToroNoticeWidget::AddNotice(const UObject* ContextObject, const FText& Text, float ExtraTime, bool bAllowDupes)
+bool UToroNoticeWidget::AddNotice(const UObject* ContextObject, const FText& Text,
+	float ExtraTime, bool bAllowConsecutiveDuplicates)
 {
 	const AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
 	if (UToroNoticeWidget* Widget = HUD ? HUD->GetAutoWidget<UToroNoticeWidget>() : nullptr)
 	{
-		return Widget->AddInternal(Text, ExtraTime, bAllowDupes);
+		return Widget->AddInternal(Text, ExtraTime, bAllowConsecutiveDuplicates);
 	}
 	return false;
 }
