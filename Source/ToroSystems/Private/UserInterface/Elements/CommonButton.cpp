@@ -44,7 +44,7 @@ void UCommonButton::SetContentVerticalAlignment(EVerticalAlignment InAlignment)
 
 void UCommonButton::ApplyContentProperties() const
 {
-	if (!Content)
+	if (Content)
 	{
 		if (UButtonSlot* ButtonSlot = Cast<UButtonSlot>(Content->Slot))
 		{
