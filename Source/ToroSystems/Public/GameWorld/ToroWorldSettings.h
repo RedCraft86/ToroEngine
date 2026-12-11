@@ -6,6 +6,7 @@
 #if WITH_EDITORONLY_DATA
 #include "DataTypes/ToroButtonStruct.h"
 #endif
+#include "WorldTypeTags.h"
 #include "ToroWorldConfig.h"
 #include "GameplayTagContainer.h"
 #include "DataTypes/CachedGetter.h"
@@ -71,6 +72,13 @@ public:
 	[[nodiscard]] const FGameplayTag& GetWorldType() const
 	{
 		return WorldType;
+	}
+
+	/** Checks if the current world type is the inputted type. */
+	[[nodiscard]] static bool IsWorldType(const UObject* Context, const FGameplayTag& InType)
+	{
+		const AToroWorldSettings* Settings = WorldTypeTags::IsValid(InType) ? Get(Context) : nullptr;
+		return IsValid(Settings) && Settings->GetWorldType() == InType;
 	}
 
 	/**

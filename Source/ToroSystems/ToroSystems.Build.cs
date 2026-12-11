@@ -17,6 +17,7 @@ public class ToroSystems : ModuleRules
 	        "UMG",
 	        "CommonUI",
 	        "EnhancedInput",
+	        "EngineSettings",
 	        "DeveloperSettings",
 	        "GameplayTags",
 	        "ToroCore",

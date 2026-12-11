@@ -5,6 +5,7 @@
 #include "GamePlayer/ToroInputConfig.h"
 #include "GameWorld/ToroWorldSettings.h"
 #include "GameWorld/WorldTypeTags.h"
+#include "UserInterface/Widgets/ToroPauseWidget.h"
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -64,7 +65,7 @@ void AToroPlayerController::HandleGamePause()
 	const AToroWorldSettings* Settings = AToroWorldSettings::Get(this);
 	if (IsValid(Settings) && Settings->GetWorldType() != WorldTypeTags::MainMenu)
 	{
-		// TODO: Push settings widget
+		UToroPauseWidget::Push(this);
 	}
 }
 
