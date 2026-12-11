@@ -73,10 +73,11 @@ bool UToroNoticeWidget::AddInternal(const FText& Text, float ExtraTime, bool bAl
 		return false;
 	}
 
-	if (Entries.IsEmpty() || bAllowConsecutiveDuplicates || !Entries.Last().NoticeText.EqualTo(Text))
+	const FString TextStr = Text.ToString();
+	if (Entries.IsEmpty() || bAllowConsecutiveDuplicates || Entries.Last().NoticeStr != TextStr)
 	{
 		FEntry Entry;
-		Entry.NoticeText = Text;
+		Entry.NoticeStr = TextStr;
 		Entry.EntryId = CreateTextEntry(Text);
 		Entry.Lifetime = UUserInterfaceConfig::Get().CalcReadingTime(Text, ExtraTime);
 

@@ -2,9 +2,9 @@
 
 #pragma once
 
-#include "UserInterface/Bases/ToroAutoWidget.h"
 #include "Layout/Margin.h"
 #include "Templates/SubclassOf.h"
+#include "UserInterface/Bases/ToroAutoWidget.h"
 #include "ToroNoticeWidget.generated.h"
 
 class UCommonTextStyle;
@@ -24,7 +24,7 @@ class UToroNoticeWidget final : public UToroAutoWidget
 	{
 		float Lifetime = 0.0f;
 		FGuid EntryId = FGuid();
-		FText NoticeText = FText::GetEmpty();
+		FString NoticeStr = FString();
 	};
 
 public:
