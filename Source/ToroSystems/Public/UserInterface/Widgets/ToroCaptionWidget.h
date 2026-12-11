@@ -47,7 +47,7 @@ struct TOROSYSTEMS_API FToroCaptionData
 	[[nodiscard]] bool IsValid() const;
 
 	/** Formats the caption and resolves the speaker name or uses the tag's final segment as a name when supplied. */
-	[[nodiscard]] FText CreateLine(UObject* Context) const;
+	[[nodiscard]] FText CreateLine(const UObject* Context) const;
 };
 
 /**

@@ -7,6 +7,7 @@
 #include "UserInterface/Styles/ToroTextStyles.h"
 #include "UserInterface/UserInterfaceConfig.h"
 #include "UserInterface/ToroPlayerHUD.h"
+#include "Character/ToroCharacterDatabase.h"
 #include "Components/BorderSlot.h"
 #include "Components/SizeBoxSlot.h"
 #include "Components/SizeBox.h"
@@ -18,13 +19,17 @@ bool FToroCaptionData::IsValid() const
 	return !Content.IsEmptyOrWhitespace();
 }
 
-FText FToroCaptionData::CreateLine(UObject* Context) const
+FText FToroCaptionData::CreateLine(const UObject* Context) const
 {
 	const bool bHasSpeaker = Speaker.IsValid();
 	FText SpeakerName = FText::GetEmpty();
 	if (bHasSpeaker)
 	{
-		// TODO: get speaker name from gameplay tag
+		if (const FToroCharacterEntry* Char = FToroCharacterEntry::Get(Context, Speaker))
+		{
+			SpeakerName = Char->DisplayName;
+		}
+
 		if (SpeakerName.IsEmptyOrWhitespace())
 		{
 			SpeakerName = FText::FromString(
