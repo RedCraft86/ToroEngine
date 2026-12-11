@@ -59,9 +59,9 @@ private:
 		MenuClasses.RemoveAll([](const UClass* MenuClass)
 		{
 			return !MenuClass->HasAnyClassFlags(CLASS_Native)
-				|| MenuClass->HasAnyClassFlags(CLASS_Deprecated | CLASS_NewerVersionExists);
+				|| MenuClass->HasAnyClassFlags(CLASS_HideDropDown | CLASS_Deprecated | CLASS_NewerVersionExists);
 		});
-		
+
 		TArray<TWeakObjectPtr<UObject>> Objects;
 		DetailBuilder.GetObjectsBeingCustomized(Objects);
 		if (Objects.IsEmpty() || !Objects[0].IsValid())
