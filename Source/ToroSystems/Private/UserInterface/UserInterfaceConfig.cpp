@@ -26,6 +26,7 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 	NATIVE_MENU_WIDGET(UToroDialogWidget, "/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C");
 
 	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
+	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroCaptionWidget.WBP_ToroCaptionWidget_C");
 
 	NATIVE_FONT_TYPE(roboto, "/Engine/EngineFonts/Roboto.Roboto");
 	NATIVE_FONT_TYPE(droid_sans_mono, "/Engine/EngineFonts/DroidSansMono.DroidSansMono");
