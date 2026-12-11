@@ -3,6 +3,7 @@
 #pragma once
 
 #include "ToroUserWidget.h"
+#include "GameplayTagContainer.h"
 #include "UserInterface/UserInterfaceTypes.h"
 #include "ToroAutoWidget.generated.h"
 
@@ -24,9 +25,20 @@ public:
 		return AutoLayer;
 	}
 
+	/** Returns the world types allowed to add this widget. */
+	UFUNCTION(BlueprintPure, Category = AutoWidget)
+	[[nodiscard]] const FGameplayTagContainer& GetAutoWorlds() const
+	{
+		return AutoWorlds;
+	}
+
 private:
 
 	/** HUD layer this widget joins when added automatically. */
 	UPROPERTY(EditAnywhere, Category = Widgets, meta = (ValidEnumValues = "Gameplay,Overlay"))
 	EToroWidgetLayer AutoLayer = EToroWidgetLayer::Overlay;
+
+	/** The kind of worlds that is allowed to auto-add this widget. Leave unset for every world. */
+	UPROPERTY(EditAnywhere, Category = Widgets, meta = (Categories = "World"))
+	FGameplayTagContainer AutoWorlds;
 };

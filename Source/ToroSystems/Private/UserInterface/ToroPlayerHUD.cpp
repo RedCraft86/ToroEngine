@@ -9,6 +9,7 @@
 #include "Utilities/ToroUtilities.h"
 #include "Utilities/ToroLogging.h"
 #include "Engine/World.h"
+#include "GameWorld/ToroWorldSettings.h"
 
 AToroPlayerHUD::AToroPlayerHUD()
 {
@@ -133,8 +134,10 @@ void AToroPlayerHUD::BeginPlay()
 		return;
 	}
 
-	const UUserInterfaceConfig& Cfg = UUserInterfaceConfig::Get();
+	const AToroWorldSettings* WorldSettings = AToroWorldSettings::Get(this);
+	const FGameplayTag WorldType = IsValid(WorldSettings) ? WorldSettings->GetWorldType() : FGameplayTag::EmptyTag;
 
+	const UUserInterfaceConfig& Cfg = UUserInterfaceConfig::Get();
 	AutoWidgets.Reserve(Cfg.AutoWidgets.Num());
 	for (const TSoftClassPtr<UToroAutoWidget>& Widget : Cfg.AutoWidgets)
 	{
@@ -144,7 +147,14 @@ void AToroPlayerHUD::BeginPlay()
 			continue;
 		}
 
-		if (const UToroAutoWidget* CDO = Class->GetDefaultObject<UToroAutoWidget>())
+		const UToroAutoWidget* CDO = Class->GetDefaultObject<UToroAutoWidget>();
+		if (!IsValid(CDO))
+		{
+			continue;
+		}
+
+		const FGameplayTagContainer& AllowedWorlds = CDO->GetAutoWorlds();
+		if (AllowedWorlds.IsEmpty() || (WorldType.IsValid() && AllowedWorlds.HasTagExact(WorldType)))
 		{
 			AutoWidgets.Add(Cast<UToroAutoWidget>(AddWidget(Class, CDO->GetAutoLayer())));
 		}
