@@ -2,7 +2,7 @@
 
 #include "GamePlayer/ToroPlayerCameraManager.h"
 #include "GameFramework/PlayerController.h"
-#include "Utilities/ToroUtilities.h"
+#include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
 AToroPlayerCameraManager::AToroPlayerCameraManager()
@@ -21,19 +21,8 @@ AToroPlayerCameraManager::AToroPlayerCameraManager()
 AToroPlayerCameraManager* AToroPlayerCameraManager::GetPlayerCameraManager(
 	const UObject* ContextObject, TSubclassOf<AToroPlayerCameraManager> Class)
 {
-	const UWorld* World = ToroEngine::GetWorld(ContextObject);
-	if (!IsValid(World))
-	{
-		return nullptr;
-	}
-
-	const APlayerController* PC = World->GetFirstPlayerController();
-	if (!IsValid(PC))
-	{
-		return nullptr;
-	}
-
-	AToroPlayerCameraManager* FoundObj = Cast<AToroPlayerCameraManager>(PC->PlayerCameraManager);
+	AToroPlayerCameraManager* FoundObj = Cast<AToroPlayerCameraManager>(
+		UGameplayStatics::GetPlayerCameraManager(ContextObject, 0));
 	if (!IsValid(FoundObj) || (IsValid(Class) && !FoundObj->IsA(Class)))
 	{
 		return nullptr;

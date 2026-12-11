@@ -4,7 +4,7 @@
 #include "GamePlayer/ToroPlayerCameraManager.h"
 #include "GamePlayer/ToroInputConfig.h"
 #include "EnhancedInputSubsystems.h"
-#include "Utilities/ToroUtilities.h"
+#include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
 AToroPlayerController::AToroPlayerController()
@@ -30,13 +30,8 @@ AToroPlayerController::AToroPlayerController()
 AToroPlayerController* AToroPlayerController::GetPlayerController(
 	const UObject* ContextObject, TSubclassOf<AToroPlayerController> Class)
 {
-	const UWorld* World = ToroEngine::GetWorld(ContextObject);
-	if (!IsValid(World))
-	{
-		return nullptr;
-	}
-
-	AToroPlayerController* FoundObj = World->GetFirstPlayerController<AToroPlayerController>();
+	AToroPlayerController* FoundObj = Cast<AToroPlayerController>(
+		UGameplayStatics::GetPlayerController(ContextObject, 0));
 	if (!IsValid(FoundObj) || (IsValid(Class) && !FoundObj->IsA(Class)))
 	{
 		return nullptr;

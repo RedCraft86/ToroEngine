@@ -16,5 +16,8 @@ struct TOROSYSTEMS_API FToroInputConfig final : public FToroWorldConfig
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Input)
 	TSoftObjectPtr<UInputMappingContext> Mappings;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Input)
+	TSoftObjectPtr<UInputAction> PauseAction;
+
 	[[nodiscard]] static const FToroInputConfig* Get(const UObject* Context);
 };

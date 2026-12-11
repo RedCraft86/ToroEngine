@@ -6,10 +6,10 @@
 #include "UserInterface/Master/ToroMasterWidget.h"
 #include "UserInterface/UserInterfaceConfig.h"
 #include "GameFramework/PlayerController.h"
-#include "Utilities/ToroUtilities.h"
+#include "GameWorld/ToroWorldSettings.h"
+#include "Kismet/GameplayStatics.h"
 #include "Utilities/ToroLogging.h"
 #include "Engine/World.h"
-#include "GameWorld/ToroWorldSettings.h"
 
 AToroPlayerHUD::AToroPlayerHUD()
 {
@@ -27,13 +27,7 @@ AToroPlayerHUD::AToroPlayerHUD()
 AToroPlayerHUD* AToroPlayerHUD::GetPlayerHUD(
 	const UObject* ContextObject, TSubclassOf<AToroPlayerHUD> Class)
 {
-	const UWorld* World = ToroEngine::GetWorld(ContextObject);
-	if (!IsValid(World))
-	{
-		return nullptr;
-	}
-
-	const APlayerController* PC = World->GetFirstPlayerController();
+	const APlayerController* PC = UGameplayStatics::GetPlayerController(ContextObject, 0);
 	if (!IsValid(PC))
 	{
 		return nullptr;

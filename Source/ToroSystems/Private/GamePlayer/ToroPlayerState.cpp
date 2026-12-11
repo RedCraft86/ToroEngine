@@ -2,7 +2,7 @@
 
 #include "GamePlayer/ToroPlayerState.h"
 #include "GameFramework/PlayerController.h"
-#include "Utilities/ToroUtilities.h"
+#include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
 AToroPlayerState::AToroPlayerState()
@@ -21,19 +21,8 @@ AToroPlayerState::AToroPlayerState()
 AToroPlayerState* AToroPlayerState::GetPlayerState(
 	const UObject* ContextObject, TSubclassOf<AToroPlayerState> Class)
 {
-	const UWorld* World = ToroEngine::GetWorld(ContextObject);
-	if (!IsValid(World))
-	{
-		return nullptr;
-	}
-
-	const APlayerController* PC = World->GetFirstPlayerController();
-	if (!IsValid(PC))
-	{
-		return nullptr;
-	}
-
-	AToroPlayerState* FoundObj = PC->GetPlayerState<AToroPlayerState>();
+	AToroPlayerState* FoundObj = Cast<AToroPlayerState>(
+		UGameplayStatics::GetPlayerState(ContextObject, 0));
 	if (!IsValid(FoundObj) || (IsValid(Class) && !FoundObj->IsA(Class)))
 	{
 		return nullptr;

@@ -2,7 +2,7 @@
 
 #include "GamePlayer/ToroPlayerCharacter.h"
 #include "GameFramework/PlayerController.h"
-#include "Utilities/ToroUtilities.h"
+#include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
 AToroPlayerCharacter::AToroPlayerCharacter()
@@ -21,19 +21,8 @@ AToroPlayerCharacter::AToroPlayerCharacter()
 AToroPlayerCharacter* AToroPlayerCharacter::GetPlayerCharacter(
 	const UObject* ContextObject, TSubclassOf<AToroPlayerCharacter> Class)
 {
-	const UWorld* World = ToroEngine::GetWorld(ContextObject);
-	if (!IsValid(World))
-	{
-		return nullptr;
-	}
-
-	const APlayerController* PC = World->GetFirstPlayerController();
-	if (!IsValid(PC))
-	{
-		return nullptr;
-	}
-
-	AToroPlayerCharacter* FoundObj = PC->GetPawn<AToroPlayerCharacter>();
+	AToroPlayerCharacter* FoundObj = Cast<AToroPlayerCharacter>(
+		UGameplayStatics::GetPlayerPawn(ContextObject, 0));
 	if (!IsValid(FoundObj) || (IsValid(Class) && !FoundObj->IsA(Class)))
 	{
 		return nullptr;
