@@ -2,7 +2,6 @@
 
 #pragma once
 
-#include "UE5Coro.h"
 #include "ToroGameMenuWidget.h"
 #include "ToroPauseWidget.generated.h"
 
@@ -37,7 +36,6 @@ private:
 	void HandleReload();
 	void HandleMainMenu();
 	void AcceptLevelChange(int32 Option, TSoftObjectPtr<UWorld> Map);
-	UE5Coro::TCoroutine<> TransitionToLevel(const TSoftObjectPtr<UWorld>& Map) const;
 
 	virtual void NativeConstruct() override;
 	virtual bool NativeOnHandleBackAction() override;

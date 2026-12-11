@@ -1,6 +1,8 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "UserInterface/Widgets/ToroGameMenuWidget.h"
+#include "Libraries/ToroWorldLibrary.h"
+#include "Kismet/GameplayStatics.h"
 #include "GeneralProjectSettings.h"
 #include "Components/TextBlock.h"
 #include "CommonButtonBase.h"
@@ -8,6 +10,26 @@
 void UToroGameMenuWidget::HandleSettings() const
 {
 	// TODO: Push settings menu
+}
+
+UE5Coro::TCoroutine<> UToroGameMenuWidget::TransitionToLevel(const TSoftObjectPtr<UWorld>& Map) const
+{
+	static constexpr float FadeTime = 1.0f;
+
+	if (APlayerCameraManager* PCM = GetOwningPlayerCameraManager())
+	{
+		PCM->StartCameraFade(0.0f, 1.0f, FadeTime, FLinearColor::Black, true, true);
+		co_await UE5Coro::Latent::UnpausedSeconds(FadeTime);
+	}
+
+	if (Map.IsNull())
+	{
+		UToroWorldLibrary::ReloadLevel(this);
+	}
+	else
+	{
+		UGameplayStatics::OpenLevelBySoftObjectPtr(this, Map);
+	}
 }
 
 void UToroGameMenuWidget::NativeConstruct()

@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "UE5Coro.h"
 #include "UserInterface/Bases/ToroMenuWidget.h"
 #include "ToroGameMenuWidget.generated.h"
 
@@ -22,5 +23,7 @@ protected:
 	TObjectPtr<UTextBlock> VersionText;
 
 	void HandleSettings() const;
+	UE5Coro::TCoroutine<> TransitionToLevel(const TSoftObjectPtr<UWorld>& Map) const;
+
 	virtual void NativeConstruct() override;
 };

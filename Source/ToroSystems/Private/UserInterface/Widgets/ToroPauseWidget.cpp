@@ -2,12 +2,10 @@
 
 #include "UserInterface/Widgets/ToroPauseWidget.h"
 #include "UserInterface/Widgets/ToroDialogWidget.h"
-#include "GameWorld/ToroWorldSettings.h"
-#include "Libraries/ToroWorldLibrary.h"
-#include "Kismet/GameplayStatics.h"
-#include "CommonButtonBase.h"
-#include "UserInterface/ToroPlayerHUD.h"
 #include "UserInterface/UserInterfaceConfig.h"
+#include "UserInterface/ToroPlayerHUD.h"
+#include "GameWorld/ToroWorldSettings.h"
+#include "CommonButtonBase.h"
 
 UToroPauseWidget::UToroPauseWidget()
 {
@@ -65,26 +63,6 @@ void UToroPauseWidget::AcceptLevelChange(int32 Option, TSoftObjectPtr<UWorld> Ma
 	{
 		TransitionToLevel(Map);
 		SetVisibility(ESlateVisibility::HitTestInvisible);
-	}
-}
-
-UE5Coro::TCoroutine<> UToroPauseWidget::TransitionToLevel(const TSoftObjectPtr<UWorld>& Map) const
-{
-	static constexpr float FadeTime = 1.0f;
-
-	if (APlayerCameraManager* PCM = GetOwningPlayerCameraManager())
-	{
-		PCM->StartCameraFade(0.0f, 1.0f, FadeTime, FLinearColor::Black, false, true);
-		co_await UE5Coro::Latent::UnpausedSeconds(FadeTime);
-	}
-
-	if (Map.IsNull())
-	{
-		UToroWorldLibrary::ReloadLevel(this);
-	}
-	else
-	{
-		UGameplayStatics::OpenLevelBySoftObjectPtr(this, Map);
 	}
 }
 
