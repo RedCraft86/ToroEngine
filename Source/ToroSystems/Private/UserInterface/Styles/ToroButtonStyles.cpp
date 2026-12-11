@@ -40,8 +40,21 @@ UToroButtonStyleDefault::UToroButtonStyleDefault()
 
 UToroButtonStyleFloating::UToroButtonStyleFloating()
 {
-	SetButtonDefaults(*this, Palette::Screen.CopyWithNewOpacity(0.65f),
-		UToroTextStyleBody::StaticClass(), UToroTextStyleAccent::StaticClass());
+	bSingleMaterial = false;
+	NormalBase = MakeBoxBrush(FLinearColor::Transparent);
+	NormalHovered = MakeBoxBrush(Palette::Hover.CopyWithNewOpacity(0.5f));
+	NormalPressed = MakeBoxBrush(Palette::Border.CopyWithNewOpacity(0.5f));
+	SelectedBase = MakeBoxBrush(Palette::Hover.CopyWithNewOpacity(0.25f));
+	SelectedHovered = SelectedBase;
+	SelectedPressed = MakeBoxBrush(Palette::Border.CopyWithNewOpacity(0.5f));
+	Disabled = MakeBoxBrush(FLinearColor::Transparent);
+	ButtonPadding = FMargin(4.0f, 2.0f);
+	MinHeight = 46;
+	NormalTextStyle = UToroTextStyleBody::StaticClass();
+	NormalHoveredTextStyle = UToroTextStyleBody::StaticClass();
+	SelectedTextStyle = UToroTextStyleAccent::StaticClass();
+	SelectedHoveredTextStyle = UToroTextStyleAccent::StaticClass();
+	DisabledTextStyle = UToroTextStyleDisabled::StaticClass();
 }
 
 UToroButtonStyleDanger::UToroButtonStyleDanger()
