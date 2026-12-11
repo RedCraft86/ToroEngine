@@ -64,18 +64,18 @@ public:
 
 	/** Checks the root tag and entry type, reporting invalid configuration via ensures. */
 	UFUNCTION(BlueprintPure, Category = Database)
-	TOROCORE_API bool IsValidDatabase() const;
+	[[nodiscard]] TOROCORE_API bool IsValidDatabase() const;
 
 	/**
 	 * Returns whether Key is a strict descendant of the root tag.
 	 * For example, <c>Quest.WalkForward</c> is valid under <c>Quest</c>, while <c>Quest</c> itself is excluded.
 	 */
 	UFUNCTION(BlueprintPure, Category = Database)
-	TOROCORE_API bool IsValidKey(FGameplayTag Key) const;
+	[[nodiscard]] TOROCORE_API bool IsValidKey(FGameplayTag Key) const;
 
 	/** Returns whether a valid key is stored, regardless of its payload. */
 	UFUNCTION(BlueprintPure, Category = Database)
-	TOROCORE_API bool DoesKeyExist(FGameplayTag Key) const;
+	[[nodiscard]] TOROCORE_API bool DoesKeyExist(FGameplayTag Key) const;
 
 	/**
 	 * Returns the entry for a valid key, or EmptyValue if the
@@ -83,14 +83,14 @@ public:
 	 * Use the returned reference before editing the entries or releasing the database.
 	 */
 	UFUNCTION(BlueprintPure, Category = Database)
-	TOROCORE_API const FInstancedStruct& GetValue(FGameplayTag Key) const;
+	[[nodiscard]] TOROCORE_API const FInstancedStruct& GetValue(FGameplayTag Key) const;
 
 	/**
 	 * Borrows a typed payload until the entries change or the database is destroyed.
 	 * Returns nullptr if missing or incompatible.
 	 */
 	template<typename T>
-	const T* Get(const FGameplayTag& Key) const
+	[[nodiscard]] const T* Get(const FGameplayTag& Key) const
 	{
 		static_assert(TModels<CStaticStructProvider, T>::Value,
 			"T must be an unreal-reflected USTRUCT");
