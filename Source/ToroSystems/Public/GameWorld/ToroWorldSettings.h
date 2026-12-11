@@ -78,7 +78,7 @@ public:
 	 * A config refresh can invalidate the returned pointer.
 	 */
 	template<typename T>
-	[[nodiscard]] const T* GetConfig()
+	[[nodiscard]] const T* GetConfig() const
 	{
 		static_assert(TModels<CStaticStructProvider, T>::Value,
 			"T must be an unreal-reflected USTRUCT");
@@ -99,6 +99,18 @@ public:
 		}
 
 		return nullptr;
+	}
+
+	/**
+	 * Looks up config through the world settings for Context's world.
+	 * Returns nullptr if the settings is unavailable or the payload is missing or incompatible.
+	 * The returned pointer follows the same borrowing rules as the instance overload.
+	 */
+	template<typename T>
+	[[nodiscard]] static const T* GetConfig(const UObject* Context)
+	{
+		const AToroWorldSettings* Settings = Get(Context);
+		return IsValid(Settings) ? Settings->GetConfig<T>() : nullptr;
 	}
 
 protected:

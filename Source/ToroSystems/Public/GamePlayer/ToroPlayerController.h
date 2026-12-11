@@ -6,6 +6,8 @@
 #include "GameFramework/PlayerController.h"
 #include "ToroPlayerController.generated.h"
 
+class UEnhancedInputLocalPlayerSubsystem;
+
 /**
  * Base player controller for the ToroEngine framework.
  * Uses AToroPlayerCameraManager by default.
@@ -37,6 +39,9 @@ public:
 		return Cast<T>(GetPlayerController(Context, T::StaticClass()));
 	}
 
+	UFUNCTION(BlueprintPure, Category = PlayerController)
+	UEnhancedInputLocalPlayerSubsystem* GetInputSubsystem() const;
+
 	UFUNCTION(BlueprintCallable, Category = PlayerController, meta = (DefaultToSelf = Source))
 	virtual void RequestPause(const UObject* Source);
 
@@ -47,4 +52,6 @@ private:
 
 	TSharedPtr<FRequestSet> PauseRequests;
 	void OnPauseRequestsChanged();
+
+	virtual void BeginPlay() override;
 };

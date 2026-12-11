@@ -2,6 +2,8 @@
 
 #include "GamePlayer/ToroPlayerController.h"
 #include "GamePlayer/ToroPlayerCameraManager.h"
+#include "GamePlayer/ToroInputConfig.h"
+#include "EnhancedInputSubsystems.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 
@@ -43,6 +45,11 @@ AToroPlayerController* AToroPlayerController::GetPlayerController(
 	return FoundObj;
 }
 
+UEnhancedInputLocalPlayerSubsystem* AToroPlayerController::GetInputSubsystem() const
+{
+	return ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
+}
+
 void AToroPlayerController::RequestPause(const UObject* Source)
 {
 	PauseRequests->Add(Source);
@@ -56,4 +63,20 @@ void AToroPlayerController::ReleasePause(const UObject* Source)
 void AToroPlayerController::OnPauseRequestsChanged()
 {
 	SetPause(!PauseRequests->IsEmpty());
+}
+
+void AToroPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+
+	const FToroInputConfig* InputConfig = FToroInputConfig::Get(this);
+	UEnhancedInputLocalPlayerSubsystem* InputSubsystem = GetInputSubsystem();
+	if (InputConfig && InputSubsystem)
+	{
+		InputSubsystem->ClearAllMappings();
+		if (const UInputMappingContext* InputMappings = InputConfig->Mappings.LoadSynchronous())
+		{
+			InputSubsystem->AddMappingContext(InputMappings, 0);
+		}
+	}
 }
