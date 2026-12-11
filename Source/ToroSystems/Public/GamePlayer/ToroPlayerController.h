@@ -51,7 +51,10 @@ public:
 private:
 
 	TSharedPtr<FRequestSet> PauseRequests;
+
+	void HandleGamePause();
 	void OnPauseRequestsChanged();
 
 	virtual void BeginPlay() override;
+	virtual void SetupInputComponent() override;
 };

@@ -6,6 +6,7 @@
 FToroInputConfig::FToroInputConfig()
 {
 	Mappings = FSoftObjectPath(TEXT("/ToroEngine/Inputs/IMC_ToroInputMappings.IMC_ToroInputMappings"));
+	PauseAction = FSoftObjectPath(TEXT("/ToroEngine/Inputs/IA_ToroBackInput.IA_ToroBackInput"));
 }
 
 const FToroInputConfig* FToroInputConfig::Get(const UObject* Context)

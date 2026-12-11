@@ -3,7 +3,10 @@
 #include "GamePlayer/ToroPlayerController.h"
 #include "GamePlayer/ToroPlayerCameraManager.h"
 #include "GamePlayer/ToroInputConfig.h"
+#include "GameWorld/ToroWorldSettings.h"
+#include "GameWorld/WorldTypeTags.h"
 #include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
@@ -55,6 +58,16 @@ void AToroPlayerController::ReleasePause(const UObject* Source)
 	PauseRequests->Remove(Source);
 }
 
+// ReSharper disable once CppMemberFunctionMayBeConst
+void AToroPlayerController::HandleGamePause()
+{
+	const AToroWorldSettings* Settings = AToroWorldSettings::Get(this);
+	if (IsValid(Settings) && Settings->GetWorldType() != WorldTypeTags::MainMenu)
+	{
+		// TODO: Push settings widget
+	}
+}
+
 void AToroPlayerController::OnPauseRequestsChanged()
 {
 	SetPause(!PauseRequests->IsEmpty());
@@ -73,5 +86,21 @@ void AToroPlayerController::BeginPlay()
 		{
 			InputSubsystem->AddMappingContext(InputMappings, 0);
 		}
+	}
+}
+
+void AToroPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	const FToroInputConfig* InputConfig = FToroInputConfig::Get(this);
+	UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(InputComponent);
+	if (InputConfig && IsValid(Input) && InputConfig->PauseAction.LoadSynchronous())
+	{
+		Input->BindAction(
+			InputConfig->PauseAction.LoadSynchronous(),
+			ETriggerEvent::Started,
+			this, &AToroPlayerController::HandleGamePause
+		);
 	}
 }
