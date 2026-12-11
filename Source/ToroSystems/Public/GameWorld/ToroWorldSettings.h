@@ -7,6 +7,7 @@
 #include "DataTypes/ToroButtonStruct.h"
 #endif
 #include "ToroWorldConfig.h"
+#include "GameplayTagContainer.h"
 #include "DataTypes/CachedGetter.h"
 #include "Framework/ToroGameInstance.h"
 #include "GameFramework/WorldSettings.h"
@@ -66,6 +67,12 @@ public:
 		return bIsMainWorldSettings;
 	}
 
+	/** Returns the type of the world that this world settings declare. */
+	[[nodiscard]] const FGameplayTag& GetWorldType() const
+	{
+		return WorldType;
+	}
+
 	/**
 	 * Returns the config stored as exactly T, or nullptr if that type is absent.
 	 * A config refresh can invalidate the returned pointer.
@@ -97,12 +104,15 @@ public:
 protected:
 
 	/** Provides the world's fallback post-process settings. */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = WorldSettings)
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = PostProcess)
 	TObjectPtr<UWorldPostProcess> PostProcess;
 
 	/** Per-map settings contributed by game systems. Each config type has its own entry. */
-	UPROPERTY(EditAnywhere, Category = WorldSettings)
+	UPROPERTY(EditAnywhere, Category = WorldConfigs)
 	TArray<TInstancedStruct<FToroWorldConfig>> Configs;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = World, meta = (Categories = "World"))
+	FGameplayTag WorldType;
 
 	/** Whether this actor is the world's primary settings instance, determined at BeginPlay. */
 	UPROPERTY(BlueprintReadOnly, Category = WorldSettings)

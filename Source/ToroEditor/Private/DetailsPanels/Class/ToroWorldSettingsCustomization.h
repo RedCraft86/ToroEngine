@@ -112,6 +112,23 @@ class FToroWorldSettingsCustomization : public FToroClassCustomization
 		{
 			Category.AddCustomBuilder(MakeShared<FConfigEntryBuilder>(Row));
 		}
+
+		DetailBuilder.SortCategories([](const TMap<FName, IDetailCategoryBuilder*>& Categories)
+		{
+			const TArray<FName> Ordered = {
+				TEXT("WorldConfigs"),
+				TEXT("World"),
+				TEXT("PostProcess")
+			};
+
+			for (int32 i = 0; i < Ordered.Num(); i++)
+			{
+				if (IDetailCategoryBuilder* const* CategoryBuilder = Categories.Find(Ordered[i]))
+				{
+					(*CategoryBuilder)->SetSortOrder(1900 + i);
+				}
+			}
+		});
 	}
 };
 #undef LOCTEXT_NAMESPACE
