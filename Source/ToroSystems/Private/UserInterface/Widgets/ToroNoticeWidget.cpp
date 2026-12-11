@@ -109,7 +109,7 @@ void UToroNoticeWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 
 	for (auto It = Entries.CreateIterator(); It; ++It)
 	{
-		if ((It->Lifetime -= InDeltaTime) < 0.0f)
+		if ((It->Lifetime -= InDeltaTime) <= 0.0f)
 		{
 			NoticeList->RemoveEntry(It->EntryId);
 			It.RemoveCurrent();

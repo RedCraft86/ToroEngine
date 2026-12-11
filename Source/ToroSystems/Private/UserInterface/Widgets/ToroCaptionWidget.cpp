@@ -151,7 +151,7 @@ void UToroCaptionWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTi
 
 	for (auto It = Entries.CreateIterator(); It; ++It)
 	{
-		if ((It->Lifetime -= InDeltaTime) < 0.0f)
+		if ((It->Lifetime -= InDeltaTime) <= 0.0f)
 		{
 			CaptionList->RemoveEntry(It->EntryId);
 			It.RemoveCurrent();
