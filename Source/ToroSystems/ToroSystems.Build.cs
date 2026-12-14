@@ -20,6 +20,7 @@ public class ToroSystems : ModuleRules
 	        "EngineSettings",
 	        "DeveloperSettings",
 	        "GameplayTags",
+	        "Json",
 	        "ToroCore",
 	        "UE5Coro"
         ]);
