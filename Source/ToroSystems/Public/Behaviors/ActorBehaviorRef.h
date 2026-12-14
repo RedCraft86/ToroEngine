@@ -12,6 +12,7 @@
  */
 class TOROSYSTEMS_API FActorBehaviorRef
 {
+	friend class UActorBehaviorBase;
 #if WITH_EDITOR
 	friend class FActorBehaviorCustomization;
 #endif

@@ -44,7 +44,7 @@ public:
 protected:
 
 	/** Persistent instance ID assigned when unset. Editor duplicates receive a fresh ID. */
-	UPROPERTY(EditAnywhere, Category = Settings, meta = (DisplayPriority = -99))
+	UPROPERTY(EditAnywhere, Category = Settings, AdvancedDisplay, meta = (DisplayPriority = -99))
 	FGuid BehaviorId;
 
 	virtual void OnConstruction() override;
@@ -55,7 +55,7 @@ protected:
 	 * Use ADD_BEHAVIOR_DEPENDENCY(Member) for each reference member owned by this behavior.
 	 * Consumers borrow the resulting pointers for immediate use.
 	 */
-	virtual void GetDependencies(TArray<TPair<FName, const FActorBehaviorRef*>>& References) {}
+	virtual void GetDependencies(TArray<TPair<FName, const FActorBehaviorRef*>>& References) const {}
 
 	/**
 	 * Returns the class whose instances and subclasses share a one-per-owner limit in editor validation.
@@ -66,5 +66,10 @@ protected:
 	virtual void PostEditImport() override;
 	virtual void PostDuplicate(EDuplicateMode::Type DuplicateMode) override;
 	virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
+
+private:
+
+	EDataValidationResult CheckDuplicates(FDataValidationContext& Context) const;
+	EDataValidationResult CheckDependencies(FDataValidationContext& Context) const;
 #endif
 };
