@@ -27,31 +27,24 @@ struct TOROCORE_API FToroIdentity final
 	/** Invalid identity with an empty group and an invalid GUID. */
 	static const FToroIdentity Empty;
 
-	FToroIdentity()
+	FToroIdentity(ENoInit)
 		: Group(FGameplayTag::EmptyTag)
 		, Guid()
 	{}
-
-	/**
-	 * Creates an identity with a random GUID for a valid group. An invalid group leaves the GUID unset.
-	 * @param bDeterministic Derive a repeatable GUID from the group instead.
-	 */
-	FToroIdentity(const FGameplayTag& InGroup, bool bDeterministic = false)
-		: Group(InGroup)
-		, Guid()
-	{
-		if (InGroup.IsValid())
-		{
-			Guid = bDeterministic
-				? FGuid::NewDeterministicGuid(InGroup.ToString())
-				: FGuid::NewGuid();
-		}
-	}
 
 	FToroIdentity(const FGameplayTag& InGroup, const FGuid& InGuid)
 		: Group(InGroup)
 		, Guid(InGuid)
 	{}
+
+	/** Creates an identity with GameObject as the group and a random GUID. */
+	FToroIdentity();
+
+	/**
+	 * Creates an identity with a random GUID for a valid group. An invalid group leaves the GUID unset.
+	 * @param bDeterministic Derive a repeatable GUID from the group instead.
+	 */
+	FToroIdentity(const FGameplayTag& InGroup, bool bDeterministic = false);
 
 	[[nodiscard]] FORCEINLINE operator bool() const
 	{

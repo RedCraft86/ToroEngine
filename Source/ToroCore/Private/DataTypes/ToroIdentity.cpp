@@ -1,8 +1,25 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "DataTypes/ToroIdentity.h"
+#include "NativeGameplayTags.h"
 
-const FToroIdentity FToroIdentity::Empty = FToroIdentity();
+UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_GameObjectIdentity, "GameObject")
+
+const FToroIdentity FToroIdentity::Empty = FToroIdentity(NoInit);
+
+FToroIdentity::FToroIdentity()
+	: Group(TAG_GameObjectIdentity.GetTag())
+	, Guid(FGuid::NewGuid())
+{}
+
+FToroIdentity::FToroIdentity(const FGameplayTag& InGroup, bool bDeterministic)
+	: Group(InGroup)
+{
+	if (InGroup.IsValid())
+	{
+		Guid = bDeterministic ? FGuid::NewDeterministicGuid(InGroup.ToString()) : FGuid::NewGuid();
+	}
+}
 
 FString FToroIdentity::ToString() const
 {
