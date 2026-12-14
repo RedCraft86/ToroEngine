@@ -122,6 +122,22 @@ class FActorBehaviorCustomization final : public FToroClassCustomization
 				]
 			];
 		}
+
+		DetailBuilder.SortCategories([](const TMap<FName, IDetailCategoryBuilder*>& Categories)
+		{
+			const TArray<FName> Ordered = {
+				TEXT("Dependencies"),
+				TEXT("Settings")
+			};
+
+			for (int32 i = 0; i < Ordered.Num(); i++)
+			{
+				if (IDetailCategoryBuilder* const* CategoryBuilder = Categories.Find(Ordered[i]))
+				{
+					(*CategoryBuilder)->SetSortOrder(1900 + i);
+				}
+			}
+		});
 	}
 };
 #undef LOCTEXT_NAMESPACE
