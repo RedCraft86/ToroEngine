@@ -21,7 +21,7 @@ struct TOROCORE_API FToroIdentity final
 	FGameplayTag Group;
 
 	/** Identifier within the group. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Identity)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Identity, meta = (IgnoreForMemberInitializationTest))
 	FGuid Guid;
 
 	/** Invalid identity with an empty group and an invalid GUID. */
