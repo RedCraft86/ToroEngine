@@ -56,4 +56,7 @@ namespace UserSettingTags
 	UE_DEFINE_GAMEPLAY_TAG(Audio_MusicVolume, "UserSetting.Audio.MusicVolume");
 	UE_DEFINE_GAMEPLAY_TAG(Audio_EffectsVolume, "UserSetting.Audio.EffectsVolume");
 	UE_DEFINE_GAMEPLAY_TAG(Audio_DialogueVolume, "UserSetting.Audio.DialogueVolume");
+
+	// Developer
+	UE_DEFINE_GAMEPLAY_TAG(Developer, "UserSetting.Developer");
 }

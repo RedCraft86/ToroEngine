@@ -8,11 +8,6 @@ namespace UserSettingFlags
 {
 	inline constexpr const TCHAR* ShowFrameRate			= TEXT("r.Debug.ShowFrameRate");
 	inline constexpr const TCHAR* ShowInvisibleWalls	= TEXT("r.Debug.ShowInvisibleWalls");
-
-	inline TArray<FString> AllToggleable = {
-		ShowFrameRate,
-		ShowInvisibleWalls
-	};
 }
 
 namespace UserSettingTags
@@ -70,6 +65,9 @@ namespace UserSettingTags
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Audio_EffectsVolume);
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Audio_DialogueVolume);
 
+	// Developer
+	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Developer);
+
 	inline bool IsValid(const FGameplayTag& InTag)
 	{
 		return InTag.IsValid()
@@ -78,7 +76,8 @@ namespace UserSettingTags
 			&& InTag != Camera.GetTag()
 			&& InTag != Display.GetTag()
 			&& InTag != Graphics.GetTag()
-			&& InTag != Audio.GetTag();
+			&& InTag != Audio.GetTag()
+			&& InTag != Developer.GetTag();
 	}
 
 	inline bool IsCategory(const FGameplayTag& InTag, const FNativeGameplayTag& Category)

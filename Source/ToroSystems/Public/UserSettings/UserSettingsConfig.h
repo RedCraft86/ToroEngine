@@ -9,6 +9,7 @@
 
 class USoundControlBus;
 class USoundControlBusMix;
+class UUserSettingsBuilder;
 
 /**
  * Project defaults for building the user settings UI and connecting volume settings to audio modulation.
@@ -27,7 +28,7 @@ public:
 
 	/** Class reference to the user settings UI builder. */
 	UPROPERTY(Config, EditAnywhere, Category = Settings, NoClear, meta = (AllowAbstract = false))
-	TSoftClassPtr<UObject> SettingsBuilder; // TODO: Correct type
+	TSoftClassPtr<UUserSettingsBuilder> SettingsBuilder;
 
 	/** Control bus mix activated by the user settings system. */
 	UPROPERTY(Config, EditAnywhere, Category = Settings)

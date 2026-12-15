@@ -2,13 +2,14 @@
 
 #include "UserSettings/UserSettingsConfig.h"
 #include "UserSettings/UserSettingTags.h"
+#include "UserSettings/Registration/UserSettingsBuilder.h"
 
 #define NATIVE_AUDIO_CHANNEL(Channel, Path) \
 	AudioChannels.Add(UserSettingTags::Channel.GetTag()) = FSoftObjectPath(TEXT(Path))
 
 UUserSettingsConfig::UUserSettingsConfig()
 {
-	// SettingsBuilder = UUserSettingsBuilder::StaticClass(); // TODO: Implement
+	SettingsBuilder = UUserSettingsBuilder::StaticClass();
 	AudioMix = FSoftObjectPath(TEXT("/ToroEngine/Audio/CBM_ToroEngine.CBM_ToroEngine"));
 	NATIVE_AUDIO_CHANNEL(Audio_MasterVolume, "/ToroEngine/Audio/Control/CB_Volume_Master.CB_Volume_Master");
 	NATIVE_AUDIO_CHANNEL(Audio_MusicVolume, "/ToroEngine/Audio/Control/CB_Volume_Music.CB_Volume_Music");
