@@ -15,6 +15,11 @@ UToroPauseWidget::UToroPauseWidget()
 bool UToroPauseWidget::Push(const UObject* ContextObject)
 {
 	AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
+	if (!IsValid(HUD))
+	{
+		return false;
+	}
+
 	return IsValid(HUD->AddWidget(UUserInterfaceConfig::Get().GetMenuClass(StaticClass()), EToroWidgetLayer::Menu));
 }
 
