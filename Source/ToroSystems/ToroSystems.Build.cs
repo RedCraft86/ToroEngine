@@ -4,33 +4,33 @@ using UnrealBuildTool;
 
 public class ToroSystems : ModuleRules
 {
-    public ToroSystems(ReadOnlyTargetRules Target) : base(Target)
-    {
-	    PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	public ToroSystems(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        PublicDependencyModuleNames.AddRange([
-	        "Core",
-	        "CoreUObject",
-	        "Engine",
-	        "Slate",
-	        "SlateCore",
-	        "UMG",
-	        "CommonUI",
-	        "EnhancedInput",
-	        "EngineSettings",
-	        "DeveloperSettings",
-	        "AudioModulation",
-	        "GameplayTags",
-	        "Json",
-	        "ToroCore",
-	        "UE5Coro"
-        ]);
+		PublicDependencyModuleNames.AddRange([
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"Slate",
+			"SlateCore",
+			"UMG",
+			"CommonUI",
+			"EnhancedInput",
+			"EngineSettings",
+			"DeveloperSettings",
+			"AudioModulation",
+			"GameplayTags",
+			"Json",
+			"ToroCore",
+			"UE5Coro"
+		]);
 
-        if (Target.Type == TargetType.Editor)
-        {
-	        PrivateDependencyModuleNames.AddRange([
-		        "UnrealEd"
-	        ]);
-        }
-    }
+		if (Target.Type == TargetType.Editor)
+		{
+			PrivateDependencyModuleNames.AddRange([
+				"UnrealEd"
+			]);
+		}
+	}
 }

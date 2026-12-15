@@ -4,30 +4,30 @@ using UnrealBuildTool;
 
 public class ToroEditor : ModuleRules
 {
-    public ToroEditor(ReadOnlyTargetRules Target) : base(Target)
-    {
-	    PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	public ToroEditor(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        PublicDependencyModuleNames.AddRange([
-	        "Core",
-	        "CoreUObject",
-	        "Engine",
-	        "Slate",
-	        "SlateCore",
-	        "Projects",
-	        "UnrealEd",
-	        "Settings",
-	        "ToolMenus",
-	        "LevelEditor",
-	        "PropertyEditor",
-	        "EditorFramework",
-	        "AssetDefinition",
-	        "DeveloperSettings",
-	        "StructUtilsEditor",
-	        "GameplayTagsEditor",
-	        "ToroCore",
-	        "ToroSystems",
-	        "AsyncMessageSystem"
-        ]);
-    }
+		PublicDependencyModuleNames.AddRange([
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"Slate",
+			"SlateCore",
+			"Projects",
+			"UnrealEd",
+			"Settings",
+			"ToolMenus",
+			"LevelEditor",
+			"PropertyEditor",
+			"EditorFramework",
+			"AssetDefinition",
+			"DeveloperSettings",
+			"StructUtilsEditor",
+			"GameplayTagsEditor",
+			"ToroCore",
+			"ToroSystems",
+			"AsyncMessageSystem"
+		]);
+	}
 }
