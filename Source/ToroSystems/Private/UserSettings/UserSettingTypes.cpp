@@ -192,13 +192,6 @@ FText EUserScalabilityValue::ToDisplayText(uint8 Value)
 
 void FScalabilityBaseline::Load()
 {
-	ResolutionQuality = GConfig->GetFloatOrDefault(
-		TEXT("ScalabilityBaseline"),
-		TEXT("base.ResolutionQuality"),
-		100.0f,
-		GGameUserSettingsIni
-	);
-
 	auto LoadInt = [](const TCHAR* Key, int32& Value)
 	{
 		Value = GConfig->GetIntOrDefault(
@@ -227,13 +220,6 @@ void FScalabilityBaseline::Save()
 {
 	Validate();
 
-	GConfig->SetFloat(
-		TEXT("ScalabilityBaseline"),
-		TEXT("base.ResolutionQuality"),
-		ResolutionQuality,
-		GGameUserSettingsIni
-	);
-
 	auto SaveInt = [](const TCHAR* Key, int32 Value)
 	{
 		GConfig->SetInt(TEXT("ScalabilityBaseline"), Key, Value, GGameUserSettingsIni);
@@ -254,12 +240,6 @@ void FScalabilityBaseline::Save()
 
 void FScalabilityBaseline::Validate()
 {
-	ResolutionQuality = FMath::Clamp(
-		ResolutionQuality,
-		FMath::Max(1.0f, Scalability::MinResolutionScale),
-		Scalability::MaxResolutionScale
-	);
-
 	auto ValidateInt = [](int32& Value,
 		int32 Min = EUserScalabilityValue::Low,
 		int32 Max = EUserScalabilityValue::Cinematic)

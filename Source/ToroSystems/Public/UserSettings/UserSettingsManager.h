@@ -44,8 +44,11 @@ public:
 		return Cast<T>(GetUserSettingsManagerByClass(T::StaticClass()));
 	}
 
-	/** Restores the stored benchmark baseline and requests a UI refresh. Apply settings to use the restored values. */
+	/** Restores benchmark quality levels while preserving resolution scale. Apply settings to use the restored values. */
 	void RevertAllScalabilitySettings();
+
+	/** Returns whether the current quality groups match the saved baseline, ignoring resolution scale. */
+	[[nodiscard]] bool IsAtScalabilityBaseline() const;
 
 	/** Returns the horizontal camera sensitivity multiplier. */
 	[[nodiscard]] float GetSensitivityX() const;
@@ -141,6 +144,7 @@ public:
 	virtual void SetToDefaults() override;
 	virtual void ValidateSettings() override;
 	virtual void ApplyNonResolutionSettings() override;
+	virtual int32 GetOverallScalabilityLevel() const override;
 	virtual void SetOverallScalabilityLevel(int32 Value) override;
 	virtual void RunHardwareBenchmark(int32 WorkScale = 10, float CPUScale = 1.0f, float GPUScale = 1.0f) override;
 	virtual void LoadSettings(bool bForceReload = false) override;

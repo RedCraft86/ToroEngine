@@ -52,8 +52,17 @@ UUserSettingsManager* UUserSettingsManager::GetUserSettingsManagerByClass(TSubcl
 
 void UUserSettingsManager::RevertAllScalabilitySettings()
 {
+	const float ResolutionScale = ScalabilityQuality.ResolutionQuality;
 	ScalabilityQuality = ScalabilityBaseline;
+	ScalabilityQuality.ResolutionQuality = ResolutionScale;
 	RequestUIUpdate();
+}
+
+bool UUserSettingsManager::IsAtScalabilityBaseline() const
+{
+	Scalability::FQualityLevels Baseline = ScalabilityBaseline;
+	Baseline.ResolutionQuality = ScalabilityQuality.ResolutionQuality;
+	return ScalabilityQuality == Baseline;
 }
 
 float UUserSettingsManager::GetSensitivityX() const
@@ -456,18 +465,31 @@ void UUserSettingsManager::ApplyNonResolutionSettings()
 	OnSettingsAppliedEvent.Broadcast();
 }
 
+int32 UUserSettingsManager::GetOverallScalabilityLevel() const
+{
+	const int32 Level = ScalabilityQuality.ViewDistanceQuality;
+	Scalability::FQualityLevels Preset;
+	Preset.SetFromSingleQualityLevel(Level);
+	Preset.ResolutionQuality = ScalabilityQuality.ResolutionQuality;
+	return ScalabilityQuality == Preset ? Level : INDEX_NONE;
+}
+
 void UUserSettingsManager::SetOverallScalabilityLevel(int32 Value)
 {
 	if (Value >= EUserScalabilityValue::Low && Value <= EUserScalabilityValue::Cinematic)
 	{
+		const float ResolutionScale = ScalabilityQuality.ResolutionQuality;
 		Super::SetOverallScalabilityLevel(Value);
+		ScalabilityQuality.ResolutionQuality = ResolutionScale;
 		RequestUIUpdate();
 	}
 }
 
 void UUserSettingsManager::RunHardwareBenchmark(int32 WorkScale, float CPUScale, float GPUScale)
 {
+	const float ResolutionScale = ScalabilityQuality.ResolutionQuality;
 	Super::RunHardwareBenchmark(WorkScale, CPUScale, GPUScale);
+	ScalabilityQuality.ResolutionQuality = ResolutionScale;
 	ScalabilityBaseline = ScalabilityQuality;
 	ScalabilityBaseline.Save();
 	RequestUIUpdate();
