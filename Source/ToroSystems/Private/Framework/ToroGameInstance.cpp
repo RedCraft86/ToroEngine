@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "Framework/ToroGameInstance.h"
+#include "UserSettings/UserSettingsManager.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
 
@@ -28,15 +29,20 @@ UToroGameInstance* UToroGameInstance::GetGameInstance(
 
 void UToroGameInstance::WorldBeginPlay()
 {
-	ReceiveWorldBeginPlay();
-}
+	if (UUserSettingsManager* USM = UUserSettingsManager::Get())
+	{
+		USM->Initialize(*this);
+	}
 
-void UToroGameInstance::WorldEndPlay()
-{
-	ReceiveWorldEndPlay();
+	ReceiveWorldBeginPlay();
 }
 
 void UToroGameInstance::WorldTick(float DeltaTime, bool bGamePaused)
 {
 	ReceiveWorldTick(DeltaTime, bGamePaused);
+}
+
+void UToroGameInstance::WorldEndPlay()
+{
+	ReceiveWorldEndPlay();
 }

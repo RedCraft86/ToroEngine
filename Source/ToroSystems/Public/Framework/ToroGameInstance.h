@@ -40,15 +40,15 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Begin Play")
 	void ReceiveWorldBeginPlay();
 
-	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World End Play")
-	void ReceiveWorldEndPlay();
-
 	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Tick")
 	void ReceiveWorldTick(float DeltaTime, bool bGamePaused);
+
+	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World End Play")
+	void ReceiveWorldEndPlay();
 
 protected:
 
 	virtual void WorldBeginPlay();
-	virtual void WorldEndPlay();
 	virtual void WorldTick(float DeltaTime, bool bGamePaused);
+	virtual void WorldEndPlay();
 };

@@ -6,7 +6,7 @@ public class ToroSystems : ModuleRules
 {
     public ToroSystems(ReadOnlyTargetRules Target) : base(Target)
     {
-        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	    PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
         PublicDependencyModuleNames.AddRange([
 	        "Core",
@@ -19,6 +19,7 @@ public class ToroSystems : ModuleRules
 	        "EnhancedInput",
 	        "EngineSettings",
 	        "DeveloperSettings",
+	        "AudioModulation",
 	        "GameplayTags",
 	        "Json",
 	        "ToroCore",
