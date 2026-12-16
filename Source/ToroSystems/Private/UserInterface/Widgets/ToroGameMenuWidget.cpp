@@ -12,7 +12,7 @@ void UToroGameMenuWidget::HandleSettings() const
 	// TODO: Push settings menu
 }
 
-UE5Coro::TCoroutine<> UToroGameMenuWidget::TransitionToLevel(const TSoftObjectPtr<UWorld>& Map) const
+UE5Coro::TCoroutine<> UToroGameMenuWidget::TransitionToLevel(TSoftObjectPtr<UWorld> Map) const
 {
 	static constexpr float FadeTime = 1.0f;
 

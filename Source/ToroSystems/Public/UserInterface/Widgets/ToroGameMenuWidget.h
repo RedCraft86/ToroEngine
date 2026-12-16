@@ -23,7 +23,7 @@ protected:
 	TObjectPtr<UTextBlock> VersionText;
 
 	void HandleSettings() const;
-	UE5Coro::TCoroutine<> TransitionToLevel(const TSoftObjectPtr<UWorld>& Map) const;
+	UE5Coro::TCoroutine<> TransitionToLevel(TSoftObjectPtr<UWorld> Map) const;
 
 	virtual void NativeConstruct() override;
 };
