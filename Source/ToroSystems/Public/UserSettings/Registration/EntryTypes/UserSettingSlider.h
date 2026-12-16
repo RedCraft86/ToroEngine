@@ -74,7 +74,7 @@ public:
 	}
 
 	/** Returns the adjustment increment in setting units. */
-	float GetStep() const
+	float GetDelta() const
 	{
 		return SlideStep;
 	}

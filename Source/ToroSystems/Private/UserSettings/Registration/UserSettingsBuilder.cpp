@@ -223,10 +223,11 @@ void UUserSettingsBuilder::BuildRegistry(FUserSettingsRegistry& Registry, UUserS
 			.DisplayName(LOCTEXT("Graphics_ResolutionScale", "Resolution Scale (%)"))
 			.Description(LOCTEXT("Graphics_ResolutionScaleDescription", "Sets the internal rendering resolution. Lower percentages can improve performance at the cost of sharpness."))
 			.Impact(EUserSettingImpact::High)
+			.Type(EUserSettingSliderType::Live)
 			.Range(1.0f, 100.0f)
 			.Step(1.0f)
 			.NumDecimals(0)
-			.Default(Settings.GetScalabilityBaseline().ResolutionQuality)
+			.Default(100.0f)
 			.IsEnabled([WeakSettings]
 			{
 				if (const UUserSettingsManager* Manager = WeakSettings.Get())
@@ -249,6 +250,12 @@ void UUserSettingsBuilder::BuildRegistry(FUserSettingsRegistry& Registry, UUserS
 				[](UUserSettingsManager& Manager, const FUserSettingEntry&, const float& Value)
 				{
 					Manager.SetResolutionScaleNormalized(Value * 0.01f);
+				}
+			)
+			.BindPostWrite(&Settings,
+				[](const UUserSettingsManager& Manager, const FUserSettingEntry&)
+				{
+					Manager.ApplyFidelitySettings();
 				}
 			);
 

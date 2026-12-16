@@ -158,15 +158,16 @@ public:
 		return OnSettingsAppliedEvent;
 	}
 
-protected:
-
-	FSimpleMulticastDelegate OnSettingsAppliedEvent;
-
 	void ApplyBrightness() const;
 	void ApplyMotionBlur() const;
 	void ApplyLumenSettings() const;
 	void ApplyFidelitySettings() const;
 	void ApplyAudioVolume(const FGameplayTag& Channel) const;
+
+protected:
+
+	FSimpleMulticastDelegate OnSettingsAppliedEvent;
+
 	void OnResolutionDialogClosed(int32 ButtonIndex);
 
 private:

@@ -129,7 +129,7 @@ public:
 		this->ResetValue();
 	}
 
-	virtual const IUserSettingPicker* AsSelection() const override
+	virtual const IUserSettingPicker* AsPicker() const override
 	{
 		return this;
 	}

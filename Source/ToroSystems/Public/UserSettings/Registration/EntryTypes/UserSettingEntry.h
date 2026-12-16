@@ -34,7 +34,7 @@ public:
 	virtual ~FUserSettingEntry() = default;
 
 	/** Returns the entry's picker interface, or nullptr for other entry types. */
-	virtual const IUserSettingPicker* AsSelection() const
+	virtual const IUserSettingPicker* AsPicker() const
 	{
 		return nullptr;
 	}

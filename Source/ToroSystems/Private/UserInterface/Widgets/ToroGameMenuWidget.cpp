@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "UserInterface/Widgets/ToroGameMenuWidget.h"
+#include "UserSettings/Widgets/ToroSettingsWidget.h"
 #include "Libraries/ToroWorldLibrary.h"
 #include "Kismet/GameplayStatics.h"
 #include "GeneralProjectSettings.h"
@@ -9,7 +10,7 @@
 
 void UToroGameMenuWidget::HandleSettings() const
 {
-	// TODO: Push settings menu
+	UToroSettingsWidget::Push(this);
 }
 
 UE5Coro::TCoroutine<> UToroGameMenuWidget::TransitionToLevel(TSoftObjectPtr<UWorld> Map) const

@@ -28,11 +28,11 @@ FLinearColor FUserSettingMetadata::GetImpactColor() const
 	case EUserSettingImpact::None:
 		return FLinearColor(0.5f, 0.5f, 0.5f, 1.0f);
 	case EUserSettingImpact::Low:
-		return FLinearColor(0.2f, 1.0f, 0.2f, 1.0f);
+		return FLinearColor(0.0f, 1.0f, 0.0f, 1.0f);
 	case EUserSettingImpact::Medium:
-		return FLinearColor(1.0f, 1.0f, 0.2f, 1.0f);
+		return FLinearColor(1.0f, 1.0f, 0.0f, 1.0f);
 	case EUserSettingImpact::High:
-		return FLinearColor(1.0f, 0.2f, 0.2f, 1.0f);
+		return FLinearColor(1.0f, 0.0f, 0.0f, 1.0f);
 	default:
 		return FLinearColor(1.0f, 1.0f, 1.0f, 1.0f);
 	}
