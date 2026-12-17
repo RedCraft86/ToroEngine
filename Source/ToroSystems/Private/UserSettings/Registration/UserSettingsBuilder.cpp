@@ -232,10 +232,7 @@ void UUserSettingsBuilder::BuildRegistry(FUserSettingsRegistry& Registry, UUserS
 			{
 				if (const UUserSettingsManager* Manager = WeakSettings.Get())
 				{
-					return Manager->GetImageFidelityMode() == EImageFidelityMode::None
-						|| Manager->GetImageFidelityMode() == EImageFidelityMode::FXAA
-						|| Manager->GetImageFidelityMode() == EImageFidelityMode::TAA
-						|| Manager->GetImageFidelityMode() == EImageFidelityMode::SMAA;
+					return Manager->GetImageFidelityMode() <= EImageFidelityMode::SMAA;
 				}
 
 				return false;
@@ -257,24 +254,6 @@ void UUserSettingsBuilder::BuildRegistry(FUserSettingsRegistry& Registry, UUserS
 				{
 					Manager.ApplyFidelitySettings();
 				}
-			);
-
-		ImageFidelity.AddSlider(Graphics_TSRPercentage.GetTag())
-			.DisplayName(LOCTEXT("Graphics_TSRPercentage", "TSR Render Percentage (%)"))
-			.Description(LOCTEXT("Graphics_TSRPercentageDescription", "Sets the input resolution for Temporal Super Resolution. Lower percentages reduce rendering cost."))
-			.Impact(EUserSettingImpact::High)
-			.Range(10.0f, 200.0f)
-			.Step(1.0f)
-			.NumDecimals(0)
-			.Default(100.0f)
-			.IsEnabled([WeakSettings]
-			{
-				const UUserSettingsManager* Manager = WeakSettings.Get();
-				return Manager && Manager->GetImageFidelityMode() == EImageFidelityMode::TSR;
-			})
-			.Bind(&Settings,
-				&UUserSettingsManager::GetTSRPercentage,
-				&UUserSettingsManager::SetTSRPercentage
 			);
 	}
 

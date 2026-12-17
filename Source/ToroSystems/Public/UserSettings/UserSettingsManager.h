@@ -92,12 +92,6 @@ public:
 	/** Selects a fidelity mode, applies its base rendering settings, and requests a UI refresh. */
 	void SetImageFidelityMode(EImageFidelityMode::Type InValue);
 
-	/** Returns the render resolution percentage used when TSR is selected. */
-	[[nodiscard]] float GetTSRPercentage() const;
-
-	/** Sets the TSR render resolution percentage, clamped to 10–200, and reapplies fidelity settings. */
-	void SetTSRPercentage(float InValue);
-
 	/** Returns the motion blur level from 0 to 3. */
 	[[nodiscard]] int32 GetMotionBlurAmount() const;
 
@@ -200,9 +194,6 @@ private:
 
 	UPROPERTY(Config)
 	uint8 ImageFidelityMode;
-
-	UPROPERTY(Config)
-	float TSRPercentage;
 
 	UPROPERTY(Config)
 	int32 MotionBlurAmount;

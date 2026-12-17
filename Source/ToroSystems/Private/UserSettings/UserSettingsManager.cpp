@@ -138,17 +138,6 @@ void UUserSettingsManager::SetImageFidelityMode(EImageFidelityMode::Type InValue
 	RequestUIUpdate();
 }
 
-float UUserSettingsManager::GetTSRPercentage() const
-{
-	return TSRPercentage;
-}
-
-void UUserSettingsManager::SetTSRPercentage(float InValue)
-{
-	TSRPercentage = FixupFloatValue(InValue, 10.0f, 200.0f, 100.0f);
-	ApplyFidelitySettings();
-}
-
 int32 UUserSettingsManager::GetMotionBlurAmount() const
 {
 	return MotionBlurAmount;
@@ -392,7 +381,6 @@ void UUserSettingsManager::SetToDefaults()
 	LumenActiveMode = ELumenActiveMode::Enabled;
 	LumenRayLightingMode = ELumenRayLightingMode::SurfaceCache;
 	ImageFidelityMode = EImageFidelityMode::TAA;
-	TSRPercentage = 100.0f;
 	AudioVolumes.Reset();
 }
 
@@ -411,7 +399,6 @@ void UUserSettingsManager::ValidateSettings()
 	LumenRayLightingMode = ELumenRayLightingMode::ParseValue(LumenRayLightingMode);
 
 	ImageFidelityMode = EImageFidelityMode::ParseValue(ImageFidelityMode);
-	SetTSRPercentage(TSRPercentage);
 
 	for (auto It = AudioVolumes.CreateIterator(); It; ++It)
 	{
@@ -584,11 +571,8 @@ void UUserSettingsManager::ApplyFidelitySettings() const
 		);
 	}
 
+	UToroCVarLibrary::SetCVarFloat(TEXT("r.ScreenPercentage"), ScalabilityQuality.ResolutionQuality);
 	UToroCVarLibrary::SetCVarInt(TEXT("r.AntiAliasingMethod"), EImageFidelityMode::ToNative(ImageFidelityMode));
-
-	UToroCVarLibrary::SetCVarFloat(TEXT("r.ScreenPercentage"),
-		ImageFidelityMode == EImageFidelityMode::TSR ? TSRPercentage : ScalabilityQuality.ResolutionQuality
-	);
 }
 
 void UUserSettingsManager::ApplyAudioVolume(const FGameplayTag& Channel) const

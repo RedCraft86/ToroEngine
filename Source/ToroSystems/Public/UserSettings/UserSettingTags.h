@@ -35,7 +35,6 @@ namespace UserSettingTags
 	// Graphics: Image Fidelity
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Graphics_ImageFidelityMode);
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Graphics_ResolutionScale);
-	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Graphics_TSRPercentage);
 
 	// Graphics: Effects
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Graphics_MotionBlurAmount);
