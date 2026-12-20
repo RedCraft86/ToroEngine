@@ -40,9 +40,17 @@ public:
 
 protected:
 
+	/**
+	 * Listens to a save request through a delegate by the Subsystem.
+	 * Ideally used for save game actors that does not capture states by itself (such as the Player).
+	 */
+	UPROPERTY(EditAnywhere, Category = Settings)
+	bool bListenSaveRequest;
+
 	TActorBehaviorRef<UIdentityBehavior> IdentityRef;
 	TWeakObjectPtr<USaveGameSubsystem> SaveSystem;
 
+	void OnSaveRequested();
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 #if WITH_EDITOR

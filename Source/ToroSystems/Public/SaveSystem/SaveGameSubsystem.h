@@ -45,10 +45,17 @@ public:
 	/** Reads only the slot metadata. The JSON object passed to Header is valid during the callback. */
 	ESaveGameIOResult LoadSlotHeader(uint8 Slot, TFunctionRef<void(const FJsonObject&)> Header) const;
 
+	/** Returns a delegate others can bind to that gets called before SaveSlot actually saves the slot. */
+	[[nodiscard]] FSimpleMulticastDelegate::RegistrationType& OnSlotSaveRequest()
+	{
+		return OnSlotSaveRequestEvent;
+	}
+
 private:
 
 	TUniquePtr<FGlobalSaveContainer> GlobalContainer;
 	TUniquePtr<FSlottedSaveContainer> SlottedContainer;
+	FSimpleMulticastDelegate OnSlotSaveRequestEvent;
 
 	virtual void Deinitialize() override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;

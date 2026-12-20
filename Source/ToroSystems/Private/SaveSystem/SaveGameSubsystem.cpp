@@ -34,6 +34,7 @@ FSlottedSaveContainer& USaveGameSubsystem::GetSlotted() const
 ESaveGameIOResult USaveGameSubsystem::SaveSlot(
 	uint8 Slot, const TFunction<void(FJsonObject&)>& Header) const
 {
+	OnSlotSaveRequestEvent.Broadcast();
 	const ESaveGameIOResult Result = GetSlotted().SaveSlot(Slot, Header);
 	if (Result != ESaveGameIOResult::Success)
 	{

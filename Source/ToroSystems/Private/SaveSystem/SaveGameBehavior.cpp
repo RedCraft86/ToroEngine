@@ -8,7 +8,8 @@
 #include "Containers/Ticker.h"
 
 USaveGameBehavior::USaveGameBehavior()
-	: IdentityRef(this, true)
+	: bListenSaveRequest(false)
+	, IdentityRef(this, true)
 {
 }
 
@@ -57,6 +58,11 @@ bool USaveGameBehavior::RestoreActor()
 	return false;
 }
 
+void USaveGameBehavior::OnSaveRequested()
+{
+	CaptureActor();
+}
+
 void USaveGameBehavior::BeginPlay()
 {
 	Super::BeginPlay();
@@ -72,6 +78,11 @@ void USaveGameBehavior::BeginPlay()
 	}
 
 	SaveSystem = USaveGameSubsystem::Get(this);
+	if (SaveSystem.IsValid() && bListenSaveRequest)
+	{
+		SaveSystem->OnSlotSaveRequest().AddUObject(this, &USaveGameBehavior::OnSaveRequested);
+	}
+
 	ExecuteOnGameThread(*FString(TEXT("Load_") + GetOwner()->GetName()), [WeakThis = TWeakObjectPtr(this)]()
 	{
 		if (WeakThis.IsValid())
