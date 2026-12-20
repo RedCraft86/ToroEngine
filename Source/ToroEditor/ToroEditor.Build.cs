@@ -12,6 +12,7 @@ public class ToroEditor : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
+			"UMG",
 			"Slate",
 			"SlateCore",
 			"Projects",

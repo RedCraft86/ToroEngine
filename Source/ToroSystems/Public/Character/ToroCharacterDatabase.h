@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "DataTypes/ToroText.h"
 #include "DataAssets/ToroDatabase.h"
 #include "ToroCharacterDatabase.generated.h"
 
@@ -34,8 +35,8 @@ struct TOROSYSTEMS_API FToroCharacterEntry final : public FToroDatabaseEntry
 	FText Role;
 
 	/** Optional longer description of the character. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Character, meta = (MultiLine = true))
-	FText Description;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Character)
+	FToroText Description;
 
 	/**
 	 * Looks up a character by gameplay tag in Context's world.
