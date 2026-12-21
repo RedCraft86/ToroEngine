@@ -84,14 +84,3 @@ void UToroPauseWidget::NativeConstruct()
 	MainMenuButton->OnClicked().RemoveAll(this);
 	MainMenuButton->OnClicked().AddUObject(this, &UToroPauseWidget::HandleMainMenu);
 }
-
-bool UToroPauseWidget::NativeOnHandleBackAction()
-{
-	if (!bIsBackHandler || !IsActivated())
-	{
-		return false;
-	}
-
-	DeactivateWidget();
-	return true;
-}

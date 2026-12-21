@@ -38,5 +38,4 @@ private:
 	void AcceptLevelChange(int32 Option, TSoftObjectPtr<UWorld> Map);
 
 	virtual void NativeConstruct() override;
-	virtual bool NativeOnHandleBackAction() override;
 };
