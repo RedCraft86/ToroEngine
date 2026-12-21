@@ -11,6 +11,7 @@ USaveGameBehavior::USaveGameBehavior()
 	: bListenSaveRequest(false)
 	, IdentityRef(this, true)
 {
+	BehaviorId = FGuid::NewDeterministicGuid(TEXT("SaveGame"));
 }
 
 bool USaveGameBehavior::CaptureActor()

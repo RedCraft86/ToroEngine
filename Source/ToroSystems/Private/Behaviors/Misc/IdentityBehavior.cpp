@@ -4,6 +4,7 @@
 
 UIdentityBehavior::UIdentityBehavior()
 {
+	BehaviorId = FGuid::NewDeterministicGuid(TEXT("Identity"));
 }
 
 const FToroIdentity& UIdentityBehavior::GetIdentity() const
