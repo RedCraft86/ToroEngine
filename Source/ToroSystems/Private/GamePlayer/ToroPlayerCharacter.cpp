@@ -1,7 +1,10 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "GamePlayer/ToroPlayerCharacter.h"
+#include "Behaviors/Misc/IdentityBehavior.h"
 #include "GameFramework/PlayerController.h"
+#include "Character/ToroCharacterTags.h"
+#include "SaveSystem/SaveGameBehavior.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
@@ -10,6 +13,12 @@ AToroPlayerCharacter::AToroPlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = true;
 	PrimaryActorTick.TickGroup = TG_PrePhysics;
+
+	Identity = CreateDefaultSubobject<UIdentityBehavior>(TEXT("Identity"));
+	Identity->SetIdentity(FToroIdentity(ToroCharacterTags::Player.GetTag(), true));
+
+	SaveGame = CreateDefaultSubobject<USaveGameBehavior>(TEXT("SaveGame"));
+	SaveGame->bListenSaveRequest = true;
 
 #if WITH_EDITORONLY_DATA
 	bIsSpatiallyLoaded = false; // Stop World Partition from unloading this

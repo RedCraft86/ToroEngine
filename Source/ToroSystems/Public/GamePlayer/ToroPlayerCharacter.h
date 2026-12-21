@@ -5,6 +5,9 @@
 #include "Actors/ToroCharacter.h"
 #include "ToroPlayerCharacter.generated.h"
 
+class UIdentityBehavior;
+class USaveGameBehavior;
+
 /**
  * Base player character for the ToroEngine framework.
  */
@@ -34,4 +37,22 @@ public:
 			"T must derive from AToroPlayerCharacter");
 		return Cast<T>(GetPlayerCharacter(Context, T::StaticClass()));
 	}
+
+	[[nodiscard]] const UIdentityBehavior* GetIdentity() const
+	{
+		return Identity;
+	}
+
+	[[nodiscard]] USaveGameBehavior* GetSaveGame() const
+	{
+		return SaveGame;
+	}
+
+protected:
+
+	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = Subobjects)
+	TObjectPtr<UIdentityBehavior> Identity;
+
+	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = Subobjects)
+	TObjectPtr<USaveGameBehavior> SaveGame;
 };
