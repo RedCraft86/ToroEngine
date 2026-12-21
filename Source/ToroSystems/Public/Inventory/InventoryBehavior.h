@@ -98,7 +98,6 @@ public:
 	 * Replaces OutItems with held definitions sorted by ascending priority, then by display name.
 	 * @param Filter Optional exact fragment type required for inclusion.
 	 */
-	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = Inventory)
 	void GetItems(TArray<const UItemDefinition*>& OutItems, const UScriptStruct* Filter = nullptr) const;
 
 	/** Registers listeners that receive the changed item followed by its previous and current quantities. */
