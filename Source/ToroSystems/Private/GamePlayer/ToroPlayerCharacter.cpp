@@ -5,6 +5,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Character/ToroCharacterTags.h"
 #include "SaveSystem/SaveGameBehavior.h"
+#include "Inventory/InventoryBehavior.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
@@ -19,6 +20,8 @@ AToroPlayerCharacter::AToroPlayerCharacter()
 
 	SaveGame = CreateDefaultSubobject<USaveGameBehavior>(TEXT("SaveGame"));
 	SaveGame->bListenSaveRequest = true;
+
+	Inventory = CreateDefaultSubobject<UInventoryBehavior>(TEXT("Inventory"));
 
 #if WITH_EDITORONLY_DATA
 	bIsSpatiallyLoaded = false; // Stop World Partition from unloading this

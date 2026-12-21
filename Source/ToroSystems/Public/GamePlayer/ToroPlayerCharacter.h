@@ -7,6 +7,7 @@
 
 class UIdentityBehavior;
 class USaveGameBehavior;
+class UInventoryBehavior;
 
 /**
  * Base player character for the ToroEngine framework.
@@ -48,6 +49,11 @@ public:
 		return SaveGame;
 	}
 
+	[[nodiscard]] UInventoryBehavior* GetInventory() const
+	{
+		return Inventory;
+	}
+
 protected:
 
 	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = Subobjects)
@@ -55,4 +61,7 @@ protected:
 
 	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = Subobjects)
 	TObjectPtr<USaveGameBehavior> SaveGame;
+
+	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = Subobjects)
+	TObjectPtr<UInventoryBehavior> Inventory;
 };

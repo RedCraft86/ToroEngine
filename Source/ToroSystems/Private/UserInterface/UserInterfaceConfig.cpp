@@ -11,6 +11,7 @@
 #include "UserInterface/Widgets/ToroDialogWidget.h"
 #include "UserInterface/Widgets/ToroPauseWidget.h"
 #include "UserSettings/Widgets/ToroSettingsWidget.h"
+#include "Inventory/Widgets/ToroInventoryWidget.h"
 
 #define NATIVE_MENU_WIDGET(Class, Path) \
 	MenuWidgets.Add(Class::StaticClass()) = FSoftClassPath(TEXT(Path))
@@ -28,6 +29,7 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 	NATIVE_MENU_WIDGET(UToroDialogWidget, "/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C");
 	NATIVE_MENU_WIDGET(UToroPauseWidget, "/ToroEngine/Widgets/WBP_ToroPauseWidget.WBP_ToroPauseWidget_C");
 	NATIVE_MENU_WIDGET(UToroSettingsWidget, "/ToroEngine/Widgets/WBP_ToroSettingsWidget.WBP_ToroSettingsWidget_C");
+	NATIVE_MENU_WIDGET(UToroInventoryWidget, "/ToroEngine/Widgets/WBP_ToroInventoryWidget.WBP_ToroInventoryWidget_C");
 
 	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
 	NATIVE_AUTO_WIDGET("/ToroEngine/Widgets/WBP_ToroCaptionWidget.WBP_ToroCaptionWidget_C");
