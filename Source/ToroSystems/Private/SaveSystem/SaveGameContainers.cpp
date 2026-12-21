@@ -527,7 +527,7 @@ FActorSaveRecord* FSlottedSaveContainer::GetActorRecord(const FToroIdentity& Ide
 
 FString FSlottedSaveContainer::GetFilePath(uint8 Slot)
 {
-	return SaveGameDirectory() / FString::Printf(TEXT("Slot_%02d"), Slot);
+	return SaveGameDirectory() / FString::Printf(TEXT("Slot_%02d.tsav"), Slot);
 }
 
 bool FSlottedSaveContainer::DoesSlotExist(uint8 Slot)
