@@ -25,6 +25,13 @@ public:
 	TOROSYSTEMS_API USaveGameBehavior();
 
 	/**
+	 * Listens to a save request through a delegate by the Subsystem.
+	 * Ideally used for save game actors that does not capture states by itself (such as the Player).
+	 */
+	UPROPERTY(EditAnywhere, Category = Settings)
+	bool bListenSaveRequest;
+
+	/**
 	 * Captures the actor's SaveGame properties and eligible behaviors in the current slot.
 	 * Returns true if the actor payload was saved, including partial behavior saves.
 	 */
@@ -39,13 +46,6 @@ public:
 	TOROSYSTEMS_API bool RestoreActor();
 
 protected:
-
-	/**
-	 * Listens to a save request through a delegate by the Subsystem.
-	 * Ideally used for save game actors that does not capture states by itself (such as the Player).
-	 */
-	UPROPERTY(EditAnywhere, Category = Settings)
-	bool bListenSaveRequest;
 
 	TActorBehaviorRef<UIdentityBehavior> IdentityRef;
 	TWeakObjectPtr<USaveGameSubsystem> SaveSystem;
