@@ -90,7 +90,7 @@ UToroDialogWidget* UToroDialogWidget::CreateInternal(
 		return nullptr;
 	}
 
-	UClass* WidgetClass = UUserInterfaceConfig::Get().GetMenuClass(UToroDialogWidget::StaticClass());
+	UClass* WidgetClass = UUserInterfaceConfig::Get().MenuWidgets.Get(StaticClass());
 	if (!IsValid(WidgetClass) || WidgetClass->HasAnyClassFlags(CLASS_Abstract))
 	{
 		TORO_LOG(Error, TEXT("Class in project settings was not provided or invalid."));

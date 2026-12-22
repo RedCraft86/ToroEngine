@@ -14,7 +14,7 @@
 #include "Inventory/Widgets/ToroInventoryWidget.h"
 
 #define NATIVE_MENU_WIDGET(Class, Path) \
-	MenuWidgets.Add(Class::StaticClass()) = FSoftClassPath(TEXT(Path))
+	MenuWidgets.Add(Class::StaticClass(), FSoftClassPath(TEXT(Path)))
 
 #define NATIVE_AUTO_WIDGET(Path) \
 	AutoWidgets.Add(TSoftClassPtr<UToroAutoWidget>(FSoftClassPath(TEXT(Path))))
@@ -25,6 +25,7 @@
 UUserInterfaceConfig::UUserInterfaceConfig()
 	: MinReadDuration(2.0f)
 	, CharsReadPerSecond(15.0f)
+	, MenuWidgets(UToroMenuWidget::StaticClass())
 {
 	NATIVE_MENU_WIDGET(UToroDialogWidget, "/ToroEngine/Widgets/WBP_ToroDialogWidget.WBP_ToroDialogWidget_C");
 	NATIVE_MENU_WIDGET(UToroPauseWidget, "/ToroEngine/Widgets/WBP_ToroPauseWidget.WBP_ToroPauseWidget_C");
@@ -79,31 +80,6 @@ float UUserInterfaceConfig::CalcReadingTime(const FText& Text, float ExtraTime) 
 
 	const float CalculatedTime = TotalWeight / FMath::Max(1.0f, CharsReadPerSecond);
 	return FMath::Max(MinReadDuration, CalculatedTime) + FMath::Max(ExtraTime, 0.0f);
-}
-
-TSubclassOf<UToroMenuWidget> UUserInterfaceConfig::GetMenuClass(const TSubclassOf<UToroMenuWidget>& BaseClass) const
-{
-	if (!BaseClass || !BaseClass->HasAnyClassFlags(CLASS_Native))
-	{
-		return nullptr;
-	}
-
-	const TSoftClassPtr<UToroMenuWidget> SoftBase(BaseClass);
-	const TSoftClassPtr<UToroMenuWidget>* SoftClass = MenuWidgets.Find(SoftBase);
-	if (!SoftClass || SoftClass->IsNull())
-	{
-		// If not provided, see if we can fall back to the base class
-		return BaseClass->HasAnyClassFlags(CLASS_Abstract) ? nullptr : BaseClass;
-	}
-
-	const TSubclassOf<UToroMenuWidget> Class = SoftClass->LoadSynchronous();
-	if (Class && Class->IsChildOf(BaseClass) && Class->HasAnyClassFlags(CLASS_CompiledFromBlueprint)
-		&& !Class->HasAnyClassFlags(CLASS_Abstract | CLASS_Deprecated | CLASS_NewerVersionExists))
-	{
-		return Class;
-	}
-
-	return nullptr;
 }
 
 void UUserInterfaceConfig::ResolveFont(FSlateFontInfo& InOutFont, const FString& FontKey) const

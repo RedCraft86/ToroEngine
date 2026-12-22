@@ -5,12 +5,12 @@
 #include "Math/Color.h"
 #include "Templates/SubclassOf.h"
 #include "UObject/SoftObjectPtr.h"
+#include "DataTypes/ToroWidgetOverrides.h"
 #include "Utilities/ToroRuntimeSettings.h"
 #include "UserInterfaceConfig.generated.h"
 
 class UFont;
 class UToroAutoWidget;
-class UToroMenuWidget;
 struct FSlateFontInfo;
 
 /**
@@ -45,7 +45,7 @@ public:
 
 	/** Maps each native menu class to a concrete Widget Blueprint derived from it. */
 	UPROPERTY(Config, EditAnywhere, Category = Widgets)
-	TMap<TSoftClassPtr<UToroMenuWidget>, TSoftClassPtr<UToroMenuWidget>> MenuWidgets;
+	FToroWidgetOverrides MenuWidgets;
 
 	/** Maps case-insensitive rich-text font aliases to font assets. */
 	UPROPERTY(Config, EditAnywhere, Category = RichText, meta = (DisplayThumbnail = true))
@@ -63,14 +63,6 @@ public:
 	 * @param ExtraTime Nonnegative seconds added after applying the minimum duration.
 	 */
 	float CalcReadingTime(const FText& Text, float ExtraTime = 0.0f) const;
-
-	/**
-	 * Synchronously loads the Widget Blueprint assigned to the exact native BaseClass.
-	 * If no Blueprint is assigned, returns BaseClass when it is concrete.
-	 * Returns nullptr for an invalid or non-native base, an unassigned abstract base,
-	 * or an assignment that fails to load or is not a valid concrete Blueprint subclass.
-	 */
-	TSubclassOf<UToroMenuWidget> GetMenuClass(const TSubclassOf<UToroMenuWidget>& BaseClass) const;
 
 	/** Loads the font for an alias synchronously. Unknown aliases and failed loads leave the font unchanged. */
 	void ResolveFont(FSlateFontInfo& InOutFont, const FString& FontKey) const;

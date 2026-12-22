@@ -39,7 +39,8 @@ bool UToroSettingsWidget::Push(const UObject* ContextObject)
 		return false;
 	}
 
-	return IsValid(HUD->AddWidget(UUserInterfaceConfig::Get().GetMenuClass(StaticClass()), EToroWidgetLayer::Menu));
+	const TSubclassOf<UUserWidget> WidgetClass = UUserInterfaceConfig::Get().MenuWidgets.Get(StaticClass());
+	return IsValid(HUD->AddWidget(WidgetClass.Get(), EToroWidgetLayer::Menu));
 }
 
 void UToroSettingsWidget::ClearRows()
