@@ -131,17 +131,19 @@ void AToroPlayerHUD::BeginPlay()
 	const AToroWorldSettings* WorldSettings = AToroWorldSettings::Get(this);
 	const FGameplayTag WorldType = IsValid(WorldSettings) ? WorldSettings->GetWorldType() : FGameplayTag::EmptyTag;
 
-	const UUserInterfaceConfig& Cfg = UUserInterfaceConfig::Get();
-	AutoWidgets.Reserve(Cfg.AutoWidgets.Num());
-	for (const TSoftClassPtr<UToroAutoWidget>& Widget : Cfg.AutoWidgets)
+	const FToroWidgetOverrides& AutoClasses = UUserInterfaceConfig::Get().AutoWidgets;
+	const TArray<UClass*> NativeClasses = AutoClasses.GetNativeClasses();
+
+	AutoWidgets.Reserve(NativeClasses.Num());
+	for (UClass* NativeClass : NativeClasses)
 	{
-		TSubclassOf<UToroAutoWidget> Class = Widget.LoadSynchronous();
-		if (!IsValid(Class) || Class->HasAnyClassFlags(CLASS_Abstract))
+		TSubclassOf<UToroAutoWidget> WidgetClass(AutoClasses.Get(NativeClass));
+		if (!WidgetClass)
 		{
 			continue;
 		}
 
-		const UToroAutoWidget* CDO = Class->GetDefaultObject<UToroAutoWidget>();
+		const UToroAutoWidget* CDO = WidgetClass->GetDefaultObject<UToroAutoWidget>();
 		if (!IsValid(CDO))
 		{
 			continue;
@@ -150,7 +152,7 @@ void AToroPlayerHUD::BeginPlay()
 		const FGameplayTagContainer& AllowedWorlds = CDO->GetAutoWorlds();
 		if (AllowedWorlds.IsEmpty() || (WorldType.IsValid() && AllowedWorlds.HasTagExact(WorldType)))
 		{
-			AutoWidgets.Add(Cast<UToroAutoWidget>(AddWidget(Class, CDO->GetAutoLayer())));
+			AutoWidgets.Add(Cast<UToroAutoWidget>(AddWidget(WidgetClass, CDO->GetAutoLayer())));
 		}
 	}
 }

@@ -10,7 +10,6 @@
 #include "UserInterfaceConfig.generated.h"
 
 class UFont;
-class UToroAutoWidget;
 struct FSlateFontInfo;
 
 /**
@@ -39,13 +38,13 @@ public:
 		meta = (ClampMin = 1.0f, UIMin = 1.0f))
 	float CharsReadPerSecond;
 
-	/** Widgets the HUD loads into their assigned Gameplay or Overlay layers when it starts. */
-	UPROPERTY(Config, EditAnywhere, Category = Widgets, NoClear, meta = (AllowAbstract = false))
-	TSet<TSoftClassPtr<UToroAutoWidget>> AutoWidgets;
-
 	/** Maps each native menu class to a concrete Widget Blueprint derived from it. */
 	UPROPERTY(Config, EditAnywhere, Category = Widgets)
 	FToroWidgetOverrides MenuWidgets;
+
+	/** Widgets the HUD loads into their assigned Gameplay or Overlay layers when it starts. */
+	UPROPERTY(Config, EditAnywhere, Category = Widgets)
+	FToroWidgetOverrides AutoWidgets;
 
 	/** Maps case-insensitive rich-text font aliases to font assets. */
 	UPROPERTY(Config, EditAnywhere, Category = RichText, meta = (DisplayThumbnail = true))
@@ -53,7 +52,7 @@ public:
 
 	/**
 	 * Maps case-insensitive rich-text color names to sRGB colors.
-	 * This takes precendence over <c>ToroEngine::UI::Palette::ColorMap</c>'s entries.
+	 * This takes precedence over <c>ToroEngine::UI::Palette::ColorMap</c>'s entries.
 	 */
 	UPROPERTY(Config, EditAnywhere, Category = RichText, meta = (NoAlphaChannel = true))
 	TMap<FName, FColor> ColorNameMap;
