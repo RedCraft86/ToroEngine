@@ -26,5 +26,8 @@ private:
 
 		AddSVG(TEXT("ClassIcon.ToroDatabase"), TEXT("Icons/Class_ToroDatabase"), Icon24x24);
 		AddSVG(TEXT("ClassThumbnail.ToroDatabase"), TEXT("Icons/Class_ToroDatabase"), Icon64x64);
+
+		AddSVG(TEXT("ClassIcon.ItemDefinition"), TEXT("Icons/Class_ItemDefinition"), Icon24x24);
+		AddSVG(TEXT("ClassThumbnail.ItemDefinition"), TEXT("Icons/Class_ItemDefinition"), Icon64x64);
 	}
 };
