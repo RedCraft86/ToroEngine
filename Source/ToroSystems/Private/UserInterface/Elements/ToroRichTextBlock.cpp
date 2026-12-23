@@ -422,6 +422,7 @@ ROB_DEFINE_VAR(
 
 UToroRichTextBlock::UToroRichTextBlock()
 {
+	AutoWrapText = true;
 	bOverrideDefaultStyle = true;
 	DecoratorClasses.Add(UToroRichTextDecorator::StaticClass());
 	this->*RobAccess(UCommonRichTextBlock, bAutoCollapseWithEmptyText) = true;
@@ -602,9 +603,8 @@ TSharedRef<SWidget> UToroRichTextBlock::RebuildWidget()
 		PRAGMA_ENABLE_DEPRECATION_WARNINGS
 	}
 
-	const UCommonTextScrollStyle* TextScrollStyle = (this->*RobAccess(UCommonRichTextBlock, ScrollStyle)).
-		GetDefaultObject();
-	if (!TextScrollStyle)
+	const UCommonTextScrollStyle* Scroll = (this->*RobAccess(UCommonRichTextBlock, ScrollStyle)).GetDefaultObject();
+	if (!Scroll)
 	{
 		StartPrinter();
 		return MyRichTextBlock.ToSharedRef();
@@ -619,7 +619,7 @@ TSharedRef<SWidget> UToroRichTextBlock::RebuildWidget()
 
 		this->*RobAccess(UCommonRichTextBlock, MyTextScroller) =
 			SNew(STextScroller)
-			.ScrollOptions(TextScrollStyle->ToScrollOptions())
+			.ScrollOptions(Scroll->ToScrollOptions())
 			.ScrollOrientation(this->*RobAccess(UCommonRichTextBlock, ScrollOrientation))
 			[
 				MyRichTextBlock.ToSharedRef()
