@@ -23,7 +23,7 @@ public:
 
 	UInteractionBehavior();
 
-	/** Returns whether this actor still owns the trigger, including during a pending hold. */
+	/** Returns whether the owning actor is the focused trigger's instigator, including during a pending hold. */
 	UFUNCTION(BlueprintPure, Category = Behavior)
 	[[nodiscard]] bool IsInteracting() const;
 
@@ -32,12 +32,12 @@ public:
 	[[nodiscard]] const UInteractTriggerBehavior* GetFocusTarget() const;
 
 	/** Attempts to start the focused trigger and returns whether the interaction is active after the call. */
-	UFUNCTION(BlueprintCallable, Category = Behavior)
-	bool StartInteraction();
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = Behavior)
+	bool StartInteraction() const;
 
 	/** Ends the interaction or cancels its pending hold while preserving the focused target. */
-	UFUNCTION(BlueprintCallable, Category = Behavior)
-	void StopInteraction();
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = Behavior)
+	void StopInteraction() const;
 
 	/** Registers listeners that receive the new focused trigger, or null when focus is lost. */
 	[[nodiscard]] FOnFocusTargetChanged::RegistrationType& OnFocusTargetChanged()
@@ -53,10 +53,9 @@ public:
 
 private:
 
-	bool bInteracting = false;
-	TWeakObjectPtr<UInteractTriggerBehavior> FocusTarget;
-	FOnFocusTargetChanged OnFocusTargetChangedEvent;
 	FGetFocusTarget OnGetFocusTargetEvent;
+	FOnFocusTargetChanged OnFocusTargetChangedEvent;
+	TWeakObjectPtr<UInteractTriggerBehavior> FocusTarget;
 
 	void SetFocusTarget(UInteractTriggerBehavior* NewTarget);
 

@@ -15,8 +15,9 @@ UInteractionBehavior::UInteractionBehavior()
 
 bool UInteractionBehavior::IsInteracting() const
 {
-	const UInteractTriggerBehavior* Target = FocusTarget.Get();
-	return bInteracting && IsValid(Target) && Target->IsTriggered() && Target->GetInstigator() == GetOwner();
+	const AActor* Owner = GetOwner();
+	return FocusTarget.IsValid() && IsValid(Owner)
+		&& FocusTarget->GetInstigator() == Owner;
 }
 
 const UInteractTriggerBehavior* UInteractionBehavior::GetFocusTarget() const
@@ -24,21 +25,21 @@ const UInteractTriggerBehavior* UInteractionBehavior::GetFocusTarget() const
 	return FocusTarget.Get();
 }
 
-bool UInteractionBehavior::StartInteraction()
+bool UInteractionBehavior::StartInteraction() const
 {
 	if (IsInteracting() || !OnGetFocusTargetEvent.IsBound() || !IsActive())
 	{
 		return false;
 	}
 
-	bInteracting = FocusTarget.IsValid() && FocusTarget->StartTrigger(GetOwner());
-	return IsInteracting();
+	return FocusTarget.IsValid()
+		&& FocusTarget->StartTrigger(GetOwner())
+		&& IsInteracting();
 }
 
-void UInteractionBehavior::StopInteraction()
+void UInteractionBehavior::StopInteraction() const
 {
-	bInteracting = false;
-	if (FocusTarget.IsValid() && FocusTarget->GetInstigator() == GetOwner())
+	if (IsInteracting())
 	{
 		FocusTarget->StopTrigger();
 	}
