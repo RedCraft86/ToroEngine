@@ -21,6 +21,7 @@
 #include "DetailsPanels/Struct/ToroButtonStructCustomization.h"
 #include "DetailsPanels/Struct/ToroWidgetOverridesCustomization.h"
 #include "DetailsPanels/Struct/ToroTextCustomization.h"
+#include "DetailsPanels/Struct/GameActionListCustomization.h"
 
 #include "DetailsPanels/ToroClassCustomization.h"
 #include "DetailsPanels/Class/ToroActorCustomization.h"
@@ -54,6 +55,7 @@ void FToroEditorModule::StartupModule()
 	FToroStructCustomization::Register<FToroButtonStructCustomization, FToroButtonStruct>();
 	FToroStructCustomization::Register<FToroWidgetOverridesCustomization, FToroWidgetOverrides>();
 	FToroStructCustomization::Register<FToroTextCustomization, FToroText>();
+	FToroStructCustomization::Register<FGameActionListCustomization, FGameActionList>();
 
 	FToroClassCustomization::Register<FToroActorCustomization, AToroActor>();
 	FToroClassCustomization::Register<FToroActorCustomization, AToroVolume>();

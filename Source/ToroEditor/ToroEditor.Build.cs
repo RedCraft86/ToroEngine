@@ -19,6 +19,7 @@ public class ToroEditor : ModuleRules
 			"UnrealEd",
 			"Settings",
 			"ToolMenus",
+			"ClassViewer",
 			"LevelEditor",
 			"PropertyEditor",
 			"EditorFramework",

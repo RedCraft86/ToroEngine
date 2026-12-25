@@ -23,7 +23,8 @@ public class ToroSystems : ModuleRules
 			"GameplayTags",
 			"Json",
 			"ToroCore",
-			"UE5Coro"
+			"UE5Coro",
+			"Flow"
 		]);
 
 		if (Target.Type == TargetType.Editor)
