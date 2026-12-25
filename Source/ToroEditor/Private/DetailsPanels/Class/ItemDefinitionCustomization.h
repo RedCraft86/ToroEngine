@@ -7,6 +7,7 @@
 #include "InstancedStructDetails.h"
 #include "Widgets/Text/STextBlock.h"
 #include "DetailsPanels/ToroClassCustomization.h"
+#include "DetailsPanels/Struct/ToroDetailsCustomizationUtils.h"
 #include "Inventory/ItemDefinition.h"
 
 #define CLASS_NAME UItemDefinition
@@ -49,9 +50,6 @@ class FItemDefinitionCustomization final : public FToroClassCustomization
 
 		virtual void GenerateHeaderRowContent(FDetailWidgetRow& Row) override
 		{
-			uint32 NumElements;
-			Array->GetNumElements(NumElements);
-
 			Row.NameContent()
 			[
 				SNew(STextBlock)
@@ -61,64 +59,7 @@ class FItemDefinitionCustomization final : public FToroClassCustomization
 			]
 			.ValueContent()
 			[
-				SNew(SHorizontalBox)
-				+SHorizontalBox::Slot()
-				.HAlign(HAlign_Left)
-				.AutoWidth()
-				[
-					PropertyCustomizationHelpers::MakeDeleteButton(FSimpleDelegate::CreateLambda([this]()
-					{
-						if (Array.IsValid())
-						{
-							if (Array->DeleteItem(Index) == FPropertyAccess::Success && Utilities.IsValid())
-							{
-								Utilities.Pin()->RequestForceRefresh();
-							}
-						}
-					}))
-				]
-				+SHorizontalBox::Slot()
-				.HAlign(HAlign_Left)
-				.AutoWidth()
-				[
-					PropertyCustomizationHelpers::MakeCustomButton(
-						FAppStyle::GetBrush("Icons.ArrowUp"),
-						FSimpleDelegate::CreateLambda([this]()
-						{
-							if (Array.IsValid() && Index > 0)
-							{
-								if (Array->MoveElementTo(Index, Index - 1) == FPropertyAccess::Success
-									&& Utilities.IsValid())
-								{
-									Utilities.Pin()->RequestForceRefresh();
-								}
-							}
-						}),
-						INVTEXT("Move Up"),
-						Index > 0
-					)
-				]
-				+SHorizontalBox::Slot()
-				.HAlign(HAlign_Left)
-				.AutoWidth()
-				[
-					PropertyCustomizationHelpers::MakeCustomButton(
-						FAppStyle::GetBrush("Icons.ArrowDown"),
-						FSimpleDelegate::CreateLambda([this, NumElements]()
-						{
-							if (Array.IsValid() && Index < NumElements - 1)
-							{
-								if (Array->MoveElementTo(Index, Index + 1) == FPropertyAccess::Success
-									&& Utilities.IsValid())
-								{
-									Utilities.Pin()->RequestForceRefresh();
-								}
-							}
-						}),
-						INVTEXT("Move Down"),
-						Index < NumElements - 1
-					)
-				]
+				ToroDetailsCustomizationUtils::CreateArrayEntryButtons(Utilities, Array, Index)
 			];
 		}
 	};
@@ -152,16 +93,20 @@ class FItemDefinitionCustomization final : public FToroClassCustomization
 			}
 		}
 
-		auto AddInvalidRow = [&Category](uint32 Index)
+		auto AddInvalidRow = [&Category, Utilities, FragmentArray](uint32 Index)
 		{
 			Category.AddCustomRow(LOCTEXT("InvalidFragment", "Invalid Fragment"))
-			.WholeRowContent()
+			.NameContent()
 			.HAlign(HAlign_Left)
 			.VAlign(VAlign_Center)
 			[
 				SNew(STextBlock)
 				.Font(IDetailLayoutBuilder::GetDetailFontBold())
 				.Text(FText::Format(LOCTEXT("InvalidFragmentIdx", "[{0}] Invalid Fragment"), Index))
+			]
+			.ValueContent()
+			[
+				ToroDetailsCustomizationUtils::CreateArrayEntryButtons(Utilities, FragmentArray, Index)
 			];
 		};
 
