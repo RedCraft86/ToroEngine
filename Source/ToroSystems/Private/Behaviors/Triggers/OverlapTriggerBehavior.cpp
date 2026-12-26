@@ -60,7 +60,7 @@ void UOverlapTriggerBehavior::OnBeginOverlap(AActor*, AActor* OtherActor)
 
 void UOverlapTriggerBehavior::OnEndOverlap(AActor*, AActor* OtherActor)
 {
-	if (IsTriggered() && Instigator == OtherActor)
+	if (IsTriggered() && InstigatorObj == OtherActor)
 	{
 		StopTrigger();
 	}

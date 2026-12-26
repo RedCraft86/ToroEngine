@@ -1,7 +1,6 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "Behaviors/Triggers/TriggerBehaviorBase.h"
-#include "GameFramework/Actor.h"
 
 UTriggerBehaviorBase::UTriggerBehaviorBase()
 {
@@ -18,12 +17,12 @@ bool UTriggerBehaviorBase::IsTriggerable() const
 
 bool UTriggerBehaviorBase::IsTriggered() const
 {
-	return Instigator.IsValid();
+	return InstigatorObj.IsValid();
 }
 
-AActor* UTriggerBehaviorBase::GetInstigator() const
+UObject* UTriggerBehaviorBase::GetInstigator() const
 {
-	return Instigator.Get();
+	return InstigatorObj.Get();
 }
 
 float UTriggerBehaviorBase::GetHoldPercentage() const
@@ -46,16 +45,16 @@ void UTriggerBehaviorBase::Unlock(int32 NewLimit)
 	LockAfter = FMath::Max(NewLimit, -1);
 }
 
-bool UTriggerBehaviorBase::StartTrigger(AActor* InInstigator)
+bool UTriggerBehaviorBase::StartTrigger(UObject* Instigator)
 {
-	if (IsTriggered() || !IsTriggerable() || !IsValid(InInstigator))
+	if (IsTriggered() || !IsTriggerable() || !IsValid(Instigator))
 	{
 		return false;
 	}
 
 	ElapsedTime = 0.0;
 	bStartTriggered = false;
-	Instigator = InInstigator;
+	InstigatorObj = Instigator;
 	if (HoldTime <= 0.0f)
 	{
 		BroadcastStart();
@@ -66,8 +65,8 @@ bool UTriggerBehaviorBase::StartTrigger(AActor* InInstigator)
 
 void UTriggerBehaviorBase::StopTrigger()
 {
-	AActor* Object = Instigator.Get();
-	Instigator.Reset();
+	UObject* Object = InstigatorObj.Get();
+	InstigatorObj.Reset();
 
 	if (bStartTriggered)
 	{
@@ -81,7 +80,7 @@ void UTriggerBehaviorBase::StopTrigger()
 
 void UTriggerBehaviorBase::BroadcastStart()
 {
-	AActor* Object = Instigator.Get();
+	UObject* Object = InstigatorObj.Get();
 	bStartTriggered = true;
 	if (LockAfter > 0)
 	{
@@ -95,7 +94,7 @@ void UTriggerBehaviorBase::BroadcastStart()
 void UTriggerBehaviorBase::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* TickFunc)
 {
 	Super::TickComponent(DeltaTime, TickType, TickFunc);
-	if (AActor* Object = Instigator.Get())
+	if (UObject* Object = InstigatorObj.Get())
 	{
 		ElapsedTime += DeltaTime;
 		const double AdjustedTime = ElapsedTime - HoldTime;
@@ -106,7 +105,7 @@ void UTriggerBehaviorBase::TickComponent(float DeltaTime, ELevelTick TickType, F
 				BroadcastStart();
 			}
 
-			if (!bStartTriggered || Instigator.Get() != Object)
+			if (!bStartTriggered || InstigatorObj.Get() != Object)
 			{
 				return;
 			}
@@ -115,7 +114,7 @@ void UTriggerBehaviorBase::TickComponent(float DeltaTime, ELevelTick TickType, F
 			WhileTriggeredEvent.Broadcast(Object, AdjustedTime, DeltaTime);
 		}
 	}
-	else if (Instigator.IsStale())
+	else if (InstigatorObj.IsStale())
 	{
 		StopTrigger();
 	}

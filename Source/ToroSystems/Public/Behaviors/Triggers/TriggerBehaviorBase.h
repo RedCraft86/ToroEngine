@@ -5,11 +5,11 @@
 #include "Behaviors/ActorBehaviorBase.h"
 #include "TriggerBehaviorBase.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTriggerBehaviorStateEvent, AActor*, Instigator);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FTriggerBehaviorTickEvent, AActor*, Instigator, double, ElapsedTime, float, DeltaTime);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTriggerBehaviorStateEvent, UObject*, Instigator);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FTriggerBehaviorTickEvent, UObject*, Instigator, double, ElapsedTime, float, DeltaTime);
 
 /**
- * Base behavior for triggers that run with one instigating actor at a time.
+ * Base behavior for triggers that run with one instigating object at a time.
  * Subclasses decide when to start and stop the trigger. An optional limit locks out future starts.
  */
 UCLASS(Abstract, MinimalAPI, NotBlueprintable)
@@ -19,8 +19,8 @@ class UTriggerBehaviorBase : public UActorBehaviorBase
 
 public:
 
-	DECLARE_MULTICAST_DELEGATE_OneParam(FTriggerStateDelegate, AActor*);
-	DECLARE_MULTICAST_DELEGATE_ThreeParams(FTriggerTickDelegate, AActor*, double, float);
+	DECLARE_MULTICAST_DELEGATE_OneParam(FTriggerStateDelegate, UObject*);
+	DECLARE_MULTICAST_DELEGATE_ThreeParams(FTriggerTickDelegate, UObject*, double, float);
 
 	TOROSYSTEMS_API UTriggerBehaviorBase();
 
@@ -32,9 +32,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = Behavior)
 	[[nodiscard]] TOROSYSTEMS_API bool IsTriggered() const;
 
-	/** Returns instigator that triggered this behavior. */
+	/** Returns the current instigator, or null if it is no longer valid or no trigger is pending or running. */
 	UFUNCTION(BlueprintPure, Category = Behavior)
-	[[nodiscard]] TOROSYSTEMS_API AActor* GetInstigator() const;
+	[[nodiscard]] TOROSYSTEMS_API UObject* GetInstigator() const;
 
 	/**
 	 * Returns hold progress from 0 to 1.
@@ -51,7 +51,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = Behavior)
 	TOROSYSTEMS_API void Unlock(int32 NewLimit = -1);
 
-	/** Provides access to the native start event, which passes the instigating actor. */
+	/** Provides access to the native start event, which passes the instigator. */
 	[[nodiscard]] FTriggerStateDelegate::RegistrationType& OnTriggerStarted()
 	{
 		return OnTriggerStartedDelegate;
@@ -89,11 +89,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category = Settings)
 	bool bPersistLock = false;
 
-	/** Fires when the trigger starts, with the instigating actor. */
+	/** Fires when the trigger starts, with the instigator. */
 	UPROPERTY(BlueprintAssignable)
 	FTriggerBehaviorStateEvent OnTriggerStartedEvent;
 
-	/** Fires when a started trigger ends. The instigator is None if the actor is no longer valid. */
+	/** Fires when a started trigger ends. The instigator is None if the object is no longer valid. */
 	UPROPERTY(BlueprintAssignable)
 	FTriggerBehaviorStateEvent OnTriggerEndedEvent;
 
@@ -106,7 +106,7 @@ protected:
 
 	double ElapsedTime = 0.0;
 	bool bStartTriggered = false;
-	TWeakObjectPtr<AActor> Instigator;
+	TWeakObjectPtr<UObject> InstigatorObj;
 	FTriggerStateDelegate OnTriggerStartedDelegate;
 	FTriggerStateDelegate OnTriggerEndedDelegate;
 	FTriggerTickDelegate WhileTriggeredDelegate;
@@ -115,8 +115,8 @@ protected:
 	 * Accepts a valid instigator for an immediate start or a pending hold.
 	 * Returns false if busy, inactive, or locked.
 	 */
-	UFUNCTION(BlueprintCallable, Category = Behavior)
-	bool StartTrigger(AActor* InInstigator);
+	UFUNCTION(BlueprintCallable, Category = Behavior, meta = (DefaultToSelf = Instigator))
+	bool StartTrigger(UObject* Instigator);
 
 	/** Cancels a pending hold silently or ends a started trigger and notifies end listeners. */
 	UFUNCTION(BlueprintCallable, Category = Behavior)
