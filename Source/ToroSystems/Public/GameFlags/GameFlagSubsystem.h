@@ -50,6 +50,14 @@ public:
 	static bool HasGameFlag(const UObject* Context, FGameplayTag Flag,
 		UPARAM(meta = (Bitmask, BitmaskEnum = "/Script/ToroSystems.EGameFlagScope")) int32 Scope = 7);
 
+	/**
+	 * Evaluates the flag match rule for the current game instance.
+	 * Returns false if the subsystem is unavailable or no scopes are selected.
+	 */
+	UFUNCTION(BlueprintPure, Category = GameFlags, meta = (WorldContext = Context))
+	static bool CheckGameFlags(const UObject* Context, const TSet<FGameplayTag>& FlagsToCheck, EGameFlagCheckType CheckType,
+		UPARAM(meta = (Bitmask, BitmaskEnum = "/Script/ToroSystems.EGameFlagScope")) int32 Scope = 7);
+
 	/** Adds a flag in a scope. Session requires a live Owner. Returns true if a flag or owner request was added. */
 	UFUNCTION(BlueprintCallable, Category = GameFlags, meta = (DefaultToSelf = Owner))
 	bool AddFlag(FGameplayTag Flag, EGameFlagScope Scope, const UObject* Owner = nullptr);
@@ -61,6 +69,15 @@ public:
 	/** Returns whether any selected scope holds the flag. An empty mask matches nothing. */
 	UFUNCTION(BlueprintPure, Category = GameFlags)
 	bool HasFlag(FGameplayTag Flag,
+		UPARAM(meta = (Bitmask, BitmaskEnum = "/Script/ToroSystems.EGameFlagScope")) int32 Scope = 7) const;
+
+	/**
+	 * Evaluates the match rule with each flag counted as present if any selected scope holds it.
+	 * With selected scopes, an empty flag set passes IncludeAll and ExcludeAny.
+	 * A zero scope mask always returns false.
+	 */
+	UFUNCTION(BlueprintPure, Category = GameFlags)
+	bool CheckFlags(const TSet<FGameplayTag>& FlagsToCheck, EGameFlagCheckType CheckType,
 		UPARAM(meta = (Bitmask, BitmaskEnum = "/Script/ToroSystems.EGameFlagScope")) int32 Scope = 7) const;
 
 	/** Registers listeners for flag presence changes within a scope, including Session owner expiration. */

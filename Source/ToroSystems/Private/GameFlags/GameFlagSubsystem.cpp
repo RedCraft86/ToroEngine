@@ -5,6 +5,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Utilities/ToroLogging.h"
 #include "Engine/GameInstance.h"
+#include "Algo/AllOf.h"
+#include "Algo/AnyOf.h"
 
 static_assert(UGameFlagSubsystem::AllFlagScopes == 7);
 
@@ -45,6 +47,18 @@ bool UGameFlagSubsystem::HasGameFlag(const UObject* Context, FGameplayTag Flag, 
 	}
 
 	return Subsystem->HasFlag(Flag, Scope);
+}
+
+bool UGameFlagSubsystem::CheckGameFlags(const UObject* Context,
+	const TSet<FGameplayTag>& FlagsToCheck, EGameFlagCheckType CheckType, int32 Scope)
+{
+	const UGameFlagSubsystem* Subsystem = UGameFlagSubsystem::Get(Context);
+	if (!IsValid(Subsystem))
+	{
+		return false;
+	}
+
+	return Subsystem->CheckFlags(FlagsToCheck, CheckType, Scope);
 }
 
 bool UGameFlagSubsystem::AddFlag(FGameplayTag Flag, EGameFlagScope Scope, const UObject* Owner)
@@ -172,6 +186,38 @@ bool UGameFlagSubsystem::HasFlag(FGameplayTag Flag, int32 Scope) const
 
 	return (IncludesScope(EGameFlagScope::GlobalSave) && SaveSystem->GetGlobal().HasFlag(Flag))
 		|| (IncludesScope(EGameFlagScope::SlotSave) && SaveSystem->GetSlotted().HasFlag(Flag));
+}
+
+bool UGameFlagSubsystem::CheckFlags(const TSet<FGameplayTag>& FlagsToCheck,
+	EGameFlagCheckType CheckType, int32 Scope) const
+{
+	if (Scope == 0)
+	{
+		return false;
+	}
+
+	const auto Has = [this, Scope](const FGameplayTag& Flag)
+	{
+		return HasFlag(Flag, Scope);
+	};
+
+	switch (CheckType)
+	{
+	case EGameFlagCheckType::IncludeAny:
+		return Algo::AnyOf(FlagsToCheck, Has);
+
+	case EGameFlagCheckType::IncludeAll:
+		return Algo::AllOf(FlagsToCheck, Has);
+
+	case EGameFlagCheckType::ExcludeAny:
+		return !Algo::AnyOf(FlagsToCheck, Has);
+
+	case EGameFlagCheckType::ExcludeAll:
+		return !Algo::AllOf(FlagsToCheck, Has);
+	}
+
+	checkNoEntry();
+	return false;
 }
 
 bool UGameFlagSubsystem::ProcessFlagChanged(bool bChanged, FGameplayTag Flag, EGameFlagScope Scope, bool bAdded) const
