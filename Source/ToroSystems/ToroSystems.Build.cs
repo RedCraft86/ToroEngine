@@ -24,6 +24,8 @@ public class ToroSystems : ModuleRules
 			"Json",
 			"ToroCore",
 			"UE5Coro",
+			"SMExtendedRuntime",
+			"SMSystem",
 			"Flow"
 		]);
 
