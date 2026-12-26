@@ -3,6 +3,8 @@
 #pragma once
 
 #include "Editor.h"
+#include "Engine/Blueprint.h"
+#include "Widgets/SBoxPanel.h"
 #include "PropertyHandle.h"
 #include "DetailWidgetRow.h"
 #include "ScopedTransaction.h"
@@ -15,6 +17,7 @@
 #include "IDetailChildrenBuilder.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/Input/SComboButton.h"
+#include "PropertyCustomizationHelpers.h"
 #include "Kismet2/KismetEditorUtilities.h"
 #include "Subsystems/AssetEditorSubsystem.h"
 #include "DetailsPanels/ToroStructCustomization.h"
@@ -123,6 +126,7 @@ class FGameActionListCustomization final : public FToroStructCustomization
 					FClassViewerInitializationOptions Options;
 					Options.Mode = EClassViewerMode::ClassPicker;
 					Options.DisplayMode = EClassViewerDisplayMode::TreeView;
+					Options.NameTypeToDisplay = EClassViewerNameTypeToDisplay::DisplayName;
 					Options.ClassFilters.Add(MakeShared<FGameActionClassFilter>());
 					Options.bShowUnloadedBlueprints = true;
 					Options.bShowNoneOption = false;
@@ -141,7 +145,7 @@ class FGameActionListCustomization final : public FToroStructCustomization
 				PropertyCustomizationHelpers::MakeNewBlueprintButton(
 					FSimpleDelegate::CreateLambda([OnClassPicked]()
 					{
-						const UBlueprint* BP = FKismetEditorUtilities::CreateBlueprintFromClass(
+						UBlueprint* BP = FKismetEditorUtilities::CreateBlueprintFromClass(
 							INVTEXT("New Game Action Blueprint"), UGameActionBase::StaticClass(), TEXT("BP_GameAction")
 						);
 
