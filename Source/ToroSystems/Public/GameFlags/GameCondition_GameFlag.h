@@ -7,20 +7,20 @@
 #include "GameplayTagContainer.h"
 #include "DataTypes/CachedGetter.h"
 #include "GameConditions/GameConditionBase.h"
-#include "GameCondition_Flags.generated.h"
+#include "GameCondition_GameFlag.generated.h"
 
 /**
  * Checks gameplay-tag flags in the game instance resolved from the instigator.
  * The condition fails if the flag subsystem is unavailable or no scopes are selected.
  */
-UCLASS(MinimalAPI, NotBlueprintable, DisplayName = "Game Flags")
-class UGameCondition_Flags final : public UGameConditionBase
+UCLASS(MinimalAPI, NotBlueprintable, DisplayName = "Game Flag")
+class UGameCondition_GameFlag final : public UGameConditionBase
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API UGameCondition_Flags();
+	TOROSYSTEMS_API UGameCondition_GameFlag();
 
 private:
 
