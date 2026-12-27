@@ -33,10 +33,10 @@ public:
 
 	TOROSYSTEMS_API UToroInventoryWidget();
 
-	/** Adds the configured inventory menu to the player's HUD and returns whether it was created. */
+	/** Adds the configured inventory menu to the player's HUD and returns the widget added to screen. */
 	UFUNCTION(BlueprintCallable, Category = UserInterface,
 		DisplayName = "Push Inventory Menu", meta = (WorldContext = ContextObject))
-	static TOROSYSTEMS_API bool Push(const UObject* ContextObject);
+	static TOROSYSTEMS_API UToroInventoryWidget* Push(const UObject* ContextObject);
 
 private:
 

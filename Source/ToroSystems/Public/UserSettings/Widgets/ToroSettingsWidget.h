@@ -45,10 +45,10 @@ public:
 
 	TOROSYSTEMS_API UToroSettingsWidget();
 
-	/** Opens the configured settings menu on the player's HUD. Returns false if it cannot be opened. */
+	/** Opens the configured settings menu on the player's HUD. Returns the widget added to screen. */
 	UFUNCTION(BlueprintCallable, Category = UserInterface,
 		DisplayName = "Push Settings Menu", meta = (WorldContext = ContextObject))
-	static TOROSYSTEMS_API bool Push(const UObject* ContextObject);
+	static TOROSYSTEMS_API UToroSettingsWidget* Push(const UObject* ContextObject);
 
 private:
 

@@ -31,16 +31,16 @@ UToroSettingsWidget::UToroSettingsWidget()
 	MetadataStack->OnChanged().AddUObject(this, &UToroSettingsWidget::OnMetadataChanged);
 }
 
-bool UToroSettingsWidget::Push(const UObject* ContextObject)
+UToroSettingsWidget* UToroSettingsWidget::Push(const UObject* ContextObject)
 {
 	AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
 	if (!IsValid(HUD))
 	{
-		return false;
+		return nullptr;
 	}
 
 	const TSubclassOf<UUserWidget> WidgetClass = UUserInterfaceConfig::Get().MenuWidgets.Get(StaticClass());
-	return IsValid(HUD->AddWidget(WidgetClass.Get(), EToroWidgetLayer::Menu));
+	return Cast<UToroSettingsWidget>(HUD->AddWidget(WidgetClass.Get(), EToroWidgetLayer::Menu));
 }
 
 void UToroSettingsWidget::ClearRows()

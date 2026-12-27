@@ -5,6 +5,7 @@
 #include "UserInterface/UserInterfaceConfig.h"
 #include "UserInterface/ToroPlayerHUD.h"
 #include "GameWorld/ToroWorldSettings.h"
+#include "Utilities/ToroLogging.h"
 #include "CommonButtonBase.h"
 
 UToroPauseWidget::UToroPauseWidget()
@@ -12,16 +13,16 @@ UToroPauseWidget::UToroPauseWidget()
 	bPausesGame = true;
 }
 
-bool UToroPauseWidget::Push(const UObject* ContextObject)
+UToroPauseWidget* UToroPauseWidget::Push(const UObject* ContextObject)
 {
 	AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
 	if (!IsValid(HUD))
 	{
-		return false;
+		return nullptr;
 	}
 
 	const TSubclassOf<UUserWidget> WidgetClass = UUserInterfaceConfig::Get().MenuWidgets.Get(StaticClass());
-	return IsValid(HUD->AddWidget(WidgetClass.Get(), EToroWidgetLayer::Menu));
+	return Cast<UToroPauseWidget>(HUD->AddWidget(WidgetClass.Get(), EToroWidgetLayer::Menu));
 }
 
 void UToroPauseWidget::HandleResume()
@@ -48,6 +49,12 @@ void UToroPauseWidget::HandleReload()
 
 void UToroPauseWidget::HandleMainMenu()
 {
+	if (MainMenuLevel.IsNull())
+	{
+		TORO_LOG(Warning, TEXT("Cannot return to the main menu because MainMenuLevel is unset."));
+		return;
+	}
+
 	if (AToroWorldSettings::IsWorldType(this, WorldTypeTags::Gameplay))
 	{
 		UToroDialogWidget::Create(this,

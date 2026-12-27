@@ -30,16 +30,16 @@ UToroInventoryWidget::UToroInventoryWidget()
 	};
 }
 
-bool UToroInventoryWidget::Push(const UObject* ContextObject)
+UToroInventoryWidget* UToroInventoryWidget::Push(const UObject* ContextObject)
 {
 	AToroPlayerHUD* HUD = AToroPlayerHUD::Get(ContextObject);
 	if (!IsValid(HUD))
 	{
-		return false;
+		return nullptr;
 	}
 
 	UClass* MenuClass = UUserInterfaceConfig::Get().MenuWidgets.Get(StaticClass());
-	return IsValid(HUD->AddWidget(MenuClass, EToroWidgetLayer::Menu));
+	return Cast<UToroInventoryWidget>(HUD->AddWidget(MenuClass, EToroWidgetLayer::Menu));
 }
 
 void UToroInventoryWidget::OnFilterPicked(FString, ESelectInfo::Type SelectType)

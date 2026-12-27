@@ -9,7 +9,7 @@
 class UTextBlock;
 class UCommonButtonBase;
 
-UCLASS(MinimalAPI, Abstract, NotBlueprintable, BlueprintType, HideDropdown)
+UCLASS(MinimalAPI, Abstract, NotBlueprintable, BlueprintType, HideDropdown, Hidden)
 class UToroGameMenuWidget : public UToroMenuWidget
 {
 	GENERATED_BODY()
