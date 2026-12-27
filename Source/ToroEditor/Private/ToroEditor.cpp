@@ -15,6 +15,7 @@
 #include "ToolbarButtons/Main/TBValidateLevel.h"
 
 #include "MovieTrack/ToroMovieTrackEditor.h"
+#include "MovieTrack/SubtitleMovieTrackEditor.h"
 
 #include "Visualizers/ToroComponentVisualizer.h"
 
@@ -49,6 +50,8 @@ void FToroEditorModule::StartupModule()
 	FToroToolbarButton::Register<FTBValidateAsset>();
 	FToroToolbarButton::Register<FTBRestartEditor>();
 	FToroToolbarButton::Register<FTBValidateLevel>();
+
+	FToroMovieTrackEditor::Register<FSubtitleMovieTrackEditor>();
 
 	FToroStructCustomization::Register<FToroInlineStructCustomization, FInlineFloatCurve>();
 	FToroStructCustomization::Register<FToroInlineStructCustomization, FInlineVectorCurve>();
