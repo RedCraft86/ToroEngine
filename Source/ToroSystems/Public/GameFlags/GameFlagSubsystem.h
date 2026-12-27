@@ -39,11 +39,13 @@ public:
 
 	/** Adds a flag in one scope. For Session, the calling object owns the request. */
 	UFUNCTION(BlueprintCallable, Category = GameFlags, meta = (DefaultToSelf = Context))
-	static bool AddGameFlag(const UObject* Context, FGameplayTag Flag, EGameFlagScope Scope);
+	static bool AddGameFlag(const UObject* Context, FGameplayTag Flag,
+		EGameFlagScope Scope = EGameFlagScope::Session);
 
 	/** Clears a flag in one scope. For Session, releases the calling object's request. */
 	UFUNCTION(BlueprintCallable, Category = GameFlags, meta = (DefaultToSelf = Context))
-	static bool ClearGameFlag(const UObject* Context, FGameplayTag Flag, EGameFlagScope Scope);
+	static bool ClearGameFlag(const UObject* Context, FGameplayTag Flag,
+		EGameFlagScope Scope = EGameFlagScope::Session);
 
 	/** Returns whether any selected scope holds the flag. Defaults to all scopes. */
 	UFUNCTION(BlueprintPure, Category = GameFlags, meta = (WorldContext = Context))
@@ -55,16 +57,17 @@ public:
 	 * Returns false if the subsystem is unavailable or no scopes are selected.
 	 */
 	UFUNCTION(BlueprintPure, Category = GameFlags, meta = (WorldContext = Context))
-	static bool CheckGameFlags(const UObject* Context, const TSet<FGameplayTag>& FlagsToCheck, EGameFlagCheckType CheckType,
+	static bool CheckGameFlags(const UObject* Context,
+		const TSet<FGameplayTag>& FlagsToCheck, EGameFlagCheckType CheckType,
 		UPARAM(meta = (Bitmask, BitmaskEnum = "/Script/ToroSystems.EGameFlagScope")) int32 Scope = 7);
 
 	/** Adds a flag in a scope. Session requires a live Owner. Returns true if a flag or owner request was added. */
 	UFUNCTION(BlueprintCallable, Category = GameFlags, meta = (DefaultToSelf = Owner))
-	bool AddFlag(FGameplayTag Flag, EGameFlagScope Scope, const UObject* Owner = nullptr);
+	bool AddFlag(FGameplayTag Flag, EGameFlagScope Scope = EGameFlagScope::Session, const UObject* Owner = nullptr);
 
 	/** Clears a flag in a scope. Session requires a live Owner. Returns true if a flag or owner request was removed. */
 	UFUNCTION(BlueprintCallable, Category = GameFlags, meta = (DefaultToSelf = Owner))
-	bool ClearFlag(FGameplayTag Flag, EGameFlagScope Scope, const UObject* Owner = nullptr);
+	bool ClearFlag(FGameplayTag Flag, EGameFlagScope Scope = EGameFlagScope::Session, const UObject* Owner = nullptr);
 
 	/** Returns whether any selected scope holds the flag. An empty mask matches nothing. */
 	UFUNCTION(BlueprintPure, Category = GameFlags)
