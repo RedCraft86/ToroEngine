@@ -27,6 +27,8 @@ public class ToroEditor : ModuleRules
 			"DeveloperSettings",
 			"StructUtilsEditor",
 			"GameplayTagsEditor",
+			"MovieScene",
+			"Sequencer",
 			"ToroCore",
 			"ToroSystems",
 			"AsyncMessageSystem"

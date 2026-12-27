@@ -14,6 +14,8 @@
 #include "ToolbarButtons/Main/TBRestartEditor.h"
 #include "ToolbarButtons/Main/TBValidateLevel.h"
 
+#include "MovieTrack/ToroMovieTrackEditor.h"
+
 #include "Visualizers/ToroComponentVisualizer.h"
 
 #include "DetailsPanels/ToroStructCustomization.h"
@@ -78,6 +80,7 @@ void FToroEditorModule::ShutdownModule()
 	FToroClassCustomization::UnregisterAll();
 	FToroStructCustomization::UnregisterAll();
 	FToroComponentVisualizer::UnregisterAll();
+	FToroMovieTrackEditor::UnregisterAll();
 	FToroToolbarButton::UnregisterAll();
 	FToroSlateStyle::UnregisterAll();
 }
