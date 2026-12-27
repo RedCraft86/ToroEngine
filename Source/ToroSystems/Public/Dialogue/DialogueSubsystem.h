@@ -43,29 +43,6 @@ struct FDialoguePrompt
 	FGuid ContinueId;
 };
 
-/** Result of an attempt to open a dialogue. */
-UENUM(BlueprintType)
-enum class EDialogueResultType : uint8
-{
-	/** The first prompt is ready. */
-	Success,
-
-	/** The context has no dialogue subsystem. */
-	InvalidContext,
-
-	/** The dialogue widget could not be added to the HUD. */
-	InvalidWidget,
-
-	/** The requested graph class is missing or abstract. */
-	InvalidDialogue,
-
-	/** The graph failed to start and present a prompt. */
-	StateMachineError,
-
-	/** A dialogue is already open in this world. */
-	DialoguePlaying
-};
-
 /**
  * Runs one dialogue graph at a time in a game world.
  * Publishes prompts for the UI and records closed dialogues in the active slot's save data.
@@ -83,12 +60,10 @@ public:
 	DECLARE_EVENT_OneParam(UDialogueSubsystem, FOnDialoguePromptChanged, const FDialoguePrompt&);
 	DECLARE_EVENT(UDialogueSubsystem, FOnDialogueClosed);
 
-	TOROSYSTEMS_API UDialogueSubsystem();
-
 	/** Opens the dialogue UI and starts an instance of the supplied graph class. */
 	UFUNCTION(BlueprintCallable, Category = Dialogues,
 		DisplayName = "Start Dialogue", meta = (WorldContext = ContextObject))
-	static TOROSYSTEMS_API EDialogueResultType Start(const UObject* ContextObject,
+	static TOROSYSTEMS_API bool Start(const UObject* ContextObject,
 		UPARAM(meta = (AllowAbstract = false)) TSubclassOf<UDialogueGraph> Dialogue);
 
 	/** Returns whether a dialogue of this class has been closed in the current save slot. */
@@ -141,7 +116,7 @@ private:
 	UFUNCTION()
 	void OnDialogueEnded(USMInstance* Instance);
 	void PresentNode(const UDialogueNodeBase* Node);
-	EDialogueResultType OpenDialogue(TSubclassOf<UDialogueGraph> Dialogue);
+	bool OpenDialogue(TSubclassOf<UDialogueGraph> Dialogue);
 
 	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;

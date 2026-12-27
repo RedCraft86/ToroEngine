@@ -16,46 +16,33 @@ UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_SaveIdentity, "Misc.Dialogues")
 
 FToroIdentity UDialogueSubsystem::SaveIdentity = { TAG_SaveIdentity.GetTag(), true };
 
-UDialogueSubsystem::UDialogueSubsystem()
+bool UDialogueSubsystem::Start(const UObject* ContextObject, TSubclassOf<UDialogueGraph> Dialogue)
 {
-}
-
-EDialogueResultType UDialogueSubsystem::Start(const UObject* ContextObject, TSubclassOf<UDialogueGraph> Dialogue)
-{
-	const UWorld* World = ToroEngine::GetWorld(ContextObject);
-	if (!IsValid(World))
-	{
-		return EDialogueResultType::InvalidContext;
-	}
-
-	UDialogueSubsystem* Subsystem = World->GetSubsystem<UDialogueSubsystem>();
-	if (!IsValid(Subsystem))
-	{
-		return EDialogueResultType::InvalidContext;
-	}
-
-	if (IsValid(Subsystem->StateMachine))
-	{
-		return EDialogueResultType::DialoguePlaying;
-	}
 	if (!IsValid(Dialogue) || Dialogue->HasAnyClassFlags(CLASS_Abstract))
 	{
-		return EDialogueResultType::InvalidDialogue;
+		return false;
+	}
+
+	const UWorld* World = ToroEngine::GetWorld(ContextObject);
+	UDialogueSubsystem* Subsystem = IsValid(World) ? World->GetSubsystem<UDialogueSubsystem>() : nullptr;
+	if (!IsValid(Subsystem) || IsValid(Subsystem->StateMachine))
+	{
+		return false;
 	}
 
 	UToroDialogueWidget* Widget = UToroDialogueWidget::Push(World);
 	if (!IsValid(Widget))
 	{
-		return EDialogueResultType::InvalidWidget;
+		return false;
 	}
 
-	const EDialogueResultType Result = Subsystem->OpenDialogue(Dialogue);
-	if (Result != EDialogueResultType::Success)
+	if (!Subsystem->OpenDialogue(Dialogue))
 	{
 		Widget->DeactivateWidget();
+		return false;
 	}
 
-	return Result;
+	return true;
 }
 
 bool UDialogueSubsystem::IsDialogueSeen(TSubclassOf<UDialogueGraph> Dialogue) const
@@ -193,17 +180,17 @@ void UDialogueSubsystem::PresentNode(const UDialogueNodeBase* Node)
 	OnPromptChangedEvent.Broadcast(CurrentPrompt);
 }
 
-EDialogueResultType UDialogueSubsystem::OpenDialogue(TSubclassOf<UDialogueGraph> Dialogue)
+bool UDialogueSubsystem::OpenDialogue(TSubclassOf<UDialogueGraph> Dialogue)
 {
 	if (IsValid(StateMachine))
 	{
-		return EDialogueResultType::DialoguePlaying;
+		return false;
 	}
 
 	StateMachine = NewObject<UDialogueGraph>(this, Dialogue);
 	if (!StateMachine)
 	{
-		return EDialogueResultType::StateMachineError;
+		return false;
 	}
 
 	StateMachine->SetStopOnEndState(false);
@@ -224,10 +211,10 @@ EDialogueResultType UDialogueSubsystem::OpenDialogue(TSubclassOf<UDialogueGraph>
 		PendingTransition.Invalidate();
 		ChoicesTaken.Empty();
 
-		return EDialogueResultType::StateMachineError;
+		return false;
 	}
 
-	return EDialogueResultType::Success;
+	return true;
 }
 
 void UDialogueSubsystem::OnWorldBeginPlay(UWorld& InWorld)
