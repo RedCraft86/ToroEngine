@@ -13,7 +13,7 @@ namespace ToroEngine::UI::Palette
 	inline constexpr FLinearColor Border    = FColor(80, 81, 84);
 	inline constexpr FLinearColor Primary   = FColor(228, 227, 224);
 	inline constexpr FLinearColor Secondary = FColor(173, 173, 176);
-	inline constexpr FLinearColor Accent    = FColor(221, 195, 111);
+	inline constexpr FLinearColor Accent    = FColor(200, 200, 100);
 	inline constexpr FLinearColor Danger    = FColor(227, 107, 107);
 
 	inline const TMap<FName, FColor> ColorMap = {
