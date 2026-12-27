@@ -51,6 +51,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = Widget)
 	TOROSYSTEMS_API void SkipPrinting();
 
+	/** Returns if the text is currently being revealed. */
+	UFUNCTION(BlueprintPure, Category = Widget)
+	[[nodiscard]] TOROSYSTEMS_API bool IsPrinting() const;
+
 	TOROSYSTEMS_API virtual void SetText(const FText& InText) override;
 
 private:

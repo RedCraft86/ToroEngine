@@ -471,6 +471,11 @@ void UToroRichTextBlock::SkipPrinting()
 	}
 }
 
+bool UToroRichTextBlock::IsPrinting() const
+{
+	return RevealState.IsValid() && RevealState->bPrinting;
+}
+
 void UToroRichTextBlock::SetText(const FText& InText)
 {
 	SkipPrinting();
@@ -488,7 +493,7 @@ void UToroRichTextBlock::StopPrinter()
 
 void UToroRichTextBlock::StartPrinter()
 {
-	if (RevealState && RevealState->bPrinting && !PrintTimer.IsValid() && MyRichTextBlock.IsValid())
+	if (RevealState.IsValid() && RevealState->bPrinting && !PrintTimer.IsValid() && MyRichTextBlock.IsValid())
 	{
 		PrintTimer = MyRichTextBlock->RegisterActiveTimer(0.0f,
 			FWidgetActiveTimerDelegate::CreateUObject(this, &UToroRichTextBlock::OnPrint)
