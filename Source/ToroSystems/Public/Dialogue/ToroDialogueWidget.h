@@ -31,8 +31,6 @@ public:
 	TOROSYSTEMS_API UToroDialogueWidget();
 
 	/** Adds the configured dialogue widget to the HUD, or returns null on failure. */
-	UFUNCTION(BlueprintCallable, Category = UserInterface,
-		DisplayName = "Push Dialogue Menu", meta = (WorldContext = ContextObject))
 	static TOROSYSTEMS_API UToroDialogueWidget* Push(const UObject* ContextObject);
 
 private:
