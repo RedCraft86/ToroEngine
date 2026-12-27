@@ -39,7 +39,7 @@ private:
 
 	/** Seconds before Continue becomes available on prompts without choices. */
 	UPROPERTY(EditDefaultsOnly, Category = Dialogue, meta = (ClampMin = 0.0f))
-	float NextLineDelay = 0.25f;
+	float SkipDelay = 0.2f;
 
 	/** Padding for each generated choice button. */
 	UPROPERTY(EditDefaultsOnly, Category = Dialogue)
@@ -59,7 +59,7 @@ private:
 
 	/** Advances or ends a prompt that has no choices. */
 	UPROPERTY(Transient, meta = (BindWidget))
-	TObjectPtr<UCommonButtonBase> NextLineButton;
+	TObjectPtr<UCommonButtonBase> SkipButton;
 
 	/** Holds the buttons generated for the current choices. */
 	UPROPERTY(Transient, meta = (BindWidget))
@@ -74,7 +74,7 @@ private:
 	TWeakObjectPtr<UDialogueSubsystem> Subsystem;
 	FTimerHandle NextLineTimer;
 
-	void OnNextLine() const;
+	void OnSkipClicked() const;
 	void OnChoice(FGuid ChoicePromptId, FGuid TransitionId) const;
 	void OnDialogueChanged(const FDialoguePrompt& Prompt);
 	void AddChoiceButton(const FText& Label, const FGuid& NodePromptId, const FGuid& TransitionId);

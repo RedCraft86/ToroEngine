@@ -32,10 +32,17 @@ UToroDialogueWidget* UToroDialogueWidget::Push(const UObject* ContextObject)
 	return Cast<UToroDialogueWidget>(HUD->AddWidget(WidgetClass.Get(), EToroWidgetLayer::Menu));
 }
 
-void UToroDialogueWidget::OnNextLine() const
+void UToroDialogueWidget::OnSkipClicked() const
 {
-	if (Subsystem.IsValid() && PromptId.IsValid() && NextLineButton->IsInteractionEnabled())
+	if (LineText->IsPrinting())
 	{
+		LineText->SkipPrinting();
+		return;
+	}
+
+	if (Subsystem.IsValid() && PromptId.IsValid() && SkipButton->IsInteractionEnabled())
+	{
+		SkipButton->SetIsInteractionEnabled(false);
 		Subsystem->SubmitInput(PromptId, ContinueId);
 	}
 }
@@ -52,8 +59,8 @@ void UToroDialogueWidget::OnDialogueChanged(const FDialoguePrompt& Prompt)
 {
 	PromptId = Prompt.Id;
 	ContinueId = Prompt.ContinueId;
-	NextLineButton->SetIsInteractionEnabled(false);
-	NextLineButton->SetVisibility(ESlateVisibility::Hidden);
+	SkipButton->SetIsInteractionEnabled(false);
+	SkipButton->SetVisibility(ESlateVisibility::Hidden);
 	ChoiceContainer->ClearChildren();
 
 	FTimerManager& Timers = GetWorld()->GetTimerManager();
@@ -68,9 +75,9 @@ void UToroDialogueWidget::OnDialogueChanged(const FDialoguePrompt& Prompt)
 
 	if (Prompt.Choices.IsEmpty())
 	{
-		if (NextLineDelay > 0.0f)
+		if (SkipDelay > 0.0f)
 		{
-			Timers.SetTimer(NextLineTimer, this, &UToroDialogueWidget::UnlockNextLine, NextLineDelay, false);
+			Timers.SetTimer(NextLineTimer, this, &UToroDialogueWidget::UnlockNextLine, SkipDelay, false);
 		}
 		else
 		{
@@ -98,8 +105,8 @@ void UToroDialogueWidget::AddChoiceButton(const FText& Label, const FGuid& NodeP
 
 void UToroDialogueWidget::UnlockNextLine() const
 {
-	NextLineButton->SetIsInteractionEnabled(true);
-	NextLineButton->SetVisibility(ESlateVisibility::Visible);
+	SkipButton->SetIsInteractionEnabled(true);
+	SkipButton->SetVisibility(ESlateVisibility::Visible);
 }
 
 void UToroDialogueWidget::NativeOnActivated()
@@ -134,8 +141,8 @@ void UToroDialogueWidget::NativeOnDeactivated()
 	Subsystem.Reset();
 	PromptId.Invalidate();
 	ContinueId.Invalidate();
-	NextLineButton->SetIsInteractionEnabled(false);
-	NextLineButton->SetVisibility(ESlateVisibility::Hidden);
+	SkipButton->SetIsInteractionEnabled(false);
+	SkipButton->SetVisibility(ESlateVisibility::Hidden);
 	ChoiceContainer->ClearChildren();
 	Super::NativeOnDeactivated();
 }
@@ -148,8 +155,8 @@ bool UToroDialogueWidget::NativeOnHandleBackAction()
 void UToroDialogueWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	NextLineButton->OnClicked().RemoveAll(this);
-	NextLineButton->OnClicked().AddUObject(this, &UToroDialogueWidget::OnNextLine);
-	NextLineButton->SetVisibility(ESlateVisibility::Hidden);
-	NextLineButton->SetIsInteractionEnabled(false);
+	SkipButton->OnClicked().RemoveAll(this);
+	SkipButton->OnClicked().AddUObject(this, &UToroDialogueWidget::OnSkipClicked);
+	SkipButton->SetVisibility(ESlateVisibility::Hidden);
+	SkipButton->SetIsInteractionEnabled(false);
 }
