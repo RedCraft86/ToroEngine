@@ -40,5 +40,3 @@ enum class EGameFlagScope : uint8
 	SlotSave	= 1 << 2
 };
 ENUM_CLASS_FLAGS(EGameFlagScope);
-
-// TODO: Add IO as actor behavior
