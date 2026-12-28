@@ -52,7 +52,7 @@ void UToroCutsceneWidget::SkipCutscene(int32 Value)
 	if (bSkipping && CutsceneSystem.IsValid())
 	{
 		CutsceneSystem->SkipCutscene();
-		DeactivateWidget();
+		SkipButton->SetVisibility(ESlateVisibility::Collapsed);
 	}
 }
 
