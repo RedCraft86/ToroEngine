@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "SaveSystem/SaveGameContainers.h"
+#include "SaveSystem/SaveSystemConfig.h"
 #include "Compression/OodleDataCompressionUtil.h"
 #include "Serialization/NameAsStringProxyArchive.h"
 #include "Serialization/JsonSerializer.h"
@@ -220,7 +221,13 @@ namespace
 
 	FString SaveGameDirectory()
 	{
-		static FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames");
+		static FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames")
+#if WITH_EDITOR
+			/ TEXT("Editor");
+#else
+			/ USaveSystemConfig::Get().GetSavePathAppendage();
+#endif
+
 		return Path;
 	}
 
