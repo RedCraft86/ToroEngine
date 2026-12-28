@@ -53,6 +53,9 @@ public:
 	/** Returns the active slot number, or an unset value if no slot is selected. */
 	[[nodiscard]] TOptional<uint8> GetActiveSlot() const;
 
+	/** Returns a read-only version of the flags set. */
+	const TSet<FGameplayTag>& AccessFlags() const { return Flags; }
+
 	/** Adds a valid flag and returns whether the flag set changed. */
 	bool AddFlag(const FGameplayTag& Flag);
 
@@ -105,6 +108,9 @@ public:
 
 	/** JSON field for accumulated play time in seconds. */
 	static inline const FString FIELD_PlayTime = TEXT("TotalPlayed");
+
+	/** Returns a read-only version of the flags set. */
+	const TSet<FGameplayTag>& AccessFlags() const { return Flags; }
 
 	/** Adds a valid flag and returns whether the flag set changed. */
 	bool AddFlag(const FGameplayTag& Flag);
