@@ -2,11 +2,16 @@
 
 #pragma once
 
+#if !WITH_EDITOR
+#include "Templates/UniquePtr.h"
+#include "Serialization/Archive.h"
+#endif
 #include "Engine/GameInstance.h"
 #include "ToroGameInstance.generated.h"
 
 /**
- * Base game instance for the ToroEngine framework.
+ * Loads global save data at startup and forwards world lifecycle events to Blueprint.
+ * Standalone builds use an instance lock to prevent concurrent access to save data.
  */
 UCLASS(Blueprintable, BlueprintType)
 class TOROSYSTEMS_API UToroGameInstance : public UGameInstance
@@ -37,22 +42,31 @@ public:
 		return Cast<T>(GetGameInstance(Context, T::StaticClass()));
 	}
 
+	/** Relaunches the game with the current command line and exits this process. In PIE, ends the play session. */
 	UFUNCTION(BlueprintCallable, Category = GameInstance)
 	void RestartGame();
 
+	/** Fires when a Toro world begins play, after user settings initialization. */
 	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Begin Play")
 	void ReceiveWorldBeginPlay();
 
+	/** Fires each Toro world tick with the delta in seconds and the world's pause state. */
 	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Tick")
 	void ReceiveWorldTick(float DeltaTime, bool bGamePaused);
 
+	/** Fires when a Toro world ends play. */
 	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World End Play")
 	void ReceiveWorldEndPlay();
 
 protected:
 
+	/** Called by Toro world settings when the world begins play. */
 	virtual void WorldBeginPlay();
+
+	/** Called by Toro world settings with the tick delta in seconds and the current pause state. */
 	virtual void WorldTick(float DeltaTime, bool bGamePaused);
+
+	/** Called by Toro world settings when the world ends play. */
 	virtual void WorldEndPlay();
 
 	virtual void Init() override;
@@ -60,7 +74,7 @@ protected:
 
 #if !WITH_EDITOR
 private:
-	class TUniquePtr<FArchive> InstanceLock;
+	TUniquePtr<FArchive> InstanceLock;
 	bool CreateInstanceLock();
 	void ClearInstanceLock();
 #endif

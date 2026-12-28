@@ -10,7 +10,6 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformProcess.h"
 #include "HAL/PlatformApplicationMisc.h"
-#include "Serialization/Archive.h"
 #include "ShaderPipelineCache.h"
 #include "Misc/MessageDialog.h"
 #include "Misc/CommandLine.h"
@@ -125,8 +124,8 @@ void UToroGameInstance::Init()
 			EAppMsgCategory::Warning,
 			EAppMsgType::Ok,
 			INVTEXT(
-				"Another instance of the game is already running, close that instance first to run. "
-				"Running multiple instances at the same time will cause issues such as save corruption."
+				"The game could not acquire its instance lock. Close any other running instance "
+				"and make sure the Saved directory is writable, then try again."
 			),
 			FText::Format(INVTEXT("Cannot start {0}"), FText::FromString(FApp::GetProjectName()))
 		);
@@ -148,10 +147,10 @@ void UToroGameInstance::Init()
 
 void UToroGameInstance::Shutdown()
 {
+	Super::Shutdown();
 #if !WITH_EDITOR
 	ClearInstanceLock();
 #endif
-	Super::Shutdown();
 }
 
 #if !WITH_EDITOR

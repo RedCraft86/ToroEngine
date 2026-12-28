@@ -6,6 +6,9 @@
 #include "Interfaces/Interface_PostProcessVolume.h"
 #include "WorldPostProcess.generated.h"
 
+/**
+ * Low priority post process component used to define the game world's baseline settings.
+ */
 UCLASS(MinimalAPI, NotBlueprintable, BlueprintType, Within = ToroWorldSettings, HideCategories = (
 	ComponentTick, Tags, AssetUserData, Replication, ComponentReplication,
 	Activation, Variable, Navigation, Cooking, "Components|Activation"))
