@@ -32,7 +32,7 @@ public:
 		return AutoWorlds;
 	}
 
-private:
+protected:
 
 	/** HUD layer this widget joins when added automatically. */
 	UPROPERTY(EditAnywhere, Category = Widgets, meta = (ValidEnumValues = "Gameplay,Overlay"))

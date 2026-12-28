@@ -18,6 +18,7 @@ UToroNoticeWidget::UToroNoticeWidget()
 	, BorderStyle(UToroBorderStyleTextShadow::StaticClass())
 	, TextBorderPadding(15.0f, 15.0f)
 {
+	AutoLayer = EToroWidgetLayer::Overlay;
 }
 
 bool UToroNoticeWidget::AddNotice(const UObject* ContextObject, const FText& Text,

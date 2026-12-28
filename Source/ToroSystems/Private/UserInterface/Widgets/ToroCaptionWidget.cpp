@@ -59,6 +59,7 @@ UToroCaptionWidget::UToroCaptionWidget()
 	, BorderStyle(UToroBorderStyleHud::StaticClass())
 	, TextBorderPadding(2.0f, 2.0f)
 {
+	AutoLayer = EToroWidgetLayer::Overlay;
 }
 
 bool UToroCaptionWidget::AddCaption(const UObject* ContextObject,
