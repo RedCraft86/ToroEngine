@@ -46,7 +46,12 @@ bool UCutsceneSubsystem::IsActive(const UObject* ContextObject)
 
 bool UCutsceneSubsystem::IsSkippable() const
 {
-	const ULevelSequencePlayer* Player = CutsceneActor.IsValid() ? CutsceneActor->GetSequencePlayer() : nullptr;
+	if (!CutsceneActor.IsValid() || CutsceneActor->ActorHasTag(TEXT("NonSkippable")))
+	{
+		return false;
+	}
+
+	const ULevelSequencePlayer* Player = CutsceneActor->GetSequencePlayer();
 	return IsValid(Player) && Player->IsPlaying()
 		&& Player->GetEndTime().AsSeconds() - Player->GetCurrentTime().AsSeconds() > 2.0;
 }
