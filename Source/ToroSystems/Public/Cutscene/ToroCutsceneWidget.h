@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include "UObject/WeakObjectPtrTemplates.h"
 #include "UserInterface/Bases/ToroMenuWidget.h"
 #include "ToroCutsceneWidget.generated.h"
 
@@ -9,6 +10,10 @@ class UCommonButtonBase;
 class UToroRichTextBlock;
 class UCutsceneSubsystem;
 
+/**
+ * Displays subtitles for the active cutscene and offers a skip confirmation
+ * while the sequence is skippable.
+ */
 UCLASS(MinimalAPI, Abstract, Blueprintable, BlueprintType)
 class UToroCutsceneWidget final : public UToroMenuWidget
 {
@@ -18,16 +23,20 @@ public:
 
 	TOROSYSTEMS_API UToroCutsceneWidget();
 
+	/** Adds the configured cutscene widget to the HUD, or returns null on failure. */
 	static TOROSYSTEMS_API UToroCutsceneWidget* Push(const UObject* ContextObject);
 
 private:
 
+	/** Opens the skip confirmation when the active cutscene can be skipped. */
 	UPROPERTY(Transient, meta = (BindWidget))
 	TObjectPtr<UCommonButtonBase> SkipButton;
 
+	/** Displays the current subtitle as rich text. */
 	UPROPERTY(Transient, meta = (BindWidget))
 	TObjectPtr<UToroRichTextBlock> SubtitleText;
 
+	/** Holds the subtitle display and collapses when the subtitle is blank. */
 	UPROPERTY(Transient, meta = (BindWidget))
 	TObjectPtr<UWidget> SubtitleWrapper;
 
@@ -43,4 +52,5 @@ private:
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
 	virtual bool NativeOnHandleBackAction() override;
 	virtual void NativeOnDeactivated() override;
+	virtual void NativeOnActivated() override;
 };

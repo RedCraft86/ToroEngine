@@ -67,13 +67,6 @@ void UToroCutsceneWidget::OnSubtitlesChanged(const FText& Text) const
 void UToroCutsceneWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	const UWorld* World = GetWorld();
-	CutsceneSystem = IsValid(World) ? World->GetSubsystem<UCutsceneSubsystem>() : nullptr;
-
-	OnSubtitlesChanged(FText::GetEmpty());
-	CutsceneSystem->OnSubtitlesChanged().RemoveAll(this);
-	CutsceneSystem->OnSubtitlesChanged().AddUObject(this, &UToroCutsceneWidget::OnSubtitlesChanged);
-
 	SkipButton->OnClicked().RemoveAll(this);
 	SkipButton->OnClicked().AddUObject(this, &UToroCutsceneWidget::RequestSkipCutscene);
 }
@@ -108,4 +101,18 @@ void UToroCutsceneWidget::NativeOnDeactivated()
 	}
 	OnSubtitlesChanged(FText::GetEmpty());
 	Super::NativeOnDeactivated();
+}
+
+void UToroCutsceneWidget::NativeOnActivated()
+{
+	Super::NativeOnActivated();
+	const UWorld* World = GetWorld();
+	CutsceneSystem = IsValid(World) ? World->GetSubsystem<UCutsceneSubsystem>() : nullptr;
+
+	OnSubtitlesChanged(FText::GetEmpty());
+	if (CutsceneSystem.IsValid())
+	{
+		CutsceneSystem->OnSubtitlesChanged().RemoveAll(this);
+		CutsceneSystem->OnSubtitlesChanged().AddUObject(this, &UToroCutsceneWidget::OnSubtitlesChanged);
+	}
 }

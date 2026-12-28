@@ -6,6 +6,7 @@
 #include "Utilities/ToroUtilities.h"
 #include "LevelSequencePlayer.h"
 #include "LevelSequenceActor.h"
+#include "Engine/World.h"
 
 bool UCutsceneSubsystem::Start(const ALevelSequenceActor* Target)
 {
@@ -27,13 +28,14 @@ bool UCutsceneSubsystem::Start(const ALevelSequenceActor* Target)
 		return false;
 	}
 
+	Subsystem->CutsceneWidget = Widget;
 	if (!Subsystem->StartCutscene(Target))
 	{
+		Subsystem->CutsceneWidget.Reset();
 		Widget->DeactivateWidget();
 		return false;
 	}
 
-	Subsystem->CutsceneWidget = Widget;
 	return true;
 }
 
@@ -76,24 +78,32 @@ bool UCutsceneSubsystem::StartCutscene(const ALevelSequenceActor* Target)
 		return false;
 	}
 
-	CutsceneActor = Target;
-	if (ULevelSequencePlayer* Player = CutsceneActor->GetSequencePlayer())
+	ULevelSequencePlayer* Player = Target->GetSequencePlayer();
+	if (!IsValid(Player) || Player->GetEndTime().AsSeconds() - Player->GetStartTime().AsSeconds() < 5.0)
 	{
-		Player->OnNativeFinished.BindUObject(this, &UCutsceneSubsystem::OnSequenceEnded);
-		if (Player->GetEndTime().AsSeconds() - Player->GetStartTime().AsSeconds() < 5.0f)
-		{
-			return false;
-		}
-
-		Player->Play();
-		if (Player->IsPlaying())
-		{
-			OnCutsceneStartedEvent.Broadcast();
-			return true;
-		}
+		return false;
 	}
 
-	return false;
+	CutsceneActor = Target;
+	Player->OnStop.AddDynamic(this, &UCutsceneSubsystem::OnSequenceEnded);
+	Player->OnFinished.AddDynamic(this, &UCutsceneSubsystem::OnSequenceEnded);
+	Player->Play();
+
+	if (CutsceneActor.Get() != Target)
+	{
+		return false;
+	}
+
+	if (!Player->IsPlaying())
+	{
+		Player->OnStop.RemoveDynamic(this, &UCutsceneSubsystem::OnSequenceEnded);
+		Player->OnFinished.RemoveDynamic(this, &UCutsceneSubsystem::OnSequenceEnded);
+		CutsceneActor.Reset();
+		return false;
+	}
+
+	OnCutsceneStartedEvent.Broadcast();
+	return true;
 }
 
 void UCutsceneSubsystem::PushSubtitle(const USubtitleMovieSection* InSection)
@@ -118,18 +128,28 @@ void UCutsceneSubsystem::PullSubtitle(const USubtitleMovieSection* InSection)
 
 void UCutsceneSubsystem::OnSequenceEnded()
 {
+	if (!CutsceneActor.IsValid())
+	{
+		return;
+	}
+
 	if (ULevelSequencePlayer* Player = CutsceneActor->GetSequencePlayer())
 	{
-		Player->OnNativeFinished.Unbind();
+		Player->OnStop.RemoveDynamic(this, &UCutsceneSubsystem::OnSequenceEnded);
+		Player->OnFinished.RemoveDynamic(this, &UCutsceneSubsystem::OnSequenceEnded);
 	}
+
+	const TWeakObjectPtr<UToroCutsceneWidget> EndingWidget = CutsceneWidget;
 	CutsceneActor.Reset();
-
-	if (CutsceneWidget.IsValid())
-	{
-		CutsceneWidget->DeactivateWidget();
-	}
 	CutsceneWidget.Reset();
+	SubtitleSection.Reset();
 
+	if (UToroCutsceneWidget* Widget = EndingWidget.Get())
+	{
+		Widget->DeactivateWidget();
+	}
+
+	OnSubtitlesChangedEvent.Broadcast(FText::GetEmpty());
 	OnCutsceneEndedEvent.Broadcast();
 }
 
