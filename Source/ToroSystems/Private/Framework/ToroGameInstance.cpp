@@ -46,3 +46,13 @@ void UToroGameInstance::WorldEndPlay()
 {
 	ReceiveWorldEndPlay();
 }
+
+void UToroGameInstance::Init()
+{
+	Super::Init();
+
+	if (const USaveGameSubsystem* SaveSystem = USaveGameSubsystem::Get(this))
+	{
+		SaveSystem->LoadGlobal();
+	}
+}

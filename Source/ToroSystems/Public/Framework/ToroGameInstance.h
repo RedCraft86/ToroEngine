@@ -51,4 +51,6 @@ protected:
 	virtual void WorldBeginPlay();
 	virtual void WorldTick(float DeltaTime, bool bGamePaused);
 	virtual void WorldEndPlay();
+
+	virtual void Init() override;
 };
