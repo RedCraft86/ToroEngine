@@ -37,6 +37,9 @@ public:
 		return Cast<T>(GetGameInstance(Context, T::StaticClass()));
 	}
 
+	UFUNCTION(BlueprintCallable, Category = GameInstance)
+	void RestartGame();
+
 	UFUNCTION(BlueprintImplementableEvent, DisplayName = "World Begin Play")
 	void ReceiveWorldBeginPlay();
 

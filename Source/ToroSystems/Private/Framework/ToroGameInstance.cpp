@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "Framework/ToroGameInstance.h"
+#include "SaveSystem/SaveGameSubsystem.h"
 #include "UserSettings/UserSettingsManager.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
@@ -49,6 +50,47 @@ UToroGameInstance* UToroGameInstance::GetGameInstance(
 	}
 
 	return FoundObj;
+}
+
+void UToroGameInstance::RestartGame()
+{
+#if WITH_EDITOR
+	if (GEditor && GIsPlayInEditorWorld)
+	{
+		GEditor->RequestEndPlayMap();
+	}
+#else
+	ClearInstanceLock();
+	FPlatformApplicationMisc::RequestMinimize();
+
+	FProcHandle NewProc = FPlatformProcess::CreateProc(
+		FPlatformProcess::ExecutablePath(),
+		FCommandLine::Get(),
+		true,   // Detached
+		false,  // Hidden
+		false,  // Really hidden
+		nullptr,
+		0,
+		nullptr,
+		nullptr
+	);
+
+	if (!NewProc.IsValid())
+	{
+		FMessageDialog::Open(
+			EAppMsgCategory::Error,
+			EAppMsgType::Ok,
+			INVTEXT("Game failed to automatically restart, you will need to manually relaunch the executable."),
+			FText::Format(INVTEXT("Cannot restart {0}"), FText::FromString(FApp::GetProjectName()))
+		);
+	}
+	else
+	{
+		FPlatformProcess::CloseProc(NewProc);
+	}
+
+	FPlatformMisc::RequestExit(false);
+#endif
 }
 
 void UToroGameInstance::WorldBeginPlay()
