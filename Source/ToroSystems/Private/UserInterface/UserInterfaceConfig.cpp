@@ -18,6 +18,7 @@
 #include "UserInterface/Bases/ToroAutoWidget.h"
 #include "UserInterface/Widgets/ToroNoticeWidget.h"
 #include "UserInterface/Widgets/ToroCaptionWidget.h"
+#include "UserInterface/Widgets/ToroFrameRateWidget.h"
 
 #define NATIVE_MENU_WIDGET(Class, Path) \
 	MenuWidgets.Add(Class::StaticClass(), FSoftClassPath(TEXT(Path)))
@@ -44,6 +45,7 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 
 	NATIVE_AUTO_WIDGET(UToroNoticeWidget, "/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
 	NATIVE_AUTO_WIDGET(UToroCaptionWidget, "/ToroEngine/Widgets/WBP_ToroCaptionWidget.WBP_ToroCaptionWidget_C");
+	NATIVE_AUTO_WIDGET(UToroFrameRateWidget, "/ToroEngine/Widgets/WBP_ToroFrameRateWidget.WBP_ToroFrameRateWidget_C");
 
 	NATIVE_FONT_TYPE(roboto, "/Engine/EngineFonts/Roboto.Roboto");
 	NATIVE_FONT_TYPE(droid_sans_mono, "/Engine/EngineFonts/DroidSansMono.DroidSansMono");
