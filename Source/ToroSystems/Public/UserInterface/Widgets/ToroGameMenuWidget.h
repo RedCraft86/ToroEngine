@@ -20,9 +20,13 @@ protected:
 	TObjectPtr<UCommonButtonBase> SettingsButton;
 
 	UPROPERTY(Transient, meta = (BindWidget))
+	TObjectPtr<UCommonButtonBase> TutorialsButton;
+
+	UPROPERTY(Transient, meta = (BindWidget))
 	TObjectPtr<UTextBlock> VersionText;
 
 	void HandleSettings() const;
+	void HandleTutorials() const;
 	UE5Coro::TCoroutine<> TransitionToLevel(TSoftObjectPtr<UWorld> Map) const;
 
 	virtual void NativeConstruct() override;

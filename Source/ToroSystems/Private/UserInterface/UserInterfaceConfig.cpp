@@ -14,6 +14,7 @@
 #include "Inventory/Widgets/ToroInventoryWidget.h"
 #include "Dialogue/ToroDialogueWidget.h"
 #include "Cutscene/ToroCutsceneWidget.h"
+#include "Tutorials/ToroTutorialWidget.h"
 #include "UserInterface/Bases/ToroAutoWidget.h"
 #include "UserInterface/Widgets/ToroNoticeWidget.h"
 #include "UserInterface/Widgets/ToroCaptionWidget.h"
@@ -39,6 +40,7 @@ UUserInterfaceConfig::UUserInterfaceConfig()
 	NATIVE_MENU_WIDGET(UToroInventoryWidget, "/ToroEngine/Widgets/WBP_ToroInventoryWidget.WBP_ToroInventoryWidget_C");
 	NATIVE_MENU_WIDGET(UToroDialogueWidget, "/ToroEngine/Widgets/WBP_ToroDialogueWidget.WBP_ToroDialogueWidget_C");
 	NATIVE_MENU_WIDGET(UToroCutsceneWidget, "/ToroEngine/Widgets/WBP_ToroCutsceneWidget.WBP_ToroCutsceneWidget_C");
+	NATIVE_MENU_WIDGET(UToroTutorialWidget, "/ToroEngine/Widgets/WBP_ToroTutorialWidget.WBP_ToroTutorialWidget_C");
 
 	NATIVE_AUTO_WIDGET(UToroNoticeWidget, "/ToroEngine/Widgets/WBP_ToroNoticeWidget.WBP_ToroNoticeWidget_C");
 	NATIVE_AUTO_WIDGET(UToroCaptionWidget, "/ToroEngine/Widgets/WBP_ToroCaptionWidget.WBP_ToroCaptionWidget_C");

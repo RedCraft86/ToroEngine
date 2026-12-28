@@ -2,6 +2,7 @@
 
 #include "UserInterface/Widgets/ToroGameMenuWidget.h"
 #include "UserSettings/Widgets/ToroSettingsWidget.h"
+#include "Tutorials/ToroTutorialWidget.h"
 #include "Libraries/ToroWorldLibrary.h"
 #include "Kismet/GameplayStatics.h"
 #include "GeneralProjectSettings.h"
@@ -11,6 +12,11 @@
 void UToroGameMenuWidget::HandleSettings() const
 {
 	UToroSettingsWidget::Push(this);
+}
+
+void UToroGameMenuWidget::HandleTutorials() const
+{
+	UToroTutorialWidget::Push(this);
 }
 
 UE5Coro::TCoroutine<> UToroGameMenuWidget::TransitionToLevel(TSoftObjectPtr<UWorld> Map) const
@@ -52,4 +58,7 @@ void UToroGameMenuWidget::NativeConstruct()
 
 	SettingsButton->OnClicked().RemoveAll(this);
 	SettingsButton->OnClicked().AddUObject(this, &UToroGameMenuWidget::HandleSettings);
+
+	TutorialsButton->OnClicked().RemoveAll(this);
+	TutorialsButton->OnClicked().AddUObject(this, &UToroGameMenuWidget::HandleTutorials);
 }
