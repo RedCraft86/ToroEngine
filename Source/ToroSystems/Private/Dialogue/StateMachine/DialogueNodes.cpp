@@ -3,9 +3,8 @@
 #include "Dialogue/StateMachine/DialogueNodes.h"
 #include "Dialogue/StateMachine/DialogueGraph.h"
 #include "Dialogue/DialogueSubsystem.h"
-#include "DataAssets/ToroDatabaseSubsystem.h"
-#include "Character/ToroCharacterDatabase.h"
-#include "Character/ToroCharacterTags.h"
+#include "Character/CharacterDatabase.h"
+#include "Character/CharacterTags.h"
 #include "SMTransitionInstance.h"
 #if WITH_EDITOR
 #include "UserInterface/Styles/ToroRichTextDecorator.h"
@@ -41,17 +40,14 @@ UDialogueNodeBase::UDialogueNodeBase()
 
 FText UDialogueNodeBase::GetSpeakerName() const
 {
-	if (!ToroCharacterTags::IsValid(Speaker))
+	if (!CharacterTags::IsValid(Speaker))
 	{
 		return INVTEXT("<Missing Speaker>");
 	}
 
-	if (UToroDatabaseSubsystem* Database = UToroDatabaseSubsystem::Get(GetContext()))
+	if (const FToroCharacterEntry* CharInfo = FToroCharacterEntry::Get(GetContext(), Speaker))
 	{
-		if (const FToroCharacterEntry* CharInfo = Database->GetData<FToroCharacterEntry>(Speaker))
-		{
-			return CharInfo->DisplayName;
-		}
+		return CharInfo->DisplayName;
 	}
 
 	return FText::FromString(FName::NameToDisplayString(Speaker.GetTagLeafName().ToString(), false));
@@ -139,7 +135,7 @@ UDialogueLineNode::UDialogueLineNode()
 
 UDialogueChoiceNode::UDialogueChoiceNode()
 {
-	Speaker = ToroCharacterTags::Player.GetTag();
+	Speaker = CharacterTags::Player.GetTag();
 
 #if WITH_EDITORONLY_DATA
 	bUseCustomColors = true;

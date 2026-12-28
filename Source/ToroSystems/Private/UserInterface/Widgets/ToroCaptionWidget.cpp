@@ -7,7 +7,7 @@
 #include "UserInterface/Styles/ToroTextStyles.h"
 #include "UserInterface/UserInterfaceConfig.h"
 #include "UserInterface/ToroPlayerHUD.h"
-#include "Character/ToroCharacterDatabase.h"
+#include "Character/CharacterDatabase.h"
 #include "Components/BorderSlot.h"
 #include "Components/SizeBoxSlot.h"
 #include "Components/SizeBox.h"

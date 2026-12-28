@@ -5,7 +5,7 @@
 #include "NativeGameplayTags.h"
 #include "GameplayTagContainer.h"
 
-namespace ToroCharacterTags
+namespace CharacterTags
 {
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Base);
 	TOROSYSTEMS_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player);

@@ -3,7 +3,7 @@
 #include "GamePlayer/ToroPlayerCharacter.h"
 #include "Behaviors/Misc/IdentityBehavior.h"
 #include "GameFramework/PlayerController.h"
-#include "Character/ToroCharacterTags.h"
+#include "Character/CharacterTags.h"
 #include "SaveSystem/SaveGameBehavior.h"
 #include "Inventory/InventoryBehavior.h"
 #include "Kismet/GameplayStatics.h"
@@ -16,7 +16,7 @@ AToroPlayerCharacter::AToroPlayerCharacter()
 	PrimaryActorTick.TickGroup = TG_PrePhysics;
 
 	Identity = CreateDefaultSubobject<UIdentityBehavior>(TEXT("Identity"));
-	Identity->SetIdentity(FToroIdentity(ToroCharacterTags::Player.GetTag(), true));
+	Identity->SetIdentity(FToroIdentity(CharacterTags::Player.GetTag(), true));
 
 	SaveGame = CreateDefaultSubobject<USaveGameBehavior>(TEXT("SaveGame"));
 	SaveGame->bListenSaveRequest = true;

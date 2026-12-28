@@ -4,7 +4,7 @@
 
 #include "DataTypes/ToroText.h"
 #include "DataAssets/ToroDatabase.h"
-#include "ToroCharacterDatabase.generated.h"
+#include "CharacterDatabase.generated.h"
 
 /** Classifies a character as an ally or enemy. */
 UENUM(BlueprintType)
@@ -52,11 +52,11 @@ struct TOROSYSTEMS_API FToroCharacterEntry final : public FToroDatabaseEntry
  * Stores character entries keyed by gameplay tags under the Character tag.
  */
 UCLASS(MinimalAPI, NotBlueprintable, BlueprintType)
-class UToroCharacterDatabase final : public UToroDatabase
+class UCharacterDatabase final : public UToroDatabase
 {
 	GENERATED_BODY()
 
 public:
 
-	TOROSYSTEMS_API UToroCharacterDatabase();
+	TOROSYSTEMS_API UCharacterDatabase();
 };
