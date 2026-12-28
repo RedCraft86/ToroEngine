@@ -53,4 +53,12 @@ protected:
 	virtual void WorldEndPlay();
 
 	virtual void Init() override;
+	virtual void Shutdown() override;
+
+#if !WITH_EDITOR
+private:
+	class TUniquePtr<FArchive> InstanceLock;
+	bool CreateInstanceLock();
+	void ClearInstanceLock();
+#endif
 };

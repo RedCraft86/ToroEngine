@@ -4,6 +4,30 @@
 #include "UserSettings/UserSettingsManager.h"
 #include "Utilities/ToroUtilities.h"
 #include "Engine/World.h"
+#include "Misc/Paths.h"
+#if !WITH_EDITOR
+#include "HAL/FileManager.h"
+#include "HAL/PlatformProcess.h"
+#include "HAL/PlatformApplicationMisc.h"
+#include "Serialization/Archive.h"
+#include "ShaderPipelineCache.h"
+#include "Misc/MessageDialog.h"
+#include "Misc/CommandLine.h"
+#include "Misc/App.h"
+#else
+#include "Editor.h"
+#endif
+
+#if !WITH_EDITOR
+namespace
+{
+	const TCHAR* InstanceLockPath()
+	{
+		static FString Path = FPaths::ProjectSavedDir() / TEXT("INSTANCE.lock");
+		return *Path;
+	}
+}
+#endif
 
 UToroGameInstance::UToroGameInstance()
 {
@@ -49,6 +73,29 @@ void UToroGameInstance::WorldEndPlay()
 
 void UToroGameInstance::Init()
 {
+#if !WITH_EDITOR
+	FShaderPipelineCache::PauseBatching();
+	if (!CreateInstanceLock())
+	{
+		FPlatformApplicationMisc::RequestMinimize();
+
+		FMessageDialog::Open(
+			EAppMsgCategory::Warning,
+			EAppMsgType::Ok,
+			INVTEXT(
+				"Another instance of the game is already running, close that instance first to run. "
+				"Running multiple instances at the same time will cause issues such as save corruption."
+			),
+			FText::Format(INVTEXT("Cannot start {0}"), FText::FromString(FApp::GetProjectName()))
+		);
+
+		// Force exit since we do not need configs being flushed or destructors being called
+		FPlatformMisc::RequestExitWithStatus(true, 0);
+		return;
+	}
+	FShaderPipelineCache::ResumeBatching();
+#endif
+
 	Super::Init();
 
 	if (const USaveGameSubsystem* SaveSystem = USaveGameSubsystem::Get(this))
@@ -56,3 +103,30 @@ void UToroGameInstance::Init()
 		SaveSystem->LoadGlobal();
 	}
 }
+
+void UToroGameInstance::Shutdown()
+{
+#if !WITH_EDITOR
+	ClearInstanceLock();
+#endif
+	Super::Shutdown();
+}
+
+#if !WITH_EDITOR
+bool UToroGameInstance::CreateInstanceLock()
+{
+	InstanceLock.Reset(IFileManager::Get().CreateFileWriter(InstanceLockPath(), 0));
+	return InstanceLock != nullptr;
+}
+
+void UToroGameInstance::ClearInstanceLock()
+{
+	if (InstanceLock)
+	{
+		InstanceLock->Close();
+		InstanceLock.Reset();
+
+		IFileManager::Get().Delete(InstanceLockPath(), false, true, true);
+	}
+}
+#endif
