@@ -224,6 +224,16 @@ bool UGameFlagSubsystem::ProcessFlagChanged(bool bChanged, FGameplayTag Flag, EG
 {
 	if (bChanged)
 	{
+		if (Scope == EGameFlagScope::GlobalSave)
+		{
+			const ESaveGameIOResult Result = SaveSystem->SaveGlobal();
+			if (Result != ESaveGameIOResult::Success)
+			{
+				TORO_LOG(Error, TEXT("Failed to save global flag change for '%s' (result %s)."),
+					*Flag.ToString(), *ToroEngine::Logging::EnumToString<ESaveGameIOResult>(Result));
+			}
+		}
+
 		OnFlagChangedEvent.Broadcast(Flag, Scope, bAdded);
 		OnFlagChangedBP.Broadcast(Flag, Scope, bAdded);
 	}

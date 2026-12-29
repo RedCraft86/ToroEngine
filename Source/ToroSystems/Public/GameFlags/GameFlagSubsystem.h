@@ -19,8 +19,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnGameFlagChanged, FGameplayTag,
 
 /**
  * Tracks gameplay-tag flags for a game instance across Session, Global Save, and Slot Save.
- * A Session flag stays present while at least one live owner holds it. Save-scoped mutations
- * update the in-memory save containers. Use the save subsystem to write them to disk.
+ * A Session flag stays present while at least one live owner holds it.
+ * Global flag changes are saved immediately. Slot flag changes are written with the slot save.
+ * A failed global write is logged and the flag change remains in memory.
  */
 UCLASS(NotBlueprintable, BlueprintType)
 class TOROSYSTEMS_API UGameFlagSubsystem final : public UGameInstanceSubsystem
