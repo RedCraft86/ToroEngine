@@ -35,21 +35,32 @@ ESaveGameIOResult USaveGameSubsystem::SaveSlot(
 	uint8 Slot, const TFunction<void(FJsonObject&)>& Header) const
 {
 	OnSlotSaveRequestEvent.Broadcast();
-	const ESaveGameIOResult Result = GetSlotted().SaveSlot(Slot, Header);
+
+	const bool bUsingNewSlot = Slot != 0;
+	const TOptional<uint8> LastSlot = GetGlobal().GetActiveSlot();
+	const uint8 SlotToLoad = bUsingNewSlot ? Slot : FMath::Max<uint8>(LastSlot.Get(1), 1);
+	const ESaveGameIOResult Result = GetSlotted().SaveSlot(SlotToLoad, Header);
 	if (Result != ESaveGameIOResult::Success)
 	{
 		return Result;
 	}
 
-	FGlobalSaveContainer& Global = GetGlobal();
-	Global.SetActiveSlot(Slot);
-	return Global.Save();
+	if (bUsingNewSlot)
+	{
+		FGlobalSaveContainer& Global = GetGlobal();
+		Global.SetActiveSlot(Slot);
+		return Global.Save();
+	}
+
+	return Result;
 }
 
 ESaveGameIOResult USaveGameSubsystem::LoadSlot(
 	uint8 Slot, const TFunction<void(const FJsonObject&)>& Header) const
 {
-	return GetSlotted().LoadSlot(Slot, false, Header);
+	const TOptional<uint8> LastSlot = GetGlobal().GetActiveSlot();
+	const uint8 SlotToLoad = Slot != 0 ? Slot : FMath::Max<uint8>(LastSlot.Get(1), 1);
+	return GetSlotted().LoadSlot(SlotToLoad, false, Header);
 }
 
 ESaveGameIOResult USaveGameSubsystem::LoadSlotHeader(

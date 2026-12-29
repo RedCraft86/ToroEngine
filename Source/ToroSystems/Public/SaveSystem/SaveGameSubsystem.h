@@ -37,10 +37,10 @@ public:
 	 * Writes the current slot data to Slot, then selects it and writes the global save.
 	 * Header can add custom JSON metadata to the slot. If the global write fails, the slot file has already been saved.
 	 */
-	ESaveGameIOResult SaveSlot(uint8 Slot, const TFunction<void(FJsonObject&)>& Header = nullptr) const;
+	ESaveGameIOResult SaveSlot(uint8 Slot = 0, const TFunction<void(FJsonObject&)>& Header = nullptr) const;
 
 	/** Replaces the slot data and calls Header on success. A missing file clears the slot data. */
-	ESaveGameIOResult LoadSlot(uint8 Slot, const TFunction<void(const FJsonObject&)>& Header = nullptr) const;
+	ESaveGameIOResult LoadSlot(uint8 Slot = 0, const TFunction<void(const FJsonObject&)>& Header = nullptr) const;
 
 	/** Reads only the slot metadata. The JSON object passed to Header is valid during the callback. */
 	ESaveGameIOResult LoadSlotHeader(uint8 Slot, TFunctionRef<void(const FJsonObject&)> Header) const;
