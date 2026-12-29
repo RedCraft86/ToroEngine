@@ -12,9 +12,9 @@
 #include "NativeGameplayTags.h"
 #include "Engine/World.h"
 
-UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_SaveIdentity, "Misc.Dialogues")
+UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_DialogueSaveIdentity, "Misc.Dialogues")
 
-FToroIdentity UDialogueSubsystem::SaveIdentity = { TAG_SaveIdentity.GetTag(), true };
+FToroIdentity UDialogueSubsystem::SaveIdentity = { TAG_DialogueSaveIdentity.GetTag(), true };
 
 bool UDialogueSubsystem::Start(const UObject* ContextObject, TSubclassOf<UDialogueGraph> Dialogue)
 {
