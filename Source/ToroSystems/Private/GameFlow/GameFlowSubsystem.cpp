@@ -3,6 +3,7 @@
 #include "GameFlow/GameFlowSubsystem.h"
 #include "GameFlow/GameFlowConfig.h"
 #include "GameActions/GameActionList.h"
+#include "GameFlow/StateMachine/GameFlowNode.h"
 #include "GameFlow/StateMachine/GameFlowGraph.h"
 #include "SaveSystem/SaveGameSubsystem.h"
 #include "GameScene/GameSceneSubsystem.h"
@@ -165,8 +166,9 @@ void UGameFlowSubsystem::OnFlowStateChanged(USMInstance* Instance, FSMStateInfo 
 {
 	if (Instance && NewState.Guid.IsValid())
 	{
-		CurrentFlowState = NewState.Guid;
-		FlowStates.Add(Instance->GetClass(), CurrentFlowState);
+		ActiveState = Cast<UGameFlowNode>(NewState.NodeInstance);
+		FlowStates.Add(Instance->GetClass(), NewState.Guid);
+		OnStateChangedEvent.Broadcast(ActiveState.Get());
 		SaveState();
 	}
 }

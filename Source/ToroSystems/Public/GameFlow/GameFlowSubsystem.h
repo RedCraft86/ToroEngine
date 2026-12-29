@@ -59,6 +59,7 @@ class UGameFlowSubsystem final : public UWorldSubsystem
 
 public:
 
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnStateChanged, const UGameFlowNode*);
 	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnTaskFinished, const FGameplayTag&, uint8);
 
 	/** Returns the game flow subsystem for the context's world, or null if unavailable. */
@@ -70,16 +71,28 @@ public:
 	 * If updating the cache fails, the increased count remains in memory.
 	 */
 	UFUNCTION(BlueprintCallable, Category = GameFlow)
-	bool CompleteTask(UPARAM(meta = (Categories = "Task")) FGameplayTag InTask);
+	TOROSYSTEMS_API bool CompleteTask(UPARAM(meta = (Categories = "Task")) FGameplayTag InTask);
 
 	/** Returns the task's completion count for the active graph, or zero if unavailable. */
 	UFUNCTION(BlueprintCallable, Category = GameFlow)
-	uint8 GetTaskCompletion(UPARAM(meta = (Categories = "Task")) FGameplayTag InTask) const;
+	TOROSYSTEMS_API uint8 GetTaskCompletion(UPARAM(meta = (Categories = "Task")) FGameplayTag InTask) const;
+
+	/** Returns the currently active node/state in the game flow. */
+	[[nodiscard]] const UGameFlowNode* GetActiveState() const
+	{
+		return ActiveState.Get();
+	}
 
 	/** Gives native callers access to the event fired when the level flow stops. */
 	[[nodiscard]] FOnGameFlowEnded& OnGameFlowEnded()
 	{
 		return OnGameFlowEndedEvent;
+	}
+
+	/** Broadcasts the state that the game flow has transitioned to. */
+	[[nodiscard]] FOnStateChanged::RegistrationType& OnStateChanged()
+	{
+		return OnStateChangedEvent;
 	}
 
 	/** Broadcasts the task tag and new count after an increment, before updating the slot cache. */
@@ -106,9 +119,10 @@ private:
 	TObjectPtr<UGameFlowGraph> StateMachine;
 
 	bool bFirstTeleport = true;
-	FGuid CurrentFlowState = FGuid();
+	TWeakObjectPtr<const UGameFlowNode> ActiveState;
 	TWeakObjectPtr<USaveGameSubsystem> SaveSystem;
 	TWeakObjectPtr<UGameSceneSubsystem> SceneSystem;
+	FOnStateChanged OnStateChangedEvent;
 	FOnTaskFinished OnTaskFinishedEvent;
 
 	bool SaveState();

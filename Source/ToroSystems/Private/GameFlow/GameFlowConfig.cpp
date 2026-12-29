@@ -4,7 +4,7 @@
 #include "GameWorld/ToroWorldSettings.h"
 
 FGameFlowConfig::FGameFlowConfig()
-	: FlowStartDelay(5.0f)
+	: FlowStartDelay(2.0f)
 {
 }
 

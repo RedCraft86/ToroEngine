@@ -24,7 +24,7 @@ bool UGameFlowTransition::CanEnterTransition_Implementation() const
 {
 	const UGameFlowSubsystem* GameFlow = Cast<UGameFlowSubsystem>(GetContext());
 	const UGameFlowNode* SourceState = Cast<UGameFlowNode>(GetPreviousStateInstance());
-	if (!GameFlow || !SourceState || GameFlow->CurrentFlowState != SourceState->GetGuid())
+	if (!GameFlow || !SourceState || GameFlow->GetActiveState() != SourceState)
 	{
 		return false;
 	}

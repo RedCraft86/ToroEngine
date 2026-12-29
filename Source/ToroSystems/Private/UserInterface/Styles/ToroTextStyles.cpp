@@ -35,7 +35,7 @@ namespace
 
 UToroTextStyleTitle::UToroTextStyleTitle()
 {
-	SetTextDefaults(*this, Palette::Primary, 28.0f, TEXT("Medium"));
+	SetTextDefaults(*this, Palette::Primary, 28.0f);
 }
 
 UToroTextStyleBody::UToroTextStyleBody()
@@ -58,7 +58,7 @@ UToroTextStyleHud::UToroTextStyleHud()
 
 UToroTextStyleAccent::UToroTextStyleAccent()
 {
-	SetTextDefaults(*this, Palette::Accent, 16.0f, TEXT("Medium"));
+	SetTextDefaults(*this, Palette::Accent, 16.0f);
 }
 
 UToroTextStyleDanger::UToroTextStyleDanger()
