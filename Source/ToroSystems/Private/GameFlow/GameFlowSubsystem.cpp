@@ -1,6 +1,7 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "GameFlow/GameFlowSubsystem.h"
+#include "GameFlow/ToroLoadingWidget.h"
 #include "GameFlow/GameFlowConfig.h"
 #include "GameActions/GameActionList.h"
 #include "GameFlow/StateMachine/GameFlowNode.h"
@@ -149,6 +150,11 @@ void UGameFlowSubsystem::UpdateStateData()
 			if (bSuccess && WeakState.IsValid() && WeakThis.IsValid())
 			{
 				WeakState->Actions.Trigger(WeakThis.Get());
+				if (WeakThis->LoadingWidget.IsValid())
+				{
+					WeakThis->LoadingWidget->DeactivateWidget();
+					WeakThis->LoadingWidget.Reset();
+				}
 			}
 		}
 	);
@@ -182,6 +188,11 @@ void UGameFlowSubsystem::OnFlowStateChanged(USMInstance* Instance, FSMStateInfo 
 			}
 			else
 			{
+				if (!LoadingWidget.IsValid())
+				{
+					LoadingWidget = UToroLoadingWidget::Push(this);
+				}
+
 				Timer.SetTimer(DelayTimerHandle, this, &UGameFlowSubsystem::UpdateStateData, 1.0f, false);
 			}
 

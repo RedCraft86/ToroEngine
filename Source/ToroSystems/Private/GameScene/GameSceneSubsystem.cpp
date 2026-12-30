@@ -3,6 +3,7 @@
 #include "GameScene/GameSceneSubsystem.h"
 #include "GameScene/SceneProfile.h"
 #include "WorldPartition/DataLayer/DataLayerAsset.h"
+#include "WorldPartition/DataLayer/DataLayerInstance.h"
 #include "WorldPartition/DataLayer/DataLayerManager.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
 #include "Kismet/GameplayStatics.h"
@@ -10,7 +11,6 @@
 #include "Utilities/ToroLogging.h"
 #include "SkyCreatorActor.h"
 #include "Engine/World.h"
-#include "GameScene/ToroLoadingWidget.h"
 
 UGameSceneSubsystem* UGameSceneSubsystem::Get(const UObject* Context)
 {
@@ -29,6 +29,7 @@ void UGameSceneSubsystem::LoadProfile(const USceneProfile* Profile, TFunction<vo
 		return;
 	}
 
+	const uint64 RequestId = ++LoadRequestId;
 	const FLoadProfileCallback SupersededCallback = MoveTemp(LoadProfileCallback);
 	LoadProfileCallback.Unbind();
 
@@ -39,8 +40,13 @@ void UGameSceneSubsystem::LoadProfile(const USceneProfile* Profile, TFunction<vo
 	}
 
 	FTSTicker::GetCoreTicker().RemoveTicker(CheckTimer);
+	CheckTimer.Reset();
+
 	SupersededCallback.ExecuteIfBound(false);
-	ProcessProfile();
+	if (RequestId == LoadRequestId)
+	{
+		ProcessProfile();
+	}
 }
 
 void UGameSceneSubsystem::ProcessProfile()
@@ -50,6 +56,7 @@ void UGameSceneSubsystem::ProcessProfile()
 		return;
 	}
 
+	const uint64 RequestId = LoadRequestId;
 	if (!SkyCreator.IsValid())
 	{
 		TORO_LOG(Warning, TEXT("No SkyCreator actor available on the level. Sky preset will not be applied."));
@@ -58,47 +65,81 @@ void UGameSceneSubsystem::ProcessProfile()
 	{
 		SkyCreator->SetWeatherSettings(ActiveProfile->SkyPreset->GetWeatherPresetSettings());
 	}
+	if (RequestId != LoadRequestId)
+	{
+		return;
+	}
 
 	ActiveProfile->ResolveDataLayers(DataLayers);
 
 	if (UDataLayerManager* LayerManager = UDataLayerManager::GetDataLayerManager(GetWorld()))
 	{
+		struct FLayerTarget
+		{
+			const UDataLayerInstance* Layer;
+			EDataLayerRuntimeState State;
+			int32 Depth;
+		};
+
+		TArray<FLayerTarget> Targets;
+		Targets.Reserve(DataLayers.Num());
 		for (const auto& [Asset, TargetState] : DataLayers)
 		{
 			const UDataLayerInstance* Layer = LayerManager->GetDataLayerInstanceFromAsset(Asset);
-			if (!Layer || (LayerManager->GetDataLayerInstanceRuntimeState(Layer) != TargetState
-				&& !LayerManager->SetDataLayerInstanceRuntimeState(Layer, TargetState, true)))
+			if (!Layer)
 			{
-				TORO_LOG(Warning,
-					TEXT("Could not set runtime state for scene data layer '%s'."),
-					*GetNameSafe(Asset.Get())
-				);
+				TORO_LOG(Warning, TEXT("Could not find scene data layer '%s'."), *GetNameSafe(Asset.Get()));
+				continue;
+			}
+
+			int32 Depth = 0;
+			for (const UDataLayerInstance* Parent = Layer->GetParent(); Parent; Parent = Parent->GetParent())
+			{
+				Depth++;
+			}
+			Targets.Add({Layer, TargetState, Depth});
+		}
+
+		Targets.Sort([](const FLayerTarget& A, const FLayerTarget& B) { return A.Depth < B.Depth; });
+		for (const FLayerTarget& Target : Targets)
+		{
+			if (LayerManager->GetDataLayerInstanceRuntimeState(Target.Layer) != Target.State)
+			{
+				if (!LayerManager->SetDataLayerInstanceRuntimeState(Target.Layer, Target.State, true))
+				{
+					TORO_LOG(Warning, TEXT("Could not set runtime state for scene data layer '%s'."),
+						*Target.Layer->GetDataLayerShortName());
+				}
+				if (RequestId != LoadRequestId)
+				{
+					return;
+				}
 			}
 		}
 
-		for (const auto& [Asset, TargetState] : DataLayers)
+		for (const FLayerTarget& Target : Targets)
 		{
-			const UDataLayerInstance* Layer = LayerManager->GetDataLayerInstanceFromAsset(Asset);
-			if (Layer && LayerManager->GetDataLayerInstanceRuntimeState(Layer) == TargetState
-				&& LayerManager->GetDataLayerInstanceEffectiveRuntimeState(Layer) != TargetState)
+			if (LayerManager->GetDataLayerInstanceEffectiveRuntimeState(Target.Layer) != Target.State)
 			{
 				TORO_LOG(Warning,
-					TEXT("Scene data layer '%s' cannot reach its target state. Check its parent layers."),
-					*GetNameSafe(Asset.Get())
+					TEXT("Scene data layer '%s' did not reach its target state."),
+					*Target.Layer->GetDataLayerShortName()
 				);
 			}
 		}
+	}
+	else if (!DataLayers.IsEmpty())
+	{
+		TORO_LOG(Warning,
+			TEXT("Scene profile '%s' has data layers but the world has no data-layer manager."),
+			*GetNameSafe(ActiveProfile.Get())
+		);
 	}
 
 	if (DataLayers.IsEmpty())
 	{
 		CheckProfileCompletion(0.0f);
 		return;
-	}
-
-	if (!LoadingWidget.IsValid())
-	{
-		LoadingWidget = UToroLoadingWidget::Push(this);
 	}
 
 	CheckTimer = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateUObject(
@@ -114,14 +155,9 @@ bool UGameSceneSubsystem::CheckProfileCompletion(float)
 		return true;
 	}
 
+	CheckTimer.Reset();
 	ExecuteLoadCallback(true);
 	OnLoadingFinishedEvent.Broadcast();
-	CheckTimer.Reset();
-	if (LoadingWidget.IsValid())
-	{
-		LoadingWidget->DeactivateWidget();
-		LoadingWidget.Reset();
-	}
 	return false;
 }
 

@@ -5,12 +5,15 @@
 #include "UserInterface/Bases/ToroAutoWidget.h"
 #include "ToroObjectiveWidget.generated.h"
 
-class UTextBlock;
 class UVerticalBox;
 class UCommonTextStyle;
 class UGameFlowSubsystem;
 class UGameFlowNode;
 
+/**
+ * Gameplay HUD widget that shows tasks for the active game flow state in tag order.
+ * Tasks that require multiple completions show a count. Completed rows are dimmed.
+ */
 UCLASS(MinimalAPI, Abstract, Blueprintable, BlueprintType)
 class UToroObjectiveWidget final : public UToroAutoWidget
 {
@@ -22,15 +25,19 @@ public:
 
 private:
 
+	/** Padding around each generated task row. */
 	UPROPERTY(EditAnywhere, Category = Appearance)
 	FMargin TextPadding;
 
+	/** Common UI text style applied to each task row. */
 	UPROPERTY(EditAnywhere, Category = Appearance)
 	TSubclassOf<UCommonTextStyle> TextStyle;
 
+	/** Required vertical box that receives the active state's task rows. */
 	UPROPERTY(Transient, meta = (BindWidget))
 	TObjectPtr<UVerticalBox> TaskContainer;
 
+	/** Required animation played forward to reveal objectives and in reverse when flow ends. */
 	UPROPERTY(Transient, meta = (BindWidgetAnim))
 	TObjectPtr<UWidgetAnimation> ObjectiveAnim;
 
@@ -42,4 +49,5 @@ private:
 	UFUNCTION() void OnGameFlowFinished();
 
 	virtual void NativeConstruct() override;
+	virtual void NativeDestruct() override;
 };

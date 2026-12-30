@@ -15,6 +15,7 @@ struct FSMStateInfo;
 struct FGameActionList;
 class UGameFlowNode;
 class UGameFlowGraph;
+class UToroLoadingWidget;
 class USaveGameSubsystem;
 class UGameSceneSubsystem;
 class USceneProfile;
@@ -120,6 +121,7 @@ private:
 
 	bool bFirstTeleport = true;
 	FTimerHandle DelayTimerHandle;
+	TWeakObjectPtr<UToroLoadingWidget> LoadingWidget;
 	TWeakObjectPtr<const UGameFlowNode> ActiveState;
 	TWeakObjectPtr<USaveGameSubsystem> SaveSystem;
 	TWeakObjectPtr<UGameSceneSubsystem> SceneSystem;

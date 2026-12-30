@@ -15,7 +15,7 @@
 #include "Dialogue/ToroDialogueWidget.h"
 #include "Cutscene/ToroCutsceneWidget.h"
 #include "Tutorials/ToroTutorialWidget.h"
-#include "GameScene/ToroLoadingWidget.h"
+#include "GameFlow/ToroLoadingWidget.h"
 #include "UserInterface/Bases/ToroAutoWidget.h"
 #include "UserInterface/Widgets/ToroNoticeWidget.h"
 #include "UserInterface/Widgets/ToroCaptionWidget.h"

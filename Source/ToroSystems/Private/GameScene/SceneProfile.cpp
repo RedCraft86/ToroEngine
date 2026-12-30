@@ -1,15 +1,18 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "GameScene/SceneProfile.h"
-
-#include "Misc/DataValidation.h"
+#include "SkyCreatorWeatherPreset.h"
+#include "UObject/ConstructorHelpers.h"
 #include "WorldPartition/DataLayer/DataLayerAsset.h"
 #include "WorldPartition/DataLayer/DataLayerInstance.h"
+#if WITH_EDITOR
+#include "Misc/DataValidation.h"
+#endif
 
 USceneProfile::USceneProfile()
 {
 	static ConstructorHelpers::FObjectFinder<USkyCreatorWeatherPreset> OvercastFinder(
-		TEXT("/SkyCreator/WeatherPresets/Weather_Overcast_01.Weather_Overcast_01"));
+		TEXT("/SkyCreatorPlugin/WeatherPresets/Weather_Overcast_01.Weather_Overcast_01"));
 	if (OvercastFinder.Succeeded())
 	{
 		SkyPreset = OvercastFinder.Object;
@@ -40,3 +43,30 @@ void USceneProfile::ResolveDataLayers(TMap<TObjectPtr<UDataLayerAsset>, EDataLay
 		}
 	}
 }
+
+#if WITH_EDITOR
+EDataValidationResult USceneProfile::IsDataValid(FDataValidationContext& Context) const
+{
+	EDataValidationResult Result = CombineDataValidationResults(
+		Super::IsDataValid(Context), EDataValidationResult::Valid);
+
+	for (const auto& Entry : DataLayers)
+	{
+		const UDataLayerAsset* Layer = Entry.Key.Get();
+		if (!IsValid(Layer))
+		{
+			Result = EDataValidationResult::Invalid;
+			Context.AddError(INVTEXT("A scene profile data-layer entry has no asset."));
+		}
+		else if (!Layer->IsRuntime())
+		{
+			Result = EDataValidationResult::Invalid;
+			Context.AddError(FText::Format(INVTEXT("Data layer '{0}' must be a runtime data layer."),
+				FText::FromString(Layer->GetName())
+			));
+		}
+	}
+
+	return Result;
+}
+#endif

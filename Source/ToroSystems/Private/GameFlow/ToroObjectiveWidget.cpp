@@ -3,11 +3,12 @@
 #include "GameFlow/ToroObjectiveWidget.h"
 #include "GameFlow/GameFlowSubsystem.h"
 #include "GameFlow/StateMachine/GameFlowNode.h"
-#include "UserInterface/Styles/ToroTextStyles.h"
 #include "GameWorld/WorldTypeTags.h"
+#include "UserInterface/Styles/ToroTextStyles.h"
 #include "Components/VerticalBoxSlot.h"
 #include "Components/VerticalBox.h"
 #include "Blueprint/WidgetTree.h"
+#include "CommonTextBlock.h"
 
 UToroObjectiveWidget::UToroObjectiveWidget()
 	: TextPadding(0.0f, 4.0f)
@@ -104,4 +105,16 @@ void UToroObjectiveWidget::NativeConstruct()
 	FlowSystem->OnGameFlowEnded().AddDynamic(this, &UToroObjectiveWidget::OnGameFlowFinished);
 
 	OnStateChanged(FlowSystem->GetActiveState());
+}
+
+void UToroObjectiveWidget::NativeDestruct()
+{
+	if (UGameFlowSubsystem* Subsystem = FlowSystem.Get())
+	{
+		Subsystem->OnStateChanged().RemoveAll(this);
+		Subsystem->OnTaskFinished().RemoveAll(this);
+		Subsystem->OnGameFlowEnded().RemoveDynamic(this, &UToroObjectiveWidget::OnGameFlowFinished);
+	}
+	FlowSystem.Reset();
+	Super::NativeDestruct();
 }
