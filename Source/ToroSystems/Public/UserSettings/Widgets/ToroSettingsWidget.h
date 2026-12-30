@@ -10,7 +10,7 @@
 #include "DataTypes/Accumulators.h"
 #include "UObject/WeakObjectPtrTemplates.h"
 #include "UserInterface/Bases/ToroMenuWidget.h"
-#include "UserSettings/Registration/UserSettingMetadata.h"
+#include "UserSettings/Registration/UserSettingsRegistry.h"
 #include "ToroSettingsWidget.generated.h"
 
 class UTextBlock;
@@ -25,7 +25,6 @@ class UToroSettingSliderRow;
 class UToroSettingActionRow;
 class UToroSettingHeaderRow;
 class UToroSettingRowWidget;
-class FUserSettingsRegistry;
 class FUserSettingSection;
 class FUserSettingPage;
 class FUserSettingEntry;
