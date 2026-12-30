@@ -22,7 +22,22 @@ void UToroObjectiveWidget::Update(const UGameFlowNode* State, bool bAnimate)
 	if (IsValid(State) && FlowSystem.IsValid())
 	{
 		TaskContainer->ClearChildren();
+		TArray<TPair<FGameplayTag, FGameFlowTaskInfo>> Tasks;
+
+		Tasks.Reserve(State->Tasks.Num());
 		for (const TPair<FGameplayTag, FGameFlowTaskInfo>& Task : State->Tasks)
+		{
+			Tasks.Add(Task);
+		}
+
+		Tasks.Sort([](
+			const TPair<FGameplayTag, FGameFlowTaskInfo>& A,
+			const TPair<FGameplayTag, FGameFlowTaskInfo>& B)
+		{
+			return A.Key.ToString().Compare(B.Key.ToString()) < 0;
+		});
+
+		for (const TPair<FGameplayTag, FGameFlowTaskInfo>& Task : Tasks)
 		{
 			const uint8 Required = Task.Value.Requirement;
 			const uint8 Current = FlowSystem->GetTaskCompletion(Task.Key);

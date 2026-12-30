@@ -131,24 +131,27 @@ void UGameFlowSubsystem::StartLevelFlow()
 	}
 }
 
-void UGameFlowSubsystem::RequestTeleport(const ATeleportPoint* Point, bool bContinuous)
+void UGameFlowSubsystem::UpdateStateData()
 {
-	if (IsValid(Point) && (bFirstTeleport || !bContinuous))
+	if (!ActiveState.IsValid())
 	{
-		Point->TeleportPlayer();
-		bFirstTeleport = false;
+		return;
 	}
-}
 
-void UGameFlowSubsystem::RequestScene(const USceneProfile* Profile, const FGameActionList& PostLoad)
-{
-	SceneSystem->LoadProfile(Profile, [PostLoad, WeakThis = TWeakObjectPtr(this)](bool bSuccess)
+	if (const ATeleportPoint* TP = ActiveState->Teleporter.LoadSynchronous())
 	{
-		if (bSuccess && WeakThis.IsValid())
+		TP->TeleportPlayer();
+	}
+
+	SceneSystem->LoadProfile(ActiveState->SceneProfile.LoadSynchronous(),
+		[WeakState = TWeakObjectPtr(ActiveState), WeakThis = TWeakObjectPtr(this)](bool bSuccess)
 		{
-			PostLoad.Trigger(WeakThis.Get());
+			if (bSuccess && WeakState.IsValid() && WeakThis.IsValid())
+			{
+				WeakState->Actions.Trigger(WeakThis.Get());
+			}
 		}
-	});
+	);
 }
 
 // ReSharper disable once CppMemberFunctionMayBeConst
@@ -166,8 +169,25 @@ void UGameFlowSubsystem::OnFlowStateChanged(USMInstance* Instance, FSMStateInfo 
 {
 	if (Instance && NewState.Guid.IsValid())
 	{
-		ActiveState = Cast<UGameFlowNode>(NewState.NodeInstance);
 		FlowStates.Add(Instance->GetClass(), NewState.Guid);
+		ActiveState = Cast<UGameFlowNode>(NewState.NodeInstance);
+		if (ActiveState.IsValid())
+		{
+			FTimerManager& Timer = GetWorld()->GetTimerManager();
+			Timer.ClearTimer(DelayTimerHandle);
+
+			if (bFirstTeleport || ActiveState->bContinuous)
+			{
+				UpdateStateData();
+			}
+			else
+			{
+				Timer.SetTimer(DelayTimerHandle, this, &UGameFlowSubsystem::UpdateStateData, 1.0f, false);
+			}
+
+			bFirstTeleport = false;
+		}
+
 		OnStateChangedEvent.Broadcast(ActiveState.Get());
 		SaveState();
 	}

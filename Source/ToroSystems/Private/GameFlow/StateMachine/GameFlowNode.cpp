@@ -17,20 +17,6 @@ UGameFlowNode::UGameFlowNode()
 #endif
 }
 
-void UGameFlowNode::OnStateBegin_Implementation()
-{
-	Super::OnStateBegin_Implementation();
-
-	UGameFlowSubsystem* Subsystem = Cast<UGameFlowSubsystem>(GetContext());
-	if (!IsValid(Subsystem))
-	{
-		return;
-	}
-
-	Subsystem->RequestScene(SceneProfile.LoadSynchronous(), Actions);
-	Subsystem->RequestTeleport(Teleporter.LoadSynchronous(), bContinuous);
-}
-
 void UGameFlowNode::OnStateInitialized_Implementation()
 {
 	Super::OnStateInitialized_Implementation();

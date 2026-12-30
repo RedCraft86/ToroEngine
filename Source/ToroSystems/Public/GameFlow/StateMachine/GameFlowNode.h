@@ -41,6 +41,10 @@ public:
 
 	TOROSYSTEMS_API UGameFlowNode();
 
+	/** Image used when a loading screen goes active. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = GameFlow)
+	TSoftObjectPtr<UTexture2D> LoadingImage;
+
 	/** Required scene profile for this state. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = GameFlow)
 	TSoftObjectPtr<USceneProfile> SceneProfile;
@@ -63,7 +67,6 @@ public:
 
 private:
 
-	virtual void OnStateBegin_Implementation() override;
 	virtual void OnStateInitialized_Implementation() override;
 	virtual void OnStateUpdate_Implementation(float DeltaSeconds) override;
 #if WITH_EDITOR

@@ -29,5 +29,8 @@ private:
 
 		AddSVG(TEXT("ClassIcon.ItemDefinition"), TEXT("Icons/Class_ItemDefinition"), Icon24x24);
 		AddSVG(TEXT("ClassThumbnail.ItemDefinition"), TEXT("Icons/Class_ItemDefinition"), Icon64x64);
+
+		AddSVG(TEXT("ClassIcon.SceneProfile"), TEXT("Icons/Class_SceneProfile"), Icon24x24);
+		AddSVG(TEXT("ClassThumbnail.SceneProfile"), TEXT("Icons/Class_SceneProfile"), Icon64x64);
 	}
 };

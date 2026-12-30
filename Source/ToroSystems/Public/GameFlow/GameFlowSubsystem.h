@@ -119,6 +119,7 @@ private:
 	TObjectPtr<UGameFlowGraph> StateMachine;
 
 	bool bFirstTeleport = true;
+	FTimerHandle DelayTimerHandle;
 	TWeakObjectPtr<const UGameFlowNode> ActiveState;
 	TWeakObjectPtr<USaveGameSubsystem> SaveSystem;
 	TWeakObjectPtr<UGameSceneSubsystem> SceneSystem;
@@ -128,8 +129,7 @@ private:
 	bool SaveState();
 	void DetachFlow();
 	void StartLevelFlow();
-	void RequestTeleport(const ATeleportPoint* Point, bool bContinuous);
-	void RequestScene(const USceneProfile* Profile, const FGameActionList& PostLoad);
+	void UpdateStateData();
 
 	UFUNCTION() void OnFlowEnded(USMInstance* Instance);
 	UFUNCTION() void OnFlowStateChanged(USMInstance* Instance, FSMStateInfo NewState, FSMStateInfo PreviousState);
