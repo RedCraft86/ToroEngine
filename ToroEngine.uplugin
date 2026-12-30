@@ -56,6 +56,10 @@
 		{
 			"Name": "SMSystem",
 			"Enabled": true
+		},
+		{
+			"Name": "SkyCreatorPlugin",
+			"Enabled": true
 		}
 	]
 }
