@@ -2,14 +2,15 @@
 
 #include "GameScene/GameSceneSubsystem.h"
 #include "GameScene/SceneProfile.h"
+#include "GameScene/ISkyPreset.h"
+#include "GameScene/ISkyController.h"
 #include "WorldPartition/DataLayer/DataLayerAsset.h"
 #include "WorldPartition/DataLayer/DataLayerInstance.h"
 #include "WorldPartition/DataLayer/DataLayerManager.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
-#include "Kismet/GameplayStatics.h"
 #include "Utilities/ToroUtilities.h"
 #include "Utilities/ToroLogging.h"
-#include "SkyCreatorActor.h"
+#include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
 UGameSceneSubsystem* UGameSceneSubsystem::Get(const UObject* Context)
@@ -57,17 +58,19 @@ void UGameSceneSubsystem::ProcessProfile()
 	}
 
 	const uint64 RequestId = LoadRequestId;
-	if (!SkyCreator.IsValid())
+
+	TArray<AActor*> SkyControllers;
+	UGameplayStatics::GetAllActorsWithInterface(this, USkyController::StaticClass(), SkyControllers);
+	for (AActor* Controller : SkyControllers)
 	{
-		TORO_LOG(Warning, TEXT("No SkyCreator actor available on the level. Sky preset will not be applied."));
-	}
-	else if (ActiveProfile->SkyPreset)
-	{
-		SkyCreator->SetWeatherSettings(ActiveProfile->SkyPreset->GetWeatherPresetSettings());
-	}
-	if (RequestId != LoadRequestId)
-	{
-		return;
+		if (ISkyController::ApplyPreset(Controller,
+			ActiveProfile->SkyTime,
+			ActiveProfile->SkyPreset,
+			ActiveProfile->bCheapSky))
+		{
+			// Leave on the first success
+			break;
+		}
 	}
 
 	ActiveProfile->ResolveDataLayers(DataLayers);
@@ -176,12 +179,6 @@ void UGameSceneSubsystem::Deinitialize()
 	FTSTicker::GetCoreTicker().RemoveTicker(CheckTimer);
 	LoadProfileCallback.Unbind();
 	Super::Deinitialize();
-}
-
-void UGameSceneSubsystem::OnWorldBeginPlay(UWorld& InWorld)
-{
-	Super::OnWorldBeginPlay(InWorld);
-	SkyCreator = Cast<ASkyCreator>(UGameplayStatics::GetActorOfClass(&InWorld, ASkyCreator::StaticClass()));
 }
 
 bool UGameSceneSubsystem::DoesSupportWorldType(const EWorldType::Type WorldType) const

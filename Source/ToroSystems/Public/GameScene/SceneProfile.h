@@ -7,11 +7,10 @@
 #include "SceneProfile.generated.h"
 
 class UDataLayerAsset;
-class USkyCreatorWeatherPreset;
 enum class EDataLayerRuntimeState : uint8;
 
 /**
- * Defines a scene's Sky Creator weather preset and runtime data-layer targets.
+ * Defines a scene's sky settings and runtime data-layer targets.
  */
 UCLASS(MinimalAPI, NotBlueprintable, BlueprintType)
 class USceneProfile final : public UToroDataAsset
@@ -20,11 +19,17 @@ class USceneProfile final : public UToroDataAsset
 
 public:
 
-	TOROSYSTEMS_API USceneProfile();
-
-	/** Weather preset to apply. Defaults to Sky Creator's Weather_Overcast_01 preset when available. */
+	/** Requests 2D clouds when enabled and volumetric clouds otherwise. Sent with a time or preset request. */
 	UPROPERTY(EditAnywhere, Category = Scene)
-	TObjectPtr<USkyCreatorWeatherPreset> SkyPreset;
+	bool bCheapSky = false;
+
+	/** Time of day in the sky controller's expected format. Negative values leave the current time unchanged. */
+	UPROPERTY(EditAnywhere, Category = Scene)
+	float SkyTime = -1;
+
+	/** Optional object implementing ISkyPreset, interpreted by a compatible sky controller in the world. */
+	UPROPERTY(EditAnywhere, Category = Scene, meta = (AllowedClasses = "/Script/ToroSystems.SkyPreset"))
+	TObjectPtr<UObject> SkyPreset;
 
 	/** Runtime layers to load or activate when applying this profile. */
 	UPROPERTY(EditAnywhere, Category = Scene, meta = (InvalidEnumValues = "Unloaded"))

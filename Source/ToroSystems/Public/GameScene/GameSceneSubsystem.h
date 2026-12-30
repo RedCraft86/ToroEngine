@@ -8,14 +8,13 @@
 #include "Templates/Function.h"
 #include "GameSceneSubsystem.generated.h"
 
-class ASkyCreator;
 class USceneProfile;
 class UDataLayerAsset;
 enum class EDataLayerRuntimeState : uint8;
 
 /**
- * Applies scene profile weather and data-layer targets in game and PIE worlds.
- * Logs unavailable weather or layers and continues processing the profile.
+ * Applies a scene profile's sky settings and data-layer targets in game and PIE worlds.
+ * Offers sky requests to world controllers until one accepts, then processes the layer targets.
  */
 UCLASS(MinimalAPI, NotBlueprintable, BlueprintType)
 class UGameSceneSubsystem final : public UWorldSubsystem
@@ -33,7 +32,8 @@ public:
 	/**
 	 * Applies a profile and waits for World Partition streaming when layer targets are present.
 	 * The optional callback can run inline. It receives false for an invalid or superseded request,
-	 * and true when processing finishes, including when individual weather or layer settings were skipped.
+	 * and true when processing finishes, even if no controller accepted the sky request or
+	 * individual layer targets were skipped.
 	 * World teardown drops pending callbacks.
 	 */
 	TOROSYSTEMS_API void LoadProfile(const USceneProfile* Profile, TFunction<void(bool)> Callback);
@@ -51,7 +51,6 @@ private:
 
 	FTSTicker::FDelegateHandle CheckTimer;
 	uint64 LoadRequestId = 0;
-	TWeakObjectPtr<ASkyCreator> SkyCreator;
 	TMap<TObjectPtr<UDataLayerAsset>, EDataLayerRuntimeState> DataLayers;
 	FOnLoadingFinished OnLoadingFinishedEvent;
 	FLoadProfileCallback LoadProfileCallback;
@@ -61,6 +60,5 @@ private:
 	void ExecuteLoadCallback(bool bSuccess);
 
 	virtual void Deinitialize() override;
-	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
 };

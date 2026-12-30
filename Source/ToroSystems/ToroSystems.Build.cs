@@ -28,7 +28,6 @@ public class ToroSystems : ModuleRules
 			"ToroCore",
 			"UE5Coro",
 			"AsyncMessageSystem",
-			"SkyCreatorPlugin",
 			"SMExtendedRuntime",
 			"SMSystem",
 			"Flow"

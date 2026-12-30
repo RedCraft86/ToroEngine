@@ -1,23 +1,11 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "GameScene/SceneProfile.h"
-#include "SkyCreatorWeatherPreset.h"
-#include "UObject/ConstructorHelpers.h"
 #include "WorldPartition/DataLayer/DataLayerAsset.h"
 #include "WorldPartition/DataLayer/DataLayerInstance.h"
 #if WITH_EDITOR
 #include "Misc/DataValidation.h"
 #endif
-
-USceneProfile::USceneProfile()
-{
-	static ConstructorHelpers::FObjectFinder<USkyCreatorWeatherPreset> OvercastFinder(
-		TEXT("/SkyCreatorPlugin/WeatherPresets/Weather_Overcast_01.Weather_Overcast_01"));
-	if (OvercastFinder.Succeeded())
-	{
-		SkyPreset = OvercastFinder.Object;
-	}
-}
 
 void USceneProfile::ResolveDataLayers(TMap<TObjectPtr<UDataLayerAsset>, EDataLayerRuntimeState>& Layers) const
 {
