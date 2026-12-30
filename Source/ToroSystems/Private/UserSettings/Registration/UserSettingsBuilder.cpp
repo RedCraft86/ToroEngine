@@ -176,6 +176,12 @@ void UUserSettingsBuilder::BuildRegistry(FUserSettingsRegistry& Registry, UUserS
 			.Bind(&Settings,
 				&UUserSettingsManager::GetFrameRateLimit,
 				&UUserSettingsManager::SetFrameRateLimit
+			)
+			.BindPostWrite(&Settings,
+				[](const UUserSettingsManager& Manager, const FUserSettingEntry&)
+				{
+					Manager.ApplyFrameRateLimit();
+				}
 			);
 
 		Screen.AddSlider(Display_Brightness.GetTag())

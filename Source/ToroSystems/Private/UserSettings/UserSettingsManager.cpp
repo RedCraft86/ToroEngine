@@ -218,6 +218,11 @@ const FScalabilityBaseline& UUserSettingsManager::GetScalabilityBaseline() const
 	return ScalabilityBaseline;
 }
 
+void UUserSettingsManager::ApplyFrameRateLimit() const
+{
+	SetFrameRateLimitCVar(GetFrameRateLimit());
+}
+
 bool UUserSettingsManager::Initialize(UGameInstance& GameInst)
 {
 	bool bApply = false;

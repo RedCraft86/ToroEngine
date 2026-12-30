@@ -119,6 +119,9 @@ public:
 	/** Returns the stored quality levels used when reverting scalability. */
 	[[nodiscard]] const FScalabilityBaseline& GetScalabilityBaseline() const;
 
+	/** Immediately applies the current frame rate limit specified in the manager. */
+	void ApplyFrameRateLimit() const;
+
 	/** Applies settings for the game instance. Returns true when the initial hardware benchmark ran. */
 	bool Initialize(UGameInstance& GameInst);
 
