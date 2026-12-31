@@ -2,6 +2,7 @@
 
 #include "UserInterface/Bases/ToroMenuWidget.h"
 #include "GamePlayer/ToroPlayerController.h"
+#include "GameWorld/ToroWorldSettings.h"
 
 UToroMenuWidget::UToroMenuWidget()
 	: InputConfig(ECommonInputMode::Menu, EMouseCaptureMode::NoCapture, EMouseLockMode::LockAlways)
@@ -14,6 +15,47 @@ UToroMenuWidget::UToroMenuWidget()
 	bAutoRestoreFocus = true;
 	bIsBackHandler = true;
 	bIsModal = true;
+}
+
+void UToroMenuWidget::NativeOnActivated()
+{
+	Super::NativeOnActivated();
+	UpdateDiegeticDip();
+	UpdatePauseRequest();
+}
+
+void UToroMenuWidget::NativeOnDeactivated()
+{
+	Super::NativeOnDeactivated();
+	UpdateDiegeticDip();
+	UpdatePauseRequest();
+}
+
+TOptional<FUIInputConfig> UToroMenuWidget::GetDesiredInputConfig() const
+{
+	const TOptional<FUIInputConfig> BPConfig = Super::GetDesiredInputConfig();
+	return BPConfig.IsSet() ? BPConfig : InputConfig;
+}
+
+void UToroMenuWidget::UpdateDiegeticDip() const
+{
+	if (const AToroWorldSettings* WS = AToroWorldSettings::Get(this))
+	{
+		if (!IsActivated())
+		{
+			WS->ClearAudioDip(this, EWorldAudioType::Diegetic);
+			return;
+		}
+
+		if (bDipDiegeticAudio)
+		{
+			WS->RequestAudioDip(this, EWorldAudioType::Diegetic, 0.5f);
+		}
+		else
+		{
+			WS->ClearAudioDip(this, EWorldAudioType::Diegetic);
+		}
+	}
 }
 
 void UToroMenuWidget::UpdatePauseRequest() const
@@ -35,22 +77,4 @@ void UToroMenuWidget::UpdatePauseRequest() const
 			PC->ReleasePause(this);
 		}
 	}
-}
-
-void UToroMenuWidget::NativeOnActivated()
-{
-	Super::NativeOnActivated();
-	UpdatePauseRequest();
-}
-
-void UToroMenuWidget::NativeOnDeactivated()
-{
-	Super::NativeOnDeactivated();
-	UpdatePauseRequest();
-}
-
-TOptional<FUIInputConfig> UToroMenuWidget::GetDesiredInputConfig() const
-{
-	const TOptional<FUIInputConfig> BPConfig = Super::GetDesiredInputConfig();
-	return BPConfig.IsSet() ? BPConfig : InputConfig;
 }

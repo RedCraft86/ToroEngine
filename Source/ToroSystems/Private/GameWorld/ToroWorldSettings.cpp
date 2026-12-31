@@ -1,9 +1,13 @@
 // Copyright (C) 2026 RedCraft86. LGPL-3.0-only, see LICENSE file for details.
 
 #include "GameWorld/ToroWorldSettings.h"
+#include "GameWorld/WorldAudioConfig.h"
 #include "GameWorld/WorldPostProcess.h"
 #include "GameWorld/ToroGameMode.h"
+#include "UserSettings/UserSettingsConfig.h"
 #include "Utilities/ToroUtilities.h"
+#include "AudioModulationStatics.h"
+#include "SoundControlBusMix.h"
 #include "Engine/World.h"
 #if WITH_EDITOR
 #include "ScopedTransaction.h"
@@ -12,6 +16,8 @@
 
 AToroWorldSettings::AToroWorldSettings()
 	: bIsMainWorldSettings(false)
+	, DiegeticDips(TMapAccumulator<float>::Make())
+	, NonDiegeticDips(TMapAccumulator<float>::Make())
 	, GameInstance([WeakThis = TWeakObjectPtr(this)]() -> UToroGameInstance*
 	{
 		if (WeakThis.IsValid() && WeakThis->bIsMainWorldSettings)
@@ -39,6 +45,9 @@ AToroWorldSettings::AToroWorldSettings()
 #if WITH_EDITOR && WITH_EDITORONLY_DATA
 	(*RefreshConfigsButton).AddUObject(this, &AToroWorldSettings::RefreshWorldConfigs, true);
 #endif
+
+	DiegeticDips->OnChanged().AddUObject(this, &AToroWorldSettings::UpdateDiegeticAudio);
+	NonDiegeticDips->OnChanged().AddUObject(this, &AToroWorldSettings::UpdateNonDiegeticAudio);
 }
 
 AToroWorldSettings* AToroWorldSettings::GetWorldSettings(
@@ -59,6 +68,83 @@ AToroWorldSettings* AToroWorldSettings::GetWorldSettings(
 	return FoundObj;
 }
 
+void AToroWorldSettings::RequestAudioDip(const UObject* Source, EWorldAudioType Type, float Value) const
+{
+	if (!IsValid(Source))
+	{
+		return;
+	}
+
+	Value = FMath::Clamp(Value, 0.0f, 1.0f);
+	if (Type == EWorldAudioType::Diegetic)
+	{
+		DiegeticDips->Add(Source, Value);
+	}
+	else
+	{
+		NonDiegeticDips->Add(Source, Value);
+	}
+}
+
+void AToroWorldSettings::ClearAudioDip(const UObject* Source, EWorldAudioType Type) const
+{
+	if (!IsValid(Source))
+	{
+		return;
+	}
+
+	if (Type == EWorldAudioType::Diegetic)
+	{
+		DiegeticDips->Remove(Source);
+	}
+	else
+	{
+		NonDiegeticDips->Remove(Source);
+	}
+}
+
+void AToroWorldSettings::UpdateDiegeticAudio() const
+{
+	USoundControlBusMix* Mix = UUserSettingsConfig::Get().AudioMix.LoadSynchronous();
+	USoundControlBus* Bus = UWorldAudioConfig::Get().Diegetic.LoadSynchronous();
+	if (!Mix || !Bus)
+	{
+		return;
+	}
+
+	float Highest = 0.0f;
+	DiegeticDips->ForEachValue([&Highest](const float& Value)
+	{
+		Highest = FMath::Max(Highest, Value);
+		return true;
+	});
+
+	TArray<FSoundControlBusMixStage> Stages;
+	Stages.Emplace(Bus, FMath::Clamp(1.0f - Highest, 0.0f, 1.0f));
+	UAudioModulationStatics::UpdateMix(this, Mix, MoveTemp(Stages), 0.5f);
+}
+
+void AToroWorldSettings::UpdateNonDiegeticAudio() const
+{
+	USoundControlBusMix* Mix = UUserSettingsConfig::Get().AudioMix.LoadSynchronous();
+	USoundControlBus* Bus = UWorldAudioConfig::Get().NonDiegetic.LoadSynchronous();
+	if (!Mix || !Bus)
+	{
+		return;
+	}
+
+	float Highest = 0.0f;
+	NonDiegeticDips->ForEachValue([&Highest](const float& Value)
+	{
+		Highest = FMath::Max(Highest, Value);
+		return true;
+	});
+
+	TArray<FSoundControlBusMixStage> Stages;
+	Stages.Emplace(Bus, FMath::Clamp(1.0f - Highest, 0.0f, 1.0f));
+	UAudioModulationStatics::UpdateMix(this, Mix, MoveTemp(Stages), 0.5f);
+}
+
 void AToroWorldSettings::BeginPlay()
 {
 	bIsMainWorldSettings = GetWorld()->GetWorldSettings() == this;
@@ -68,11 +154,24 @@ void AToroWorldSettings::BeginPlay()
 	if (UToroGameInstance* GameInst = GameInstance.Get())
 	{
 		GameInst->WorldBeginPlay();
+
+		UpdateDiegeticAudio();
+		UpdateNonDiegeticAudio();
 	}
 }
 
 void AToroWorldSettings::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	DiegeticDips->OnChanged().RemoveAll(this);
+	NonDiegeticDips->OnChanged().RemoveAll(this);
+	DiegeticDips->Clear(false, true);
+	NonDiegeticDips->Clear(false, true);
+	if (bIsMainWorldSettings)
+	{
+		UpdateDiegeticAudio();
+		UpdateNonDiegeticAudio();
+	}
+
 	Super::EndPlay(EndPlayReason);
 	if (UToroGameInstance* GameInst = GameInstance.Get())
 	{

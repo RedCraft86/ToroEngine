@@ -25,6 +25,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Activation|Input")
 	FUIInputConfig InputConfig;
 
+	/** Requests Diegetic Audio (sounds originating from the game world) to be dipped to 50% while this menu is up. */
+	UPROPERTY(EditAnywhere, Category = Activation)
+	bool bDipDiegeticAudio = true;
+
 	/** Requests a pause from the owning player controller while active. Deactivation releases this menu's request. */
 	UPROPERTY(EditAnywhere, Category = Activation)
 	bool bPausesGame = false;
@@ -35,5 +39,6 @@ protected:
 
 private:
 
+	void UpdateDiegeticDip() const;
 	void UpdatePauseRequest() const;
 };

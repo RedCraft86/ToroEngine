@@ -2,15 +2,17 @@
 
 #pragma once
 
-#include <type_traits>
 #if WITH_EDITORONLY_DATA
 #include "DataTypes/ToroButtonStruct.h"
 #endif
+#include <type_traits>
 #include "WorldTypeTags.h"
 #include "ToroWorldConfig.h"
 #include "GameplayTagContainer.h"
+#include "DataTypes/Accumulators.h"
 #include "DataTypes/CachedGetter.h"
 #include "Framework/ToroGameInstance.h"
+#include "GameWorld/WorldAudioConfig.h"
 #include "GameFramework/WorldSettings.h"
 #include "StructUtils/InstancedStruct.h"
 #include "ToroWorldSettings.generated.h"
@@ -55,6 +57,18 @@ public:
 			"T must derive from AToroWorldSettings");
 		return Cast<T>(GetWorldSettings(Context, T::StaticClass()));
 	}
+
+	/**
+	 * Sets this source's dip for the selected audio type on the current world's settings.
+	 * Values are clamped to 0 (no dip) through 1 (mute). The highest active request wins.
+	 * Requests from expired sources are removed during garbage collection.
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = WorldAudio)
+	void RequestAudioDip(const UObject* Source, EWorldAudioType Type, float Value) const;
+
+	/** Releases this source's dip so the highest remaining request takes effect. */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = WorldAudio)
+	void ClearAudioDip(const UObject* Source, EWorldAudioType Type) const;
 
 	/** Returns the world settings' fallback post-process component. */
 	[[nodiscard]] UWorldPostProcess* GetPostProcess() const
@@ -138,7 +152,12 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = WorldSettings)
 	bool bIsMainWorldSettings;
 
+	TSharedPtr<TMapAccumulator<float>> DiegeticDips;
+	TSharedPtr<TMapAccumulator<float>> NonDiegeticDips;
 	TCachedGetter<UToroGameInstance> GameInstance;
+
+	void UpdateDiegeticAudio() const;
+	void UpdateNonDiegeticAudio() const;
 
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
