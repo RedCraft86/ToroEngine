@@ -8,10 +8,12 @@
 #include "GameFlow/StateMachine/GameFlowGraph.h"
 #include "SaveSystem/SaveGameSubsystem.h"
 #include "GameScene/GameSceneSubsystem.h"
+#include "Cutscene/CutsceneSubsystem.h"
 #include "Utilities/ToroUtilities.h"
 #include "Utilities/ToroLogging.h"
 #include "Actors/TeleportPoint.h"
 #include "Misc/MessageDialog.h"
+#include "LevelSequenceActor.h"
 #include "NativeGameplayTags.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
@@ -144,8 +146,9 @@ void UGameFlowSubsystem::UpdateStateData()
 		TP->TeleportPlayer();
 	}
 
+	const bool bWasFirstState = bFirstState;
 	SceneSystem->LoadProfile(ActiveState->SceneProfile.LoadSynchronous(),
-		[WeakState = TWeakObjectPtr(ActiveState), WeakThis = TWeakObjectPtr(this)](bool bSuccess)
+		[WeakState = TWeakObjectPtr(ActiveState), WeakThis = TWeakObjectPtr(this), bWasFirstState](bool bSuccess)
 		{
 			if (bSuccess && WeakState.IsValid() && WeakThis.IsValid())
 			{
@@ -154,6 +157,11 @@ void UGameFlowSubsystem::UpdateStateData()
 				{
 					WeakThis->LoadingWidget->DeactivateWidget();
 					WeakThis->LoadingWidget.Reset();
+				}
+
+				if (bWasFirstState)
+				{
+					UCutsceneSubsystem::Start(WeakState->FirstSequence.LoadSynchronous());
 				}
 			}
 		}
@@ -182,21 +190,21 @@ void UGameFlowSubsystem::OnFlowStateChanged(USMInstance* Instance, FSMStateInfo 
 			FTimerManager& Timer = GetWorld()->GetTimerManager();
 			Timer.ClearTimer(DelayTimerHandle);
 
-			if (bFirstTeleport || ActiveState->bContinuous)
+			if (!LoadingWidget.IsValid())
+			{
+				LoadingWidget = UToroLoadingWidget::Push(this);
+			}
+
+			if (bFirstState || ActiveState->bContinuous)
 			{
 				UpdateStateData();
 			}
 			else
 			{
-				if (!LoadingWidget.IsValid())
-				{
-					LoadingWidget = UToroLoadingWidget::Push(this);
-				}
-
 				Timer.SetTimer(DelayTimerHandle, this, &UGameFlowSubsystem::UpdateStateData, 1.0f, false);
 			}
 
-			bFirstTeleport = false;
+			bFirstState = false;
 		}
 
 		OnStateChangedEvent.Broadcast(ActiveState.Get());

@@ -119,7 +119,7 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UGameFlowGraph> StateMachine;
 
-	bool bFirstTeleport = true;
+	bool bFirstState = true;
 	FTimerHandle DelayTimerHandle;
 	TWeakObjectPtr<UToroLoadingWidget> LoadingWidget;
 	TWeakObjectPtr<const UGameFlowNode> ActiveState;

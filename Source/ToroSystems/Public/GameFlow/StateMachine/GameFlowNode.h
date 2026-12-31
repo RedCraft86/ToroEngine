@@ -10,6 +10,7 @@
 
 class USceneProfile;
 class ATeleportPoint;
+class ALevelSequenceActor;
 
 /**
  * Describes a task and its completion requirement for a game flow state.
@@ -48,6 +49,10 @@ public:
 	/** Required scene profile for this state. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = GameFlow)
 	TSoftObjectPtr<USceneProfile> SceneProfile;
+
+	/** Sequence to play when this is the first state of the session. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = GameFlow)
+	TSoftObjectPtr<ALevelSequenceActor> FirstSequence;
 
 	/** Optional destination for the player when entering this state. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = GameFlow)
