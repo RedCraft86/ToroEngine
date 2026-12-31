@@ -47,6 +47,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Item, meta = (ClampMin = 1, UIMin = 1))
 	uint8 ItemLimit = 1;
 
+	/** Sound to play when the item slot is selected from UI. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Item)
+	TSoftObjectPtr<USoundBase> SlotSound;
+
 	/** Optional features and presentation data attached to this item. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Fragments, meta = (ExcludeBaseStruct))
 	TArray<TInstancedStruct<FItemFragment>> Fragments;

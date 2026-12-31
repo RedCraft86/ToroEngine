@@ -3,6 +3,7 @@
 #include "Inventory/Widgets/ToroInventorySlotWidget.h"
 #include "Inventory/InventoryBehavior.h"
 #include "Inventory/ItemDefinition.h"
+#include "Kismet/GameplayStatics.h"
 #include "Components/TextBlock.h"
 #include "Components/Image.h"
 #include "CommonButtonBase.h"
@@ -35,6 +36,10 @@ void UToroInventorySlotWidget::SetIsSelected(bool bSelected) const
 	if (bSelected)
 	{
 		SelectButton->SetIsSelected(true, false);
+		if (USoundBase* Sound = Item->SlotSound.LoadSynchronous())
+		{
+			UGameplayStatics::PlaySound2D(this, Sound);
+		}
 	}
 	else
 	{
