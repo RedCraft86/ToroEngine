@@ -3,10 +3,8 @@
 #pragma once
 
 #include "GameFlagTypes.h"
-#include "GameFlagSubsystem.h"
 #include "GameplayTagContainer.h"
 #include "UObject/SoftObjectPtr.h"
-#include "DataTypes/CachedGetter.h"
 #include "GameActions/GameActionBase.h"
 #include "GameAction_GameFlag.generated.h"
 
@@ -32,10 +30,6 @@ class UGameAction_GameFlag final : public UGameActionBase
 {
 	GENERATED_BODY()
 
-public:
-
-	TOROSYSTEMS_API UGameAction_GameFlag();
-
 private:
 
 	/** Gameplay tag to set or clear. */
@@ -56,8 +50,6 @@ private:
 	 */
 	UPROPERTY(EditAnywhere, Category = Settings)
 	TSoftObjectPtr<AActor> OptionalInstigator;
-
-	TCachedGetter<UGameFlagSubsystem> FlagSystem;
 
 	virtual void Trigger(UObject* Instigator) override;
 };
