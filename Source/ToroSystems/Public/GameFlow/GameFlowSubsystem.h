@@ -120,18 +120,22 @@ private:
 	TObjectPtr<UGameFlowGraph> StateMachine;
 
 	bool bFirstState = true;
-	FTimerHandle DelayTimerHandle;
+	bool bShouldTeleport = true;
+	bool bShouldPlayCutscene = true;
 	TWeakObjectPtr<UToroLoadingWidget> LoadingWidget;
 	TWeakObjectPtr<const UGameFlowNode> ActiveState;
 	TWeakObjectPtr<USaveGameSubsystem> SaveSystem;
 	TWeakObjectPtr<UGameSceneSubsystem> SceneSystem;
 	FOnStateChanged OnStateChangedEvent;
 	FOnTaskFinished OnTaskFinishedEvent;
+	FTimerHandle LoadingScreenTimer;
+	FTimerHandle StateChangeTimer;
 
 	bool SaveState();
 	void DetachFlow();
 	void StartLevelFlow();
 	void UpdateStateData();
+	void StartLoadingScreen();
 
 	UFUNCTION() void OnFlowEnded(USMInstance* Instance);
 	UFUNCTION() void OnFlowStateChanged(USMInstance* Instance, FSMStateInfo NewState, FSMStateInfo PreviousState);

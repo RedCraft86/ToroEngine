@@ -141,31 +141,56 @@ void UGameFlowSubsystem::UpdateStateData()
 		return;
 	}
 
-	if (const ATeleportPoint* TP = ActiveState->Teleporter.LoadSynchronous())
+	if (const ATeleportPoint* TP = bShouldTeleport ? ActiveState->Teleporter.LoadSynchronous() : nullptr)
 	{
 		TP->TeleportPlayer();
 	}
 
-	const bool bWasFirstState = bFirstState;
 	SceneSystem->LoadProfile(ActiveState->SceneProfile.LoadSynchronous(),
-		[WeakState = TWeakObjectPtr(ActiveState), WeakThis = TWeakObjectPtr(this), bWasFirstState](bool bSuccess)
+		[State = TWeakObjectPtr(ActiveState), This = TWeakObjectPtr(this)](bool bSuccess)
 		{
-			if (bSuccess && WeakState.IsValid() && WeakThis.IsValid())
+			if (bSuccess && State.IsValid() && This.IsValid())
 			{
-				WeakState->Actions.Trigger(WeakThis.Get());
-				if (WeakThis->LoadingWidget.IsValid())
+				State->Actions.Trigger(This.Get());
+				if (This->LoadingWidget.IsValid())
 				{
-					WeakThis->LoadingWidget->DeactivateWidget();
-					WeakThis->LoadingWidget.Reset();
+					This->LoadingWidget->DeactivateWidget();
+					This->LoadingWidget.Reset();
 				}
 
-				if (bWasFirstState)
+#if WITH_EDITOR
+				const UWorld* World = This->GetWorld();
+				if (This->bShouldPlayCutscene && IsValid(World))
 				{
-					UCutsceneSubsystem::Start(WeakState->FirstSequence.LoadSynchronous());
+					FSoftObjectPath SequencePath = State->FirstSequence.ToSoftObjectPath();
+					if (World && World->WorldType == EWorldType::PIE)
+					{
+						SequencePath.FixupForPIE(World->GetOutermost()->GetPIEInstanceID());
+					}
+
+					UCutsceneSubsystem::Start(World, Cast<ALevelSequenceActor>(SequencePath.ResolveObject()));
 				}
+#else
+				if (This->bShouldPlayCutscene)
+				{
+					UCutsceneSubsystem::Start(This.Get(), State->FirstSequence.LoadSynchronous());
+				}
+#endif
 			}
 		}
 	);
+}
+
+void UGameFlowSubsystem::StartLoadingScreen()
+{
+	if (!LoadingWidget.IsValid() && bShouldTeleport)
+	{
+		LoadingWidget = UToroLoadingWidget::Push(this);
+	}
+
+	FTimerManager& Timer = GetWorld()->GetTimerManager();
+	Timer.ClearTimer(StateChangeTimer);
+	Timer.SetTimer(StateChangeTimer, this, &UGameFlowSubsystem::UpdateStateData, 1.0f, false);
 }
 
 // ReSharper disable once CppMemberFunctionMayBeConst
@@ -187,24 +212,13 @@ void UGameFlowSubsystem::OnFlowStateChanged(USMInstance* Instance, FSMStateInfo 
 		ActiveState = Cast<UGameFlowNode>(NewState.NodeInstance);
 		if (ActiveState.IsValid())
 		{
-			FTimerManager& Timer = GetWorld()->GetTimerManager();
-			Timer.ClearTimer(DelayTimerHandle);
-
-			if (!LoadingWidget.IsValid())
-			{
-				LoadingWidget = UToroLoadingWidget::Push(this);
-			}
-
-			if (bFirstState || ActiveState->bContinuous)
-			{
-				UpdateStateData();
-			}
-			else
-			{
-				Timer.SetTimer(DelayTimerHandle, this, &UGameFlowSubsystem::UpdateStateData, 1.0f, false);
-			}
-
+			bShouldTeleport = bFirstState || !ActiveState->bContinuous;
+			bShouldPlayCutscene = bFirstState;
 			bFirstState = false;
+
+			FTimerManager& Timer = GetWorld()->GetTimerManager();
+			Timer.ClearTimer(LoadingScreenTimer);
+			Timer.SetTimer(LoadingScreenTimer, this, &UGameFlowSubsystem::StartLoadingScreen, 1.0f, false);
 		}
 
 		OnStateChangedEvent.Broadcast(ActiveState.Get());
