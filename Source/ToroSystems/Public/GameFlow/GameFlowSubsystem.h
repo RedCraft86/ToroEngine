@@ -135,7 +135,7 @@ private:
 	void DetachFlow();
 	void StartLevelFlow();
 	void UpdateStateData();
-	void StartLoadingScreen();
+	void StartStateChange();
 
 	UFUNCTION() void OnFlowEnded(USMInstance* Instance);
 	UFUNCTION() void OnFlowStateChanged(USMInstance* Instance, FSMStateInfo NewState, FSMStateInfo PreviousState);

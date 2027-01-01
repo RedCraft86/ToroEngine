@@ -181,7 +181,7 @@ void UGameFlowSubsystem::UpdateStateData()
 	);
 }
 
-void UGameFlowSubsystem::StartLoadingScreen()
+void UGameFlowSubsystem::StartStateChange()
 {
 	if (!LoadingWidget.IsValid() && bShouldTeleport)
 	{
@@ -191,6 +191,8 @@ void UGameFlowSubsystem::StartLoadingScreen()
 	FTimerManager& Timer = GetWorld()->GetTimerManager();
 	Timer.ClearTimer(StateChangeTimer);
 	Timer.SetTimer(StateChangeTimer, this, &UGameFlowSubsystem::UpdateStateData, 1.0f, false);
+
+	OnStateChangedEvent.Broadcast(ActiveState.Get());
 }
 
 // ReSharper disable once CppMemberFunctionMayBeConst
@@ -218,10 +220,11 @@ void UGameFlowSubsystem::OnFlowStateChanged(USMInstance* Instance, FSMStateInfo 
 
 			FTimerManager& Timer = GetWorld()->GetTimerManager();
 			Timer.ClearTimer(LoadingScreenTimer);
-			Timer.SetTimer(LoadingScreenTimer, this, &UGameFlowSubsystem::StartLoadingScreen, 1.0f, false);
+			Timer.ClearTimer(StateChangeTimer);
+
+			Timer.SetTimer(LoadingScreenTimer, this, &UGameFlowSubsystem::StartStateChange, 0.5f, false);
 		}
 
-		OnStateChangedEvent.Broadcast(ActiveState.Get());
 		SaveState();
 	}
 }
