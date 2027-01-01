@@ -8,14 +8,14 @@
 #include "LevelSequenceActor.h"
 #include "Engine/World.h"
 
-bool UCutsceneSubsystem::Start(const ALevelSequenceActor* Target)
+bool UCutsceneSubsystem::Start(const UObject* ContextObject, const ALevelSequenceActor* Target)
 {
 	if (!IsValid(Target))
 	{
 		return false;
 	}
 
-	const UWorld* World = Target->GetWorld();
+	const UWorld* World = ToroEngine::GetWorld(IsValid(ContextObject) ? ContextObject : Target);
 	UCutsceneSubsystem* Subsystem = IsValid(World) ? World->GetSubsystem<UCutsceneSubsystem>() : nullptr;
 	if (!IsValid(Subsystem) || Subsystem->CutsceneActor.IsValid())
 	{

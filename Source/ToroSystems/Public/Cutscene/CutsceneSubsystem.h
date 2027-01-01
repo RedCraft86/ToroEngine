@@ -31,8 +31,9 @@ public:
 	 * Opens the overlay and starts the target sequence.
 	 * Returns false if the sequence is shorter than five seconds or cannot start.
 	 */
-	UFUNCTION(BlueprintCallable, Category = Cutscene, DisplayName = "Start Cutscene", meta = (DefaultToSelf = Target))
-	static TOROSYSTEMS_API bool Start(const ALevelSequenceActor* Target);
+	UFUNCTION(BlueprintCallable, Category = Cutscene, DisplayName = "Start Cutscene",
+		meta = (WorldContext = ContextObject, DefaultToSelf = Target))
+	static TOROSYSTEMS_API bool Start(const UObject* ContextObject, const ALevelSequenceActor* Target);
 
 	/** Returns whether the world currently has a cutscene managed by this subsystem. */
 	UFUNCTION(BlueprintCallable, Category = Cutscene,
